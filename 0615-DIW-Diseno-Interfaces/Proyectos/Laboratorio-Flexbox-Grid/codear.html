@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codear Flexbox y Grid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="codear.css">
+</head>
+<body data-modo="flex">
+
+    <nav class="barra" aria-label="Secciones">
+        <a href="index.html">Laboratorio</a>
+        <a href="practicar.html">Practicar</a>
+        <a href="codear.html" aria-current="page">Codear</a>
+        <a href="chuleta.html">Chuleta</a>
+    </nav>
+
+    <main class="codear">
+
+        <!-- Lista de retos -->
+        <section id="pantalla-lista">
+            <h1>Codear</h1>
+            <p class="intro">Retos pequeños: ves el objetivo (un wireframe), escribes el CSS y la consola te dice al momento qué pruebas pasa tu código.</p>
+            <div class="lista-retos" id="lista-retos"></div>
+        </section>
+
+        <!-- Un reto -->
+        <section id="pantalla-reto" class="reto-pantalla" hidden>
+
+            <div class="info">
+                <button type="button" class="volver" id="volver">← Todos los retos</button>
+                <h2 id="reto-titulo" tabindex="-1"></h2>
+                <p id="reto-enunciado"></p>
+                <p class="etiqueta-bloque">HTML (no se puede editar)</p>
+                <pre class="html-fijo"><code id="reto-html"></code></pre>
+                <div class="aviso-resuelto" id="aviso-resuelto" hidden>
+                    <strong>¡Reto resuelto!</strong>
+                    <button type="button" class="boton" id="siguiente">Siguiente reto</button>
+                </div>
+            </div>
+
+            <div class="visual">
+                <figure class="marco">
+                    <figcaption>Objetivo</figcaption>
+                    <iframe id="marco-objetivo" title="Objetivo: cómo debe quedar" sandbox="allow-same-origin"></iframe>
+                </figure>
+                <figure class="marco">
+                    <figcaption>Tu resultado</figcaption>
+                    <iframe id="marco-tuyo" title="Tu resultado" sandbox="allow-same-origin"></iframe>
+                </figure>
+            </div>
+
+            <div class="editor">
+                <label for="codigo" class="etiqueta-bloque">CSS (se aplica mientras escribes)</label>
+                <textarea id="codigo" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" rows="9"></textarea>
+                <p class="ayuda-editor">Tab inserta dos espacios. Pulsa Esc y después Tab para salir del editor.</p>
+
+                <div class="barra-reto">
+                    <button type="button" class="boton secundario" id="pista">Pista</button>
+                    <button type="button" class="boton secundario" id="restablecer">Empezar de cero</button>
+                </div>
+                <ol class="pistas" id="pistas"></ol>
+                <details class="solucion">
+                    <summary>Ver la solución</summary>
+                    <pre class="html-fijo"><code id="solucion"></code></pre>
+                </details>
+
+                <div class="consola" aria-label="Consola de pruebas">
+                    <p class="consola-resumen" id="resumen" role="status"></p>
+                    <ul class="consola-lineas" id="lineas"></ul>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="codear.js"></script>
+</body>
+</html>
