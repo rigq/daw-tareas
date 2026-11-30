@@ -1,0 +1,105 @@
+/* CLASE 1 */
+body {
+    background-color: #030712;
+    color: #f3f4f6;
+    font-family: 'Rajdhani', sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: #38bdf8;
+}
+
+.caja {
+    background-color: rgba(17, 24, 39, 0.9);
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 950px;
+}
+
+/* CLASE 2 */
+.dos-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.campo-texto, select {
+    width: 92%;
+    padding: 10px;
+    margin: 8px 0 14px 0;
+    background-color: #0f172a;
+    border: 1px solid #38bdf8;
+    border-radius: 6px;
+    color: #fff;
+}
+
+.boton {
+    width: 100%;
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.boton:hover {
+    background-color: #38bdf8;
+    color: #030712;
+}
+
+.alerta {
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+    background-color: #0f172a;
+    border: 1px solid #38bdf8;
+}
+
+/* CLASE 3 */
+.error {
+    color: #f87171;
+    font-weight: bold;
+}
+
+.ok {
+    color: #4ade80;
+    font-weight: bold;
+}
+
+/* CLASE 4 */
+.tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.tabla-datos th, .tabla-datos td {
+    border: 1px solid #475569;
+    padding: 10px;
+    text-align: left;
+}
+
+.tabla-datos th {
+    background-color: #1e293b;
+    color: #38bdf8;
+}
+
+/* CLASE 5 */
+.boton-secundario {
+    background-color: #0f766e;
+}
+
+@media (max-width: 768px) {
+    .dos-columnas {
+        grid-template-columns: 1fr;
+    }
+}

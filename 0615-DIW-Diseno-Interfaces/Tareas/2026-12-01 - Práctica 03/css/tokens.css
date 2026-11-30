@@ -1,0 +1,58 @@
+/* =========================================================
+   TOUNY · Tokens de diseño
+   La escala de tueste es el único sistema de color de la marca.
+   ========================================================= */
+
+:root {
+  /* --- Escala de tueste (8 pasos) --- */
+  --tueste-1: #C9CDB0; /* Crudo */
+  --tueste-2: #D9B98A; /* Canela */
+  --tueste-3: #C49A68; /* Claro */
+  --tueste-4: #9A6A40; /* Avellana */
+  --tueste-5: #8A5A36; /* Medio */
+  --tueste-6: #6B4128; /* Tostado */
+  --tueste-7: #4A2C1C; /* Oscuro */
+  --tueste-8: #2E1C14; /* Muy oscuro */
+
+  /* --- Base --- */
+  --papel: #F7F7F4;
+  --tinta: #1E1F1C;
+  --gris: #6E706A;
+  --linea: #DCDDD6;
+  --blanco: #FFFFFF;
+
+  /* --- Tipografía --- */
+  --f-grotesca: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* Escala modular 1.25 con tipografía fluida */
+  --t--1: 0.8rem;
+  --t-0: 1rem;
+  --t-1: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --t-2: clamp(1.3rem, 1.15rem + 0.6vw, 1.5625rem);
+  --t-3: clamp(1.6rem, 1.3rem + 1.2vw, 1.953rem);
+  --t-4: clamp(2rem, 1.5rem + 2vw, 2.441rem);
+  --t-5: clamp(2.4rem, 1.6rem + 3.5vw, 3.815rem);
+  --t-6: clamp(3rem, 1.4rem + 6.4vw, 6rem);
+
+  /* --- Espacio (escala de 8px) --- */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4rem;
+  --s-7: 6rem;
+  --s-8: 8rem;
+
+  /* --- Rejilla --- */
+  --ancho-max: 82.5rem; /* 1320px */
+  --gap: 1.5rem;
+  --margen: clamp(1rem, 4vw, 3rem);
+
+  /* --- Forma: dos radios con significado --- */
+  --radio-bloque: 0;      /* estructura recta */
+  --radio-control: 999px; /* controles redondos */
+
+  --transicion: 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}

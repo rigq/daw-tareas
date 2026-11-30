@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historia · Touny</title>
+  <meta name="description" content="Cómo nació Touny y por qué tostamos claro.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <script src="js/touny.js" defer></script>
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="cabecera__dentro envoltura">
+      <a class="logo" href="index.html" aria-label="Touny, inicio">
+        touny
+        <span class="logo__escala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <ul role="list">
+          <li><a href="cafes.html">Cafés</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="historia.html" aria-current="page">Historia</a></li>
+        </ul>
+      </nav>
+      <p class="cesta">Cesta <span class="cesta__n" data-cesta>0</span></p>
+    </div>
+  </header>
+
+    <main>
+
+    <section class="envoltura rejilla historia-intro" aria-labelledby="titulo-historia">
+      <p class="historia-intro__ano" aria-hidden="true">2019</p>
+      <div class="historia-intro__texto">
+        <h1 id="titulo-historia">Touny era el apodo de Antonia</h1>
+        <p class="entradilla">Antonia Ferrer pasó dos cosechas recogiendo café en Huila, Colombia. Allí aprendió que el mismo grano puede saber a naranja o a carbón, y que la diferencia la pone el tueste.</p>
+        <p>Volvió a Valencia con un saco de 30 kg de Las Brisas y la idea de tostarlo como se lo daban a probar en la finca: claro, para que se notara de dónde venía. En 2019 abrió un tostador de 5 kg en un bajo de Russafa. Los vecinos la llamaban Touny desde pequeña, y el nombre se quedó en la puerta.</p>
+      </div>
+    </section>
+
+    <section class="seccion envoltura" aria-labelledby="titulo-tiempo">
+      <div class="rejilla">
+        <div class="seccion__cabecera">
+          <h2 id="titulo-tiempo">Cómo llegamos hasta aquí</h2>
+        </div>
+      </div>
+      <ol class="rejilla linea-tiempo">
+        <li>
+          <time datetime="2014">2014</time>
+          <h3>Primera cosecha en Huila</h3>
+          <p class="texto-gris">Antonia trabaja la cosecha en la finca Las Brisas, en Pitalito. Aprende a catar con la familia Cuéllar.</p>
+        </li>
+        <li>
+          <time datetime="2017">2017</time>
+          <h3>Vuelta a Valencia</h3>
+          <p class="texto-gris">Tuesta en casa con una sartén y luego con un tostador de 1 kg prestado. Vende a amigos y a dos cafeterías del barrio.</p>
+        </li>
+        <li>
+          <time datetime="2019">2019</time>
+          <h3>Abre Touny</h3>
+          <p class="texto-gris">Tostador de 5 kg en un bajo de Russafa. Tres cafés en la carta, todos de tueste claro.</p>
+        </li>
+        <li>
+          <time datetime="2022">2022</time>
+          <h3>Compra directa a Las Brisas</h3>
+          <p class="texto-gris">El primer contenedor comprado sin intermediarios. Desde entonces pagamos el precio que se acuerda con la finca, no el de la bolsa de Nueva York.</p>
+        </li>
+        <li>
+          <time datetime="2025">2025</time>
+          <h3>Tienda online</h3>
+          <p class="texto-gris">Ocho cafés de siete países, tostados los lunes y enviados los martes a toda la península.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="seccion envoltura" id="escala" aria-labelledby="titulo-escala">
+      <div class="rejilla">
+        <div class="seccion__cabecera">
+          <h2 id="titulo-escala">Por qué tostamos claro</h2>
+          <p>Cuanto más se tuesta un grano, más sabe a tostado y menos a su origen. Nosotros paramos en el paso 5.</p>
+        </div>
+      </div>
+      <ol class="escala-completa">
+        <li class="t-1"><strong>1. Crudo</strong><p>Verde, duro, huele a heno. Así llega del puerto.</p></li>
+        <li class="t-2"><strong>2. Canela</strong><p>Ácido y floral. Para filtro.</p></li>
+        <li class="t-3"><strong>3. Claro</strong><p>Fruta y dulzor. Nuestro tueste de casa.</p></li>
+        <li class="t-4"><strong>4. Avellana</strong><p>Más cuerpo, filtro o espresso.</p></li>
+        <li class="t-5"><strong>5. Medio</strong><p>Chocolate y frutos secos. Para espresso.</p></li>
+        <li class="t-6 no-tostamos"><strong>6. Tostado</strong><p>No lo hacemos: el origen empieza a perderse.</p></li>
+        <li class="t-7 no-tostamos"><strong>7. Oscuro</strong><p>No lo hacemos: amargo, todos saben parecido.</p></li>
+        <li class="t-8 no-tostamos"><strong>8. Muy oscuro</strong><p>No lo hacemos: solo sabe a tostado.</p></li>
+      </ol>
+    </section>
+
+    <section class="seccion envoltura" aria-labelledby="titulo-fincas">
+      <div class="rejilla fincas">
+        <div class="foto" role="img" aria-label="Foto pendiente: recolección de café en la finca Las Brisas">
+          <span class="foto__nota">Foto: recolección en Las Brisas, Huila</span>
+        </div>
+        <div class="fincas__texto">
+          <h2 id="titulo-fincas">Nuestros cafés</h2>
+          <p class="entradilla">Elegimos pocas fincas y volvemos a ellas cada año. Así sabemos cómo se ha cultivado cada saco y podemos contártelo.</p>
+          <dl class="criterios">
+            <dt>Altura</dt>
+            <dd>Casi todos crecen por encima de 1600 m. La altura hace que la cereza madure despacio y el grano sea más denso y dulce.</dd>
+            <dt>Proceso</dt>
+            <dd>Trabajamos los tres: lavado (limpio y brillante), honey (dulce) y natural (afrutado, con más cuerpo).</dd>
+            <dt>Trato directo</dt>
+            <dd>Compramos a la finca o a la cooperativa, sin intermediarios, y publicamos lo que pagamos por cada lote.</dd>
+            <dt>Puntuación</dt>
+            <dd>Todos superan 84 puntos en la cata de especialidad. Por debajo, no entra en la carta.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="pie">
+    <div class="envoltura rejilla">
+      <div class="pie__marca">
+        <a class="logo" href="index.html" aria-label="Touny, inicio">
+          touny
+          <span class="logo__escala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </a>
+        <p>Microtostaduría de café de especialidad en Valencia desde 2019.</p>
+      </div>
+      <div class="pie__bloque pie__bloque--ancho">
+        <h2>Visítanos</h2>
+        <p>Carrer de Sueca 41, bajo<br>46006 Valencia</p>
+      </div>
+      <div class="pie__bloque pie__bloque--ancho">
+        <h2>Horario</h2>
+        <p>De martes a sábado<br>de 9:00 a 14:00</p>
+      </div>
+      <div class="pie__bloque">
+        <h2>Tienda</h2>
+        <ul role="list">
+          <li><a href="cafes.html">Cafés</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="historia.html">Historia</a></li>
+        </ul>
+      </div>
+      <p class="pie__aviso"><span>Tostamos los lunes y enviamos los martes.</span><span>© 2026 Touny</span></p>
+    </div>
+  </footer>
+
+</body>
+</html>

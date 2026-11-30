@@ -1,0 +1,243 @@
+/* =========================================================
+   TOUNY · Componentes
+   ========================================================= */
+
+/* --- Asignación de color por paso de tueste ---
+   Cada clase .t-N define el color del paso (--c) y el color de texto
+   que contrasta encima (--sobre). Todo lo demás lee estas variables. */
+.t-1 { --c: var(--tueste-1); --sobre: var(--tinta); }
+.t-2 { --c: var(--tueste-2); --sobre: var(--tinta); }
+.t-3 { --c: var(--tueste-3); --sobre: var(--tinta); }
+.t-4 { --c: var(--tueste-4); --sobre: var(--blanco); }
+.t-5 { --c: var(--tueste-5); --sobre: var(--blanco); }
+.t-6 { --c: var(--tueste-6); --sobre: var(--blanco); }
+.t-7 { --c: var(--tueste-7); --sobre: var(--blanco); }
+.t-8 { --c: var(--tueste-8); --sobre: var(--blanco); }
+
+/* --- Botones (controles = radio de píldora) --- */
+.boton {
+  display: inline-grid;
+  place-items: center;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border: 1px solid var(--tinta);
+  border-radius: var(--radio-control);
+  background: var(--tinta);
+  color: var(--papel);
+  font-family: var(--f-grotesca);
+  font-size: var(--t-0);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms, color 160ms;
+}
+
+.boton:hover {
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.boton--claro {
+  background: transparent;
+  color: var(--tinta);
+}
+
+.boton--claro:hover {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.boton[data-estado="hecho"] {
+  background: var(--tueste-3);
+  border-color: var(--tueste-3);
+  color: var(--tinta);
+}
+
+.enlace {
+  font-family: var(--f-grotesca);
+  font-weight: 600;
+}
+
+/* --- Chip de tueste: punto de color + nombre del paso --- */
+.chip {
+  display: inline-grid;
+  grid-template-columns: 0.8rem auto;
+  align-items: center;
+  column-gap: 0.45rem;
+  font-family: var(--f-grotesca);
+  font-size: var(--t--1);
+  color: var(--gris);
+}
+
+.chip::before {
+  content: "";
+  width: 0.8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* --- Píldoras (filtros y selectores con aria-pressed) --- */
+.pildoras {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 0.5rem;
+}
+
+.pildora {
+  display: inline-grid;
+  place-items: center;
+  min-height: 2.5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-control);
+  background: transparent;
+  font-family: var(--f-grotesca);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.pildora:hover {
+  border-color: var(--tinta);
+}
+
+.pildora[aria-pressed="true"],
+.pildora:has(input:checked) {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
+}
+
+.pildora:has(input:focus-visible) {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.pildora input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+   PLACEHOLDERS DE IMAGEN
+   Caja con proporción fija y una nota de qué foto irá ahí.
+   Para sustituirla basta con poner un <img> con el mismo aspect-ratio.
+   ========================================================= */
+.foto {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  aspect-ratio: var(--proporcion, 4 / 3);
+  padding: var(--s-2);
+  background: var(--c, var(--linea));
+  color: var(--sobre, var(--gris));
+  border-radius: var(--radio-bloque);
+}
+
+.foto__nota {
+  grid-row: 2;
+  font-family: var(--f-grotesca);
+  font-size: var(--t--1);
+  opacity: 0.85;
+}
+
+/* =========================================================
+   BOLSA DE CAFÉ (placeholder con aspecto de packaging)
+   Rejilla interna de 3 filas: marca · espacio · nombre y paso.
+   ========================================================= */
+.bolsa {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  aspect-ratio: 3 / 4;
+  padding: clamp(0.9rem, 2.5vw, 1.5rem);
+  background: var(--c);
+  color: var(--sobre);
+  font-family: var(--f-grotesca);
+}
+
+.bolsa__marca {
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.04em;
+}
+
+.bolsa__nombre {
+  grid-row: 3;
+  font-weight: 300;
+  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.bolsa__pie {
+  grid-row: 4;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-top: var(--s-2);
+  padding-top: 0.6rem;
+  border-top: 1px solid currentColor;
+  font-size: var(--t--1);
+}
+
+.bolsa--grande .bolsa__nombre {
+  font-size: clamp(2rem, 1rem + 4vw, 4rem);
+}
+
+/* =========================================================
+   TARJETA DE PRODUCTO
+   Usa subgrid en filas para que, en una misma fila del catálogo,
+   nombre, notas, precio y botón queden alineados entre tarjetas.
+   ========================================================= */
+.producto {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0.5rem;
+  align-content: start;
+}
+
+.producto > .bolsa,
+.producto > .foto {
+  margin-bottom: var(--s-1);
+}
+
+.producto__nombre {
+  font-size: var(--t-2);
+}
+
+.producto__nombre a {
+  text-decoration: none;
+}
+
+.producto__nombre a:hover {
+  text-decoration: underline;
+}
+
+.producto__texto {
+  color: var(--gris);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.producto__compra {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--s-2);
+  align-self: end;
+  padding-top: var(--s-1);
+}
+
+.precio {
+  font-family: var(--f-grotesca);
+  font-size: var(--t-1);
+  font-weight: 600;
+}
+
+/* Mensaje de estado para lectores de pantalla y para la vista */
+.aviso-vivo {
+  font-family: var(--f-grotesca);
+  font-size: var(--t--1);
+  color: var(--gris);
+}

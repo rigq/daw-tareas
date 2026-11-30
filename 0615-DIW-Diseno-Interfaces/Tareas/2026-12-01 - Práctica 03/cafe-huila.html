@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huila Las Brisas · Touny</title>
+  <meta name="description" content="Café de Colombia, lavado, tueste claro. Panela, naranja y nuez.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <script src="js/touny.js" defer></script>
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="cabecera__dentro envoltura">
+      <a class="logo" href="index.html" aria-label="Touny, inicio">
+        touny
+        <span class="logo__escala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <ul role="list">
+          <li><a href="cafes.html" aria-current="page">Cafés</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="historia.html">Historia</a></li>
+        </ul>
+      </nav>
+      <p class="cesta">Cesta <span class="cesta__n" data-cesta>0</span></p>
+    </div>
+  </header>
+
+    <main>
+
+    <section class="envoltura rejilla ficha" aria-labelledby="titulo-ficha">
+      <div class="galeria">
+        <div class="bolsa bolsa--grande t-3" role="img" aria-label="Foto pendiente: bolsa de Huila Las Brisas, 250 g">
+          <span class="bolsa__marca">touny</span>
+          <span class="bolsa__nombre">Huila<br>Las Brisas</span>
+          <span class="bolsa__pie"><span>Colombia, lavado, tueste claro</span><span>250 g</span></span>
+        </div>
+        <div class="foto" role="img" aria-label="Foto pendiente: la finca Las Brisas en Huila">
+          <span class="foto__nota">Foto: finca Las Brisas, Huila</span>
+        </div>
+        <div class="foto t-3" role="img" aria-label="Foto pendiente: grano tostado de cerca">
+          <span class="foto__nota">Foto: grano tostado</span>
+        </div>
+      </div>
+
+      <div class="compra">
+        <p class="migas"><a href="cafes.html">Cafés</a> / Huila Las Brisas</p>
+        <h1 id="titulo-ficha">Huila Las Brisas</h1>
+        <p class="chip t-3">Tueste claro</p>
+        <p class="entradilla">Panela, naranja y nuez. Un lavado dulce y redondo, el café con el que empezó Touny.</p>
+        <p class="compra__precio" data-precio>13,50 €</p>
+
+        <form class="formulario-compra" data-formulario-compra>
+          <fieldset>
+            <legend>Peso</legend>
+            <div class="pildoras">
+              <label class="pildora"><input type="radio" name="peso" value="250" data-precio-peso="13,50 €" checked>250 g</label>
+              <label class="pildora"><input type="radio" name="peso" value="1000" data-precio-peso="46,00 €">1 kg</label>
+            </div>
+          </fieldset>
+
+          <div class="campo">
+            <label for="molienda">Molienda</label>
+            <select id="molienda" name="molienda">
+              <option>En grano</option>
+              <option>Para filtro</option>
+              <option>Para espresso</option>
+              <option>Para cafetera italiana</option>
+              <option>Para prensa</option>
+            </select>
+          </div>
+
+          <div class="campo campo--cantidad">
+            <label for="cantidad">Cantidad</label>
+            <input id="cantidad" name="cantidad" type="number" min="1" max="20" value="1" data-cantidad>
+          </div>
+          <button class="boton" type="submit" data-anadir>Añadir a la cesta</button>
+          <p class="aviso-vivo" data-aviso aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="seccion envoltura" aria-label="Detalles del café">
+      <div class="rejilla detalles">
+        <div class="detalles__datos">
+          <h2>Ficha</h2>
+          <dl class="datos">
+            <dt>Finca</dt><dd>Las Brisas, familia Cuéllar</dd>
+            <dt>Región</dt><dd>Pitalito, Huila (Colombia)</dd>
+            <dt>Altitud</dt><dd>1750 m</dd>
+            <dt>Variedades</dt><dd>Caturra y Castillo</dd>
+            <dt>Proceso</dt><dd>Lavado, 36 horas de fermentación</dd>
+            <dt>Cosecha</dt><dd>2026</dd>
+            <dt>Tostado</dt><dd>Cada lunes en Valencia</dd>
+          </dl>
+        </div>
+
+        <div class="detalles__escala">
+          <h2>Dónde está en la escala</h2>
+          <ol class="escala-mini" aria-label="Escala de tueste">
+            <li class="t-1"><span>Crudo</span></li>
+            <li class="t-2"><span>Canela</span></li>
+            <li class="t-3" aria-current="true"><span>Claro</span></li>
+            <li class="t-4"><span>Avellana</span></li>
+            <li class="t-5"><span>Medio</span></li>
+            <li class="t-6"><span>Tostado</span></li>
+            <li class="t-7"><span>Oscuro</span></li>
+            <li class="t-8"><span>Muy oscuro</span></li>
+          </ol>
+          <p class="texto-gris" style="margin-top: var(--s-3)">Lo tostamos hasta el paso 3: se queda la acidez de la naranja y aparece el dulzor de la panela, sin notas de tostado.</p>
+        </div>
+
+        <div class="detalles__receta">
+          <h2>Cómo lo preparamos nosotros</h2>
+          <dl class="receta">
+            <div><dt>de café, molienda media</dt><dd>15 g</dd></div>
+            <div><dt>de agua</dt><dd>250 ml</dd></div>
+            <div><dt>temperatura del agua</dt><dd>93 °C</dd></div>
+            <div><dt>tiempo total en gotero 02</dt><dd>2:45</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="pie">
+    <div class="envoltura rejilla">
+      <div class="pie__marca">
+        <a class="logo" href="index.html" aria-label="Touny, inicio">
+          touny
+          <span class="logo__escala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </a>
+        <p>Microtostaduría de café de especialidad en Valencia desde 2019.</p>
+      </div>
+      <div class="pie__bloque pie__bloque--ancho">
+        <h2>Visítanos</h2>
+        <p>Carrer de Sueca 41, bajo<br>46006 Valencia</p>
+      </div>
+      <div class="pie__bloque pie__bloque--ancho">
+        <h2>Horario</h2>
+        <p>De martes a sábado<br>de 9:00 a 14:00</p>
+      </div>
+      <div class="pie__bloque">
+        <h2>Tienda</h2>
+        <ul role="list">
+          <li><a href="cafes.html">Cafés</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="historia.html">Historia</a></li>
+        </ul>
+      </div>
+      <p class="pie__aviso"><span>Tostamos los lunes y enviamos los martes.</span><span>© 2026 Touny</span></p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Control de Expedición</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<div class="caja">
+        <h1>Centro de Control de Expedición Científica</h1>
+        <p>Registra muestras planetarias, calcula costos de análisis y valida alertas de laboratorio.</p>
+        <p><span id="nivel-lab">Nivel 1 - Iniciado</span> | Muestras registradas: <span id="contador-muestras">0</span></p>
+    </div>
+
+     <div>
+            <h2>Registrar Nueva Muestra</h2>
+
+            <label for="codigo">Código de la muestra</label>
+            <input type="text" id="codigo" class="campo-texto" placeholder="Ej: MARTE-99">
+
+            <label for="planeta">Planeta de origen</label>
+            <select id="planeta">
+                <option value="Luna">Luna</option>
+                <option value="Marte">Marte</option>
+                <option value="Europa">Europa</option>
+            </select>
+
+            <label for="peso">Peso de la muestra (g)</label>
+            <input type="number" id="peso" class="campo-texto" placeholder="Ej: 120">
+
+            <button class="boton" onclick="registrarMuestra()">Analizar y Guardar Muestra</button>
+            <button class="boton boton-secundario" onclick="calcularEstadisticas()">Calcular Reporte Total</button>
+
+            <div id="consola-estado" class="alerta">Sistema listo para recibir datos.</div>
+        </div>
+    <script src="main.js"> </script>
+</body>
+</html>

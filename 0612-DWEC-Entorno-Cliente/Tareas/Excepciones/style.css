@@ -1,0 +1,21 @@
+body {
+    background-color: #030712;
+    color: #f3f4f6;
+    font-family: 'Rajdhani', sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: #38bdf8;
+}
+
+.caja {
+    background-color: rgba(17, 24, 39, 0.9);
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 950px;
+}

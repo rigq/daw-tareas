@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipo · Touny</title>
+  <meta name="description" content="Cafeteras y accesorios para preparar café de especialidad en casa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <script src="js/touny.js" defer></script>
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="cabecera__dentro envoltura">
+      <a class="logo" href="index.html" aria-label="Touny, inicio">
+        touny
+        <span class="logo__escala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <ul role="list">
+          <li><a href="cafes.html">Cafés</a></li>
+          <li><a href="equipo.html" aria-current="page">Equipo</a></li>
+          <li><a href="historia.html">Historia</a></li>
+        </ul>
+      </nav>
+      <p class="cesta">Cesta <span class="cesta__n" data-cesta>0</span></p>
+    </div>
+  </header>
+
+    <main>
+
+    <section class="cabecera-pagina envoltura" aria-labelledby="titulo-equipo">
+      <div class="rejilla">
+        <h1 id="titulo-equipo">Equipo</h1>
+        <p class="entradilla">Las cafeteras y accesorios que usamos en el tostador. Pocos, probados y fáciles de mantener.</p>
+      </div>
+    </section>
+
+    <section class="seccion envoltura" aria-labelledby="titulo-cafeteras">
+      <div class="rejilla">
+        <div class="seccion__cabecera">
+          <h2 id="titulo-cafeteras">Cafeteras</h2>
+          <p class="texto-gris">Para filtro, para espresso y para la italiana de toda la vida.</p>
+        </div>
+      </div>
+      <div class="tienda">
+        <article class="articulo articulo--destacado">
+          <div class="foto" role="img" aria-label="Foto pendiente: jarra de filtro de vidrio">
+            <span class="foto__nota">Foto: jarra de filtro de vidrio con café recién hecho</span>
+          </div>
+          <h3 class="producto__nombre">Jarra de filtro de vidrio, 6 tazas</h3>
+          <p class="producto__texto">Filtro grueso y extracción lenta: tazas limpias, para compartir. Es la que usamos para catar los cafés de canela.</p>
+          <div class="producto__compra"><span class="precio">49,00 €</span><button class="boton" type="button" data-anadir>Añadir a la cesta</button></div>
+        </article>
+        <article class="articulo">
+          <div class="foto" role="img" aria-label="Foto pendiente: gotero cerámico 02"><span class="foto__nota">Foto: gotero 02</span></div>
+          <h3 class="producto__nombre">Gotero cerámico 02</h3>
+          <p class="producto__texto">Para 1 o 2 tazas de filtro.</p>
+          <div class="producto__compra"><span class="precio">24,00 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+        <article class="articulo">
+          <div class="foto" role="img" aria-label="Foto pendiente: prensa de émbolo"><span class="foto__nota">Foto: prensa de émbolo</span></div>
+          <h3 class="producto__nombre">Prensa de émbolo, 1 l</h3>
+          <p class="producto__texto">Cuerpo y textura. Molienda gruesa, 4 minutos.</p>
+          <div class="producto__compra"><span class="precio">35,00 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+        <article class="articulo">
+          <div class="foto" role="img" aria-label="Foto pendiente: cafetera de pistón manual"><span class="foto__nota">Foto: cafetera de pistón</span></div>
+          <h3 class="producto__nombre">Cafetera de pistón manual</h3>
+          <p class="producto__texto">Una taza en un minuto. Ideal para viajar.</p>
+          <div class="producto__compra"><span class="precio">39,00 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+        <article class="articulo">
+          <div class="foto" role="img" aria-label="Foto pendiente: cafetera italiana de acero"><span class="foto__nota">Foto: cafetera italiana</span></div>
+          <h3 class="producto__nombre">Cafetera italiana de acero, 6 tazas</h3>
+          <p class="producto__texto">Acero inoxidable, apta para inducción.</p>
+          <div class="producto__compra"><span class="precio">42,00 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion envoltura" aria-labelledby="titulo-accesorios">
+      <div class="rejilla">
+        <div class="seccion__cabecera">
+          <h2 id="titulo-accesorios">Accesorios</h2>
+          <p class="texto-gris">Si solo compras una cosa, que sea el molinillo.</p>
+        </div>
+      </div>
+      <div class="tienda">
+        <article class="articulo">
+          <div class="foto" role="img" aria-label="Foto pendiente: báscula con temporizador"><span class="foto__nota">Foto: báscula</span></div>
+          <h3 class="producto__nombre">Báscula con temporizador</h3>
+          <p class="producto__texto">Pesa al décimo de gramo y cronometra la extracción.</p>
+          <div class="producto__compra"><span class="precio">45,00 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+        <article class="articulo articulo--destacado">
+          <div class="foto" role="img" aria-label="Foto pendiente: molinillo manual de muelas cónicas">
+            <span class="foto__nota">Foto: molinillo manual sobre la mesa de cata</span>
+          </div>
+          <h3 class="producto__nombre">Molinillo manual de muelas cónicas</h3>
+          <p class="producto__texto">Lo que más cambia una taza en casa. Molienda regular, de espresso a prensa, en 40 pasos.</p>
+          <div class="producto__compra"><span class="precio">89,00 €</span><button class="boton" type="button" data-anadir>Añadir a la cesta</button></div>
+        </article>
+        <article class="articulo">
+          <div class="foto" role="img" aria-label="Foto pendiente: hervidor de cuello de cisne"><span class="foto__nota">Foto: hervidor</span></div>
+          <h3 class="producto__nombre">Hervidor de cuello de cisne</h3>
+          <p class="producto__texto">Chorro fino y temperatura elegida al grado.</p>
+          <div class="producto__compra"><span class="precio">65,00 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+        <article class="articulo">
+          <div class="foto" role="img" aria-label="Foto pendiente: filtros de papel"><span class="foto__nota">Foto: filtros 02</span></div>
+          <h3 class="producto__nombre">Filtros de papel 02, 100 unidades</h3>
+          <p class="producto__texto">Sin blanquear. Enjuágalos antes de usarlos.</p>
+          <div class="producto__compra"><span class="precio">6,00 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+        <article class="articulo">
+          <div class="foto t-3" role="img" aria-label="Foto pendiente: taza de gres Touny"><span class="foto__nota">Foto: taza de gres</span></div>
+          <h3 class="producto__nombre">Taza de gres Touny</h3>
+          <p class="producto__texto">Hecha en Manises. 220 ml.</p>
+          <div class="producto__compra"><span class="precio">14,00 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+  <footer class="pie">
+    <div class="envoltura rejilla">
+      <div class="pie__marca">
+        <a class="logo" href="index.html" aria-label="Touny, inicio">
+          touny
+          <span class="logo__escala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </a>
+        <p>Microtostaduría de café de especialidad en Valencia desde 2019.</p>
+      </div>
+      <div class="pie__bloque pie__bloque--ancho">
+        <h2>Visítanos</h2>
+        <p>Carrer de Sueca 41, bajo<br>46006 Valencia</p>
+      </div>
+      <div class="pie__bloque pie__bloque--ancho">
+        <h2>Horario</h2>
+        <p>De martes a sábado<br>de 9:00 a 14:00</p>
+      </div>
+      <div class="pie__bloque">
+        <h2>Tienda</h2>
+        <ul role="list">
+          <li><a href="cafes.html">Cafés</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="historia.html">Historia</a></li>
+        </ul>
+      </div>
+      <p class="pie__aviso"><span>Tostamos los lunes y enviamos los martes.</span><span>© 2026 Touny</span></p>
+    </div>
+  </footer>
+
+</body>
+</html>

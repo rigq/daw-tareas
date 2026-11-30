@@ -1,0 +1,368 @@
+/* =========================================================
+   TOUNY · Base: reset, tipografía, rejilla, cabecera y pie
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  /* El body es una rejilla de 3 filas: cabecera, contenido y pie.
+     "1fr" en la fila central empuja el pie al final aunque haya poco contenido. */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--f-serif);
+  font-size: var(--t-0);
+  line-height: 1.6;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- Tipografía --- */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--f-grotesca);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--t-6);
+}
+
+h2 {
+  font-size: var(--t-5);
+}
+
+h3 {
+  font-size: var(--t-2);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+p {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+.entradilla {
+  font-size: var(--t-1);
+  line-height: 1.55;
+}
+
+.texto-gris {
+  color: var(--gris);
+}
+
+/* =========================================================
+   REJILLA BASE
+   .envoltura limita el ancho; .rejilla reparte 12 columnas.
+   Cada sección decide cuántas columnas ocupan sus hijos.
+   ========================================================= */
+
+.envoltura {
+  width: min(100% - 2 * var(--margen), var(--ancho-max));
+  margin-inline: auto;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.seccion {
+  padding-block: var(--s-7);
+}
+
+.seccion + .seccion {
+  border-top: 1px solid var(--linea);
+}
+
+/* Cabecera de sección: título a la izquierda (7 col) y texto/enlace a la derecha (5 col),
+   alineados por la línea base. */
+.seccion__cabecera {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: end;
+  margin-bottom: var(--s-5);
+}
+
+.seccion__cabecera > :first-child {
+  grid-column: 1 / span 7;
+}
+
+.seccion__cabecera > :last-child:not(:first-child) {
+  grid-column: 9 / -1;
+}
+
+/* =========================================================
+   CABECERA
+   Grid con áreas con nombre: logo · navegación · cesta.
+   ========================================================= */
+
+.cabecera {
+  border-bottom: 1px solid var(--linea);
+  background: var(--papel);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.cabecera__dentro {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "logo nav cesta";
+  align-items: center;
+  column-gap: var(--s-5);
+  min-height: 4.5rem;
+}
+
+.logo {
+  grid-area: logo;
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  justify-self: start;
+  justify-content: start;
+  align-items: center;
+  column-gap: 0.6rem;
+  font-family: var(--f-grotesca);
+  font-weight: 600;
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+/* Marca: la escala de tueste en miniatura, 8 barras en una rejilla de 8 columnas */
+.logo__escala {
+  display: grid;
+  grid-template-columns: repeat(8, 0.25rem);
+  height: 1.1rem;
+}
+
+.logo__escala i:nth-child(1) { background: var(--tueste-1); }
+.logo__escala i:nth-child(2) { background: var(--tueste-2); }
+.logo__escala i:nth-child(3) { background: var(--tueste-3); }
+.logo__escala i:nth-child(4) { background: var(--tueste-4); }
+.logo__escala i:nth-child(5) { background: var(--tueste-5); }
+.logo__escala i:nth-child(6) { background: var(--tueste-6); }
+.logo__escala i:nth-child(7) { background: var(--tueste-7); }
+.logo__escala i:nth-child(8) { background: var(--tueste-8); }
+
+.nav {
+  grid-area: nav;
+}
+
+.nav ul {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  column-gap: var(--s-4);
+}
+
+.nav a {
+  font-family: var(--f-grotesca);
+  font-size: var(--t-1);
+  text-decoration: none;
+  padding-block: 0.25rem;
+  border-bottom: 1px solid transparent;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  border-bottom-color: currentColor;
+}
+
+.cesta {
+  grid-area: cesta;
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 0.5rem;
+  font-family: var(--f-grotesca);
+}
+
+.cesta__n {
+  display: grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding-inline: 0.4rem;
+  border-radius: var(--radio-control);
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: var(--t--1);
+  font-weight: 600;
+}
+
+@media (max-width: 40rem) {
+  .cabecera__dentro {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo cesta"
+      "nav  nav";
+    row-gap: 0.25rem;
+    padding-block: 0.75rem;
+  }
+
+  .nav ul {
+    column-gap: var(--s-3);
+  }
+}
+
+/* =========================================================
+   PIE
+   ========================================================= */
+
+.pie {
+  background: var(--tinta);
+  color: var(--papel);
+  padding-block: var(--s-6) var(--s-4);
+  margin-top: var(--s-6);
+}
+
+.pie .rejilla {
+  row-gap: var(--s-5);
+}
+
+.pie h2 {
+  font-size: var(--t-1);
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-bottom: var(--s-1);
+}
+
+.pie__marca {
+  grid-column: 1 / span 4;
+}
+
+.pie__marca .logo {
+  font-size: 2.25rem;
+  margin-bottom: var(--s-2);
+}
+
+.pie__bloque {
+  grid-column: span 2;
+}
+
+.pie__bloque--ancho {
+  grid-column: span 3;
+}
+
+.pie ul {
+  display: grid;
+  row-gap: 0.25rem;
+}
+
+.pie p,
+.pie li {
+  color: #C9CAC3;
+}
+
+.pie__aviso {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-2);
+  max-width: none;
+  padding-top: var(--s-3);
+  border-top: 1px solid #3A3B37;
+  font-family: var(--f-grotesca);
+  font-size: var(--t--1);
+}
+
+@media (max-width: 60rem) {
+  .pie__marca {
+    grid-column: 1 / -1;
+  }
+
+  .pie__bloque,
+  .pie__bloque--ancho {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 40rem) {
+  .pie__bloque,
+  .pie__bloque--ancho {
+    grid-column: 1 / -1;
+  }
+
+  .pie__aviso {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Movimiento reducido: sin transiciones ni animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

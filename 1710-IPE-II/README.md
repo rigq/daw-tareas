@@ -7,7 +7,7 @@
 
 | | Cierre | Nombre | Entrega | Calificación |
 |---|---|---|---|---|
-| ⏳ | 25/11/2026 14:25 | [Actividad 1 - Primeros pasos en la creación de nuestra empresa.](Tareas/2026-11-25%20-%20Actividad%201%20-%20Primeros%20pasos%20en%20la%20creaci%C3%B3n%20de%20nuestra%20empresa.md) | Todavía no se han realizado envíos | Sin calificar |
+| ❌ | 25/11/2026 14:25 | [Actividad 1 - Primeros pasos en la creación de nuestra empresa.](Tareas/2026-11-25%20-%20Actividad%201%20-%20Primeros%20pasos%20en%20la%20creaci%C3%B3n%20de%20nuestra%20empresa.md) | Todavía no se han realizado envíos | Sin calificar |
 
 ## Apuntes
 

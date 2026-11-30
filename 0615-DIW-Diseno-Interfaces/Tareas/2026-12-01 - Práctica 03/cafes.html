@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Los cafés · Touny</title>
+  <meta name="description" content="Ocho cafés de especialidad tostados claro en Valencia, ordenados por tueste o por altitud.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <script src="js/touny.js" defer></script>
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="cabecera__dentro envoltura">
+      <a class="logo" href="index.html" aria-label="Touny, inicio">
+        touny
+        <span class="logo__escala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <ul role="list">
+          <li><a href="cafes.html" aria-current="page">Cafés</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="historia.html">Historia</a></li>
+        </ul>
+      </nav>
+      <p class="cesta">Cesta <span class="cesta__n" data-cesta>0</span></p>
+    </div>
+  </header>
+
+    <main>
+
+    <section class="cabecera-pagina envoltura" aria-labelledby="titulo-cafes">
+      <div class="rejilla">
+        <h1 id="titulo-cafes">Los cafés</h1>
+        <p class="entradilla">Ocho cafés de siete países, todos tostados en Valencia esta semana. Cada uno está colocado en la columna de su tueste.</p>
+      </div>
+    </section>
+
+    <section class="envoltura" aria-label="Catálogo de cafés">
+      <div class="controles">
+        <div class="control" role="group" aria-labelledby="ctl-vista">
+          <span class="control__titulo" id="ctl-vista">Ordenar</span>
+          <div class="pildoras">
+            <button class="pildora" type="button" data-vista-boton="tueste" aria-pressed="true">Por tueste</button>
+            <button class="pildora" type="button" data-vista-boton="altitud" aria-pressed="false">Por altitud</button>
+          </div>
+        </div>
+        <div class="control" role="group" aria-labelledby="ctl-proceso">
+          <span class="control__titulo" id="ctl-proceso">Proceso</span>
+          <div class="pildoras">
+            <button class="pildora" type="button" data-filtro="proceso" data-valor="todos" aria-pressed="true">Todos</button>
+            <button class="pildora" type="button" data-filtro="proceso" data-valor="lavado" aria-pressed="false">Lavado</button>
+            <button class="pildora" type="button" data-filtro="proceso" data-valor="honey" aria-pressed="false">Honey</button>
+            <button class="pildora" type="button" data-filtro="proceso" data-valor="natural" aria-pressed="false">Natural</button>
+          </div>
+        </div>
+        <div class="control" role="group" aria-labelledby="ctl-metodo">
+          <span class="control__titulo" id="ctl-metodo">Para preparar en</span>
+          <div class="pildoras">
+            <button class="pildora" type="button" data-filtro="metodo" data-valor="todos" aria-pressed="true">Cualquiera</button>
+            <button class="pildora" type="button" data-filtro="metodo" data-valor="filtro" aria-pressed="false">Filtro</button>
+            <button class="pildora" type="button" data-filtro="metodo" data-valor="espresso" aria-pressed="false">Espresso</button>
+          </div>
+        </div>
+        <p class="aviso-vivo" data-contador aria-live="polite">8 cafés</p>
+      </div>
+
+      <div class="catalogo" data-catalogo data-vista="tueste">
+
+        <!-- Cabeceras de la vista por tueste: una por columna -->
+        <div class="cat-cab t-2" data-col="2"><strong>Canela</strong><span>Ácido y floral, para filtro</span></div>
+        <div class="cat-cab t-3" data-col="3"><strong>Claro</strong><span>Dulce y con fruta</span></div>
+        <div class="cat-cab t-4" data-col="4"><strong>Avellana</strong><span>Filtro o espresso</span></div>
+        <div class="cat-cab t-5" data-col="5"><strong>Medio</strong><span>Para espresso y con leche</span></div>
+
+        <!-- Cabeceras y eje de la vista por altitud -->
+        <div class="cat-proceso" data-proceso="lavado">Lavado</div>
+        <div class="cat-proceso" data-proceso="honey">Honey</div>
+        <div class="cat-proceso" data-proceso="natural">Natural</div>
+        <div class="cat-eje" style="--fila: 2">2200 m</div>
+        <div class="cat-eje" style="--fila: 6">2000 m</div>
+        <div class="cat-eje" style="--fila: 10">1800 m</div>
+        <div class="cat-eje" style="--fila: 14">1600 m</div>
+        <div class="cat-eje" style="--fila: 18">1400 m</div>
+        <div class="cat-eje" style="--fila: 22">1200 m</div>
+
+        <!-- Los 8 cafés. --fila = fila de la vista por altitud: (2200 − altitud) / 50 + 2 -->
+        <article class="producto t-2" data-tueste="2" data-proceso="natural" data-metodo="filtro" data-altitud="2150" style="--fila: 3">
+          <div class="bolsa t-2" role="img" aria-label="Foto pendiente: bolsa de Guji Uraga">
+            <span class="bolsa__marca">touny</span>
+            <span class="bolsa__nombre">Guji<br>Uraga</span>
+            <span class="bolsa__pie"><span>Etiopía</span><span>250 g</span></span>
+          </div>
+          <h2 class="producto__nombre"><a href="cafe-huila.html">Guji Uraga</a></h2>
+          <p class="producto__texto">Etiopía, 2150 m, natural</p>
+          <p class="producto__texto">Arándano, jazmín y cacao.</p>
+          <div class="producto__compra"><span class="precio">16,50 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+
+        <article class="producto t-2" data-tueste="2" data-proceso="lavado" data-metodo="filtro" data-altitud="1850" style="--fila: 9">
+          <div class="bolsa t-2" role="img" aria-label="Foto pendiente: bolsa de Nyeri Gatomboya">
+            <span class="bolsa__marca">touny</span>
+            <span class="bolsa__nombre">Nyeri<br>Gatomboya</span>
+            <span class="bolsa__pie"><span>Kenia</span><span>250 g</span></span>
+          </div>
+          <h2 class="producto__nombre"><a href="cafe-huila.html">Nyeri Gatomboya</a></h2>
+          <p class="producto__texto">Kenia, 1850 m, lavado</p>
+          <p class="producto__texto">Grosella negra y pomelo.</p>
+          <div class="producto__compra"><span class="precio">17,00 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+
+        <article class="producto t-3" data-tueste="3" data-proceso="lavado" data-metodo="filtro" data-altitud="1750" style="--fila: 11">
+          <div class="bolsa t-3" role="img" aria-label="Foto pendiente: bolsa de Huila Las Brisas">
+            <span class="bolsa__marca">touny</span>
+            <span class="bolsa__nombre">Huila<br>Las Brisas</span>
+            <span class="bolsa__pie"><span>Colombia</span><span>250 g</span></span>
+          </div>
+          <h2 class="producto__nombre"><a href="cafe-huila.html">Huila Las Brisas</a></h2>
+          <p class="producto__texto">Colombia, 1750 m, lavado</p>
+          <p class="producto__texto">Panela, naranja y nuez.</p>
+          <div class="producto__compra"><span class="precio">13,50 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+
+        <article class="producto t-3" data-tueste="3" data-proceso="lavado" data-metodo="filtro" data-altitud="1900" style="--fila: 8">
+          <div class="bolsa t-3" role="img" aria-label="Foto pendiente: bolsa de Huehuetenango">
+            <span class="bolsa__marca">touny</span>
+            <span class="bolsa__nombre">Huehue&shy;tenango</span>
+            <span class="bolsa__pie"><span>Guatemala</span><span>250 g</span></span>
+          </div>
+          <h2 class="producto__nombre"><a href="cafe-huila.html">Huehuetenango</a></h2>
+          <p class="producto__texto">Guatemala, 1900 m, lavado</p>
+          <p class="producto__texto">Manzana roja y chocolate con leche.</p>
+          <div class="producto__compra"><span class="precio">14,00 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+
+        <article class="producto t-3" data-tueste="3" data-proceso="honey" data-metodo="filtro" data-altitud="1650" style="--fila: 13">
+          <div class="bolsa t-3" role="img" aria-label="Foto pendiente: bolsa de Tarrazú Honey">
+            <span class="bolsa__marca">touny</span>
+            <span class="bolsa__nombre">Tarrazú<br>Honey</span>
+            <span class="bolsa__pie"><span>Costa Rica</span><span>250 g</span></span>
+          </div>
+          <h2 class="producto__nombre"><a href="cafe-huila.html">Tarrazú Honey</a></h2>
+          <p class="producto__texto">Costa Rica, 1650 m, honey</p>
+          <p class="producto__texto">Miel, melocotón y almendra.</p>
+          <div class="producto__compra"><span class="precio">14,50 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+
+        <article class="producto t-4" data-tueste="4" data-proceso="lavado" data-metodo="filtro espresso" data-altitud="1800" style="--fila: 10">
+          <div class="bolsa t-4" role="img" aria-label="Foto pendiente: bolsa de Gisenyi">
+            <span class="bolsa__marca">touny</span>
+            <span class="bolsa__nombre">Gisenyi</span>
+            <span class="bolsa__pie"><span>Ruanda</span><span>250 g</span></span>
+          </div>
+          <h2 class="producto__nombre"><a href="cafe-huila.html">Gisenyi</a></h2>
+          <p class="producto__texto">Ruanda, 1800 m, lavado</p>
+          <p class="producto__texto">Ciruela y té negro.</p>
+          <div class="producto__compra"><span class="precio">15,00 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+
+        <article class="producto t-4" data-tueste="4" data-proceso="lavado" data-metodo="filtro espresso" data-altitud="1700" style="--fila: 12">
+          <div class="bolsa t-4" role="img" aria-label="Foto pendiente: bolsa de Descafeinado Huila">
+            <span class="bolsa__marca">touny</span>
+            <span class="bolsa__nombre">Descafeinado<br>Huila</span>
+            <span class="bolsa__pie"><span>Colombia</span><span>250 g</span></span>
+          </div>
+          <h2 class="producto__nombre"><a href="cafe-huila.html">Descafeinado Huila</a></h2>
+          <p class="producto__texto">Colombia, 1700 m, lavado. Descafeinado con agua de caña.</p>
+          <p class="producto__texto">Caramelo y cacao.</p>
+          <div class="producto__compra"><span class="precio">13,00 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+
+        <article class="producto t-5" data-tueste="5" data-proceso="natural" data-metodo="espresso" data-altitud="1150" style="--fila: 23">
+          <div class="bolsa t-5" role="img" aria-label="Foto pendiente: bolsa de Cerrado Mineiro">
+            <span class="bolsa__marca">touny</span>
+            <span class="bolsa__nombre">Cerrado<br>Mineiro</span>
+            <span class="bolsa__pie"><span>Brasil</span><span>250 g</span></span>
+          </div>
+          <h2 class="producto__nombre"><a href="cafe-huila.html">Cerrado Mineiro</a></h2>
+          <p class="producto__texto">Brasil, 1150 m, natural</p>
+          <p class="producto__texto">Cacahuete y chocolate negro.</p>
+          <div class="producto__compra"><span class="precio">11,50 €</span><button class="boton boton--claro" type="button" data-anadir>Añadir</button></div>
+        </article>
+
+        <div class="catalogo__vacio" data-vacio hidden>
+          <p class="entradilla">Ningún café cumple esos dos filtros a la vez.</p>
+          <button class="boton boton--claro" type="button" data-quitar-filtros>Quitar los filtros</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="pie">
+    <div class="envoltura rejilla">
+      <div class="pie__marca">
+        <a class="logo" href="index.html" aria-label="Touny, inicio">
+          touny
+          <span class="logo__escala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </a>
+        <p>Microtostaduría de café de especialidad en Valencia desde 2019.</p>
+      </div>
+      <div class="pie__bloque pie__bloque--ancho">
+        <h2>Visítanos</h2>
+        <p>Carrer de Sueca 41, bajo<br>46006 Valencia</p>
+      </div>
+      <div class="pie__bloque pie__bloque--ancho">
+        <h2>Horario</h2>
+        <p>De martes a sábado<br>de 9:00 a 14:00</p>
+      </div>
+      <div class="pie__bloque">
+        <h2>Tienda</h2>
+        <ul role="list">
+          <li><a href="cafes.html">Cafés</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="historia.html">Historia</a></li>
+        </ul>
+      </div>
+      <p class="pie__aviso"><span>Tostamos los lunes y enviamos los martes.</span><span>© 2026 Touny</span></p>
+    </div>
+  </footer>
+
+</body>
+</html>

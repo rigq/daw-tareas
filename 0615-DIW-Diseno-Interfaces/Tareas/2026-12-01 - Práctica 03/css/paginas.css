@@ -1,0 +1,1104 @@
+/* =========================================================
+   TOUNY · Estilos por página
+   ========================================================= */
+
+/* =========================================================
+   INICIO · PORTADA Y BANDA DE TUESTE
+   ========================================================= */
+
+.portada {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  row-gap: var(--s-4);
+  height: calc(100svh - 4.5rem);
+  min-height: 38rem;
+  padding-block: var(--s-4);
+}
+
+.portada__texto {
+  align-items: end;
+}
+
+.portada__texto h1 {
+  grid-column: 1 / span 9;
+  max-width: 14ch;
+  font-size: clamp(2.75rem, 1.2rem + 4.6vw, 5.25rem);
+}
+
+/* La banda ocupa todo el alto que sobra bajo el titular */
+.portada__escala {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 0;
+}
+
+.portada__intro {
+  grid-column: 10 / -1;
+  display: grid;
+  row-gap: var(--s-3);
+  justify-items: start;
+}
+
+/* --- La banda ---
+   Una rejilla de 8 columnas, una por paso de tueste.
+   El ancho de cada columna sale de una variable (--f1 … --f8).
+   Al pasar el ratón o enfocar un paso, :has() cambia esas variables
+   y grid-template-columns se anima: la celda activa se ensancha. */
+.banda {
+  --f1: 1fr; --f2: 1fr; --f3: 5fr; --f4: 1fr;
+  --f5: 1fr; --f6: 1fr; --f7: 1fr; --f8: 1fr;
+
+  display: grid;
+  grid-template-columns: var(--f1) var(--f2) var(--f3) var(--f4) var(--f5) var(--f6) var(--f7) var(--f8);
+  min-height: 18rem;
+  padding: 0;
+  list-style: none;
+  transition: grid-template-columns var(--transicion), grid-template-rows var(--transicion);
+}
+
+/* Paso 3 (Claro) está abierto por defecto: es el tueste de la casa.
+   Si se activa otro paso, ese se abre y el 3 se cierra. */
+.banda:has(> :nth-child(1):is(:hover, :focus-within)) { --f1: 5fr; --f3: 1fr; }
+.banda:has(> :nth-child(2):is(:hover, :focus-within)) { --f2: 5fr; --f3: 1fr; }
+.banda:has(> :nth-child(4):is(:hover, :focus-within)) { --f4: 5fr; --f3: 1fr; }
+.banda:has(> :nth-child(5):is(:hover, :focus-within)) { --f5: 5fr; --f3: 1fr; }
+.banda:has(> :nth-child(6):is(:hover, :focus-within)) { --f6: 5fr; --f3: 1fr; }
+.banda:has(> :nth-child(7):is(:hover, :focus-within)) { --f7: 5fr; --f3: 1fr; }
+.banda:has(> :nth-child(8):is(:hover, :focus-within)) { --f8: 5fr; --f3: 1fr; }
+
+/* Cada paso es a su vez una rejilla: número arriba, nombre y detalle abajo */
+.paso {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  padding: var(--s-2);
+  background: var(--c);
+  color: var(--sobre);
+  font-family: var(--f-grotesca);
+  overflow: hidden;
+  cursor: default;
+  animation: paso-entra 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+.paso:nth-child(1) { --i: 0; }
+.paso:nth-child(2) { --i: 1; }
+.paso:nth-child(3) { --i: 2; }
+.paso:nth-child(4) { --i: 3; }
+.paso:nth-child(5) { --i: 4; }
+.paso:nth-child(6) { --i: 5; }
+.paso:nth-child(7) { --i: 6; }
+.paso:nth-child(8) { --i: 7; }
+
+/* La única animación que no provoca el usuario: la escala "se tuesta" de izquierda a derecha */
+@keyframes paso-entra {
+  from { clip-path: inset(100% 0 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+.paso:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: -3px;
+}
+
+.paso__n {
+  font-size: var(--t--1);
+  font-weight: 600;
+}
+
+.paso__nombre {
+  grid-row: 3;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  justify-self: start;
+  font-size: var(--t-1);
+  white-space: nowrap;
+}
+
+.paso__detalle {
+  grid-row: 3;
+  display: grid;
+  row-gap: var(--s-2);
+  visibility: hidden;
+  opacity: 0;
+  min-width: 16rem;
+}
+
+.paso__detalle p {
+  font-family: var(--f-serif);
+  font-size: var(--t-1);
+  line-height: 1.4;
+  max-width: 30ch;
+}
+
+.paso__detalle ul {
+  display: grid;
+  row-gap: 0.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.paso__detalle a {
+  font-weight: 600;
+}
+
+/* Paso abierto: el que tiene hover/foco, o el 3 si no hay ninguno activo */
+.paso:is(:hover, :focus-within) .paso__nombre,
+.banda:not(:has(> :is(:hover, :focus-within))) > :nth-child(3) .paso__nombre {
+  display: none;
+}
+
+.paso:is(:hover, :focus-within) .paso__detalle,
+.banda:not(:has(> :is(:hover, :focus-within))) > :nth-child(3) .paso__detalle {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 300ms 150ms;
+}
+
+.paso__titulo {
+  font-size: var(--t-4);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.banda__leyenda {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-2);
+  max-width: none;
+  margin-top: var(--s-1);
+  font-family: var(--f-grotesca);
+  font-size: var(--t--1);
+  color: var(--gris);
+}
+
+/* En tablet y móvil la banda gira: 8 filas en vez de 8 columnas */
+@media (max-width: 60rem) {
+  .portada {
+    height: auto;
+    min-height: 0;
+  }
+
+  .portada__texto h1,
+  .portada__intro {
+    grid-column: 1 / -1;
+  }
+
+  .banda {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--f1) var(--f2) var(--f3) var(--f4) var(--f5) var(--f6) var(--f7) var(--f8);
+    height: 42rem;
+    min-height: 0;
+  }
+
+  .paso {
+    grid-template-columns: 2rem 1fr;
+    grid-template-rows: auto;
+    align-items: start;
+    column-gap: var(--s-1);
+    padding-block: 0.6rem;
+  }
+
+  .paso__nombre,
+  .paso__detalle {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .paso__nombre {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .paso__detalle {
+    min-width: 0;
+  }
+
+  .paso__titulo {
+    font-size: var(--t-3);
+  }
+}
+
+/* --- Café del mes --- */
+.destacado {
+  align-items: center;
+}
+
+.destacado__bolsa {
+  grid-column: 2 / span 4;
+}
+
+.destacado__texto {
+  grid-column: 7 / -1;
+  display: grid;
+  row-gap: var(--s-3);
+  justify-items: start;
+}
+
+.destacado__compra {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+/* --- Vista previa de cafés: 3 anchos distintos (5 + 3 + 4) --- */
+.previa > :nth-child(2) { grid-column: 1 / span 5; }
+.previa > :nth-child(3) { grid-column: 6 / span 3; }
+.previa > :nth-child(4) { grid-column: 9 / span 4; }
+
+.previa .producto > .bolsa {
+  align-self: end;
+}
+
+/* --- Equipo en portada: 7 + 5, con dos piezas apiladas a la derecha --- */
+.equipo-portada__grande {
+  grid-column: 1 / span 7;
+  grid-row: 2 / span 2;
+}
+
+.equipo-portada__pieza {
+  grid-column: 8 / -1;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: var(--s-3);
+  align-items: start;
+}
+
+.equipo-portada__pieza .foto {
+  --proporcion: 1;
+}
+
+.equipo-portada__grande .foto {
+  --proporcion: 4 / 3;
+  margin-bottom: var(--s-2);
+}
+
+.pieza__texto {
+  display: grid;
+  row-gap: 0.4rem;
+  justify-items: start;
+}
+
+/* --- Cómo trabajamos: secuencia real de 3 pasos --- */
+.proceso {
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.proceso li {
+  grid-column: span 4;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  row-gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 2px solid var(--tinta);
+  counter-increment: paso;
+}
+
+.proceso li::before {
+  content: counter(paso);
+  font-family: var(--f-grotesca);
+  font-weight: 300;
+  font-size: var(--t-5);
+  line-height: 1;
+}
+
+@media (max-width: 60rem) {
+  .destacado__bolsa,
+  .destacado__texto {
+    grid-column: 1 / -1;
+  }
+
+  .destacado__bolsa {
+    max-width: 28rem;
+  }
+
+  .previa > :nth-child(n) {
+    grid-column: span 6;
+  }
+
+  .previa > :nth-child(2) {
+    grid-column: 1 / -1;
+  }
+
+  .equipo-portada__grande,
+  .equipo-portada__pieza {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .proceso li {
+    grid-column: 1 / -1;
+  }
+
+  .seccion__cabecera > :first-child,
+  .seccion__cabecera > :last-child:not(:first-child) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .previa > :nth-child(n) {
+    grid-column: 1 / -1;
+  }
+
+  .destacado__compra {
+    grid-template-columns: auto 1fr;
+  }
+
+  .destacado__compra .enlace {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================================
+   CATÁLOGO
+   ========================================================= */
+
+.cabecera-pagina {
+  padding-block: var(--s-6) var(--s-5);
+}
+
+.cabecera-pagina .rejilla {
+  align-items: end;
+}
+
+.cabecera-pagina h1 {
+  grid-column: 1 / span 7;
+}
+
+.cabecera-pagina p {
+  grid-column: 9 / -1;
+}
+
+/* Controles: 4 zonas en una fila; en móvil se apilan */
+.controles {
+  display: grid;
+  grid-template-columns: auto auto auto 1fr;
+  align-items: end;
+  gap: var(--s-3) var(--s-5);
+  padding-block: var(--s-3);
+  border-block: 1px solid var(--linea);
+  margin-bottom: var(--s-5);
+}
+
+.control {
+  display: grid;
+  row-gap: 0.5rem;
+}
+
+.control__titulo {
+  font-family: var(--f-grotesca);
+  font-size: var(--t--1);
+  color: var(--gris);
+}
+
+.controles .aviso-vivo {
+  justify-self: end;
+}
+
+/* --- El catálogo en sí --- */
+.catalogo {
+  display: grid;
+  column-gap: var(--gap);
+  position: relative;
+}
+
+/* Elementos que solo existen en una de las dos vistas */
+.cat-eje,
+.cat-proceso {
+  display: none;
+}
+
+/* ---------- VISTA POR TUESTE ----------
+   4 columnas = pasos 2, 3, 4 y 5. Cada café cae en la columna de su tueste.
+   grid-auto-flow: dense rellena hacia arriba cada columna. */
+.catalogo[data-vista="tueste"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  row-gap: 0.5rem;
+}
+
+.cat-cab {
+  grid-row: 1;
+  display: grid;
+  grid-template-rows: 0.5rem auto auto;
+  row-gap: 0.4rem;
+  margin-bottom: var(--s-3);
+  font-family: var(--f-grotesca);
+}
+
+.cat-cab::before {
+  content: "";
+  background: var(--c);
+}
+
+.cat-cab strong {
+  font-size: var(--t-2);
+  font-weight: 400;
+}
+
+.cat-cab span {
+  font-size: var(--t--1);
+  color: var(--gris);
+}
+
+.cat-cab[data-col="2"], .catalogo[data-vista="tueste"] .producto[data-tueste="2"] { grid-column: 1; }
+.cat-cab[data-col="3"], .catalogo[data-vista="tueste"] .producto[data-tueste="3"] { grid-column: 2; }
+.cat-cab[data-col="4"], .catalogo[data-vista="tueste"] .producto[data-tueste="4"] { grid-column: 3; }
+.cat-cab[data-col="5"], .catalogo[data-vista="tueste"] .producto[data-tueste="5"] { grid-column: 4; }
+
+.catalogo[data-vista="tueste"] .producto {
+  margin-bottom: var(--s-5);
+}
+
+/* ---------- VISTA POR ALTITUD ----------
+   Un gráfico hecho con Grid:
+   columnas = eje de altitud + 3 procesos;
+   filas    = franjas de 50 m, de 2200 m (fila 2) a 1100 m (fila 24).
+   Cada café se coloca en la fila de su altitud (--fila, en el HTML)
+   y en la columna de su proceso. */
+.catalogo[data-vista="altitud"] {
+  grid-template-columns: 5rem repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto repeat(23, 2.6rem);
+}
+
+.catalogo[data-vista="altitud"] .cat-cab {
+  display: none;
+}
+
+.catalogo[data-vista="altitud"] .cat-proceso {
+  display: block;
+  grid-row: 1;
+  padding-bottom: var(--s-2);
+  font-family: var(--f-grotesca);
+  font-size: var(--t-2);
+}
+
+.cat-proceso[data-proceso="lavado"]  { grid-column: 2; }
+.cat-proceso[data-proceso="honey"]   { grid-column: 3; }
+.cat-proceso[data-proceso="natural"] { grid-column: 4; }
+
+/* Líneas de referencia cada 200 m: ocupan toda la fila de lado a lado */
+.catalogo[data-vista="altitud"] .cat-eje {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: center;
+  grid-column: 1 / -1;
+  grid-row: var(--fila);
+  font-family: var(--f-grotesca);
+  font-size: var(--t--1);
+  color: var(--gris);
+}
+
+.cat-eje::after {
+  content: "";
+  height: 1px;
+  background: var(--linea);
+}
+
+.catalogo[data-vista="altitud"] .producto {
+  grid-row: var(--fila);
+  grid-template-rows: none;
+  grid-template-columns: 0.9rem auto auto;
+  justify-content: start;
+  align-items: center;
+  column-gap: 0.6rem;
+  position: relative;
+  padding-inline: 0.5rem 0.75rem;
+  background: var(--papel);
+  justify-self: start;
+}
+
+.catalogo[data-vista="altitud"] .producto::before {
+  content: "";
+  width: 0.9rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.catalogo[data-vista="altitud"] .producto::after {
+  content: attr(data-altitud) " m";
+  font-family: var(--f-grotesca);
+  font-size: var(--t--1);
+  color: var(--gris);
+}
+
+.catalogo[data-vista="altitud"] .producto > :not(.producto__nombre) {
+  display: none;
+}
+
+.catalogo[data-vista="altitud"] .producto__nombre {
+  font-size: var(--t-0);
+  font-weight: 600;
+}
+
+.catalogo[data-vista="altitud"] .producto[data-proceso="lavado"]  { grid-column: 2; }
+.catalogo[data-vista="altitud"] .producto[data-proceso="honey"]   { grid-column: 3; }
+.catalogo[data-vista="altitud"] .producto[data-proceso="natural"] { grid-column: 4; }
+
+.catalogo__vacio {
+  grid-column: 1 / -1;
+  display: grid;
+  row-gap: var(--s-2);
+  justify-items: start;
+  padding-block: var(--s-6);
+}
+
+.catalogo__vacio[hidden] {
+  display: none;
+}
+
+/* Tablet: la vista por tueste pasa a 2 columnas libres; la de altitud se mantiene */
+@media (max-width: 60rem) {
+  .cabecera-pagina h1,
+  .cabecera-pagina p {
+    grid-column: 1 / -1;
+  }
+
+  .controles {
+    grid-template-columns: 1fr;
+  }
+
+  .controles .aviso-vivo {
+    justify-self: start;
+  }
+
+  .pildoras {
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  .catalogo[data-vista="tueste"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalogo[data-vista="tueste"] .cat-cab {
+    display: none;
+  }
+
+  .catalogo[data-vista="tueste"] .producto[data-tueste] {
+    grid-column: auto;
+  }
+}
+
+/* Móvil: ambas vistas son una lista; la de altitud se ordena por altura */
+@media (max-width: 40rem) {
+  .catalogo[data-vista="tueste"] {
+    grid-template-columns: 1fr;
+  }
+
+  .catalogo[data-vista="altitud"] {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    row-gap: 0.75rem;
+  }
+
+  .catalogo[data-vista="altitud"] .cat-eje,
+  .catalogo[data-vista="altitud"] .cat-proceso {
+    display: none;
+  }
+
+  .catalogo[data-vista="altitud"] .producto[data-proceso] {
+    grid-column: 1;
+    grid-row: auto;
+    order: var(--fila);
+  }
+
+  .catalogo[data-vista="altitud"] .producto::after {
+    content: attr(data-altitud) " m, " attr(data-proceso);
+  }
+}
+
+/* =========================================================
+   FICHA DE PRODUCTO
+   Áreas con nombre: galería (7 col) y compra (5 col).
+   ========================================================= */
+
+.ficha {
+  grid-template-areas: "galeria galeria galeria galeria galeria galeria galeria compra compra compra compra compra";
+  padding-block: var(--s-5) var(--s-6);
+  align-items: start;
+}
+
+.galeria {
+  grid-area: galeria;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.galeria .bolsa {
+  grid-column: 1 / -1;
+  aspect-ratio: 5 / 4;
+}
+
+.galeria .foto {
+  --proporcion: 1;
+}
+
+.compra {
+  grid-area: compra;
+  display: grid;
+  row-gap: var(--s-3);
+  position: sticky;
+  top: 6rem;
+}
+
+.compra h1 {
+  font-size: var(--t-5);
+}
+
+.migas {
+  font-family: var(--f-grotesca);
+  font-size: var(--t--1);
+  color: var(--gris);
+}
+
+.compra__precio {
+  font-family: var(--f-grotesca);
+  font-size: var(--t-3);
+  font-weight: 300;
+}
+
+.formulario-compra {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--linea);
+}
+
+.formulario-compra fieldset,
+.formulario-compra .campo {
+  grid-column: 1 / -1;
+  display: grid;
+  row-gap: 0.5rem;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.formulario-compra legend,
+.formulario-compra label:not(.pildora) {
+  font-family: var(--f-grotesca);
+  font-size: var(--t--1);
+  color: var(--gris);
+  padding: 0;
+}
+
+.formulario-compra fieldset legend {
+  margin-bottom: 0.5rem;
+}
+
+.formulario-compra select,
+.formulario-compra input[type="number"] {
+  min-height: 3rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-control);
+  background: var(--blanco);
+  font-family: var(--f-grotesca);
+}
+
+.formulario-compra .campo--cantidad {
+  grid-column: 1;
+}
+
+.formulario-compra .campo--cantidad input {
+  width: 6rem;
+}
+
+.formulario-compra .boton {
+  grid-column: 2;
+  align-self: end;
+}
+
+.formulario-compra .aviso-vivo {
+  grid-column: 1 / -1;
+  min-height: 1.4em;
+}
+
+/* Detalles bajo la ficha */
+.detalles {
+  row-gap: var(--s-6);
+}
+
+.detalles__datos {
+  grid-column: 1 / span 5;
+}
+
+.detalles__escala {
+  grid-column: 7 / -1;
+}
+
+.detalles__receta {
+  grid-column: 1 / -1;
+}
+
+.detalles h2 {
+  font-size: var(--t-3);
+  margin-bottom: var(--s-3);
+}
+
+/* Lista de definiciones en 2 columnas: término | valor */
+.datos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--s-4);
+}
+
+.datos dt,
+.datos dd {
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.datos dt {
+  font-family: var(--f-grotesca);
+  color: var(--gris);
+}
+
+.datos dd {
+  margin: 0;
+}
+
+/* Escala en pequeño con el paso del café marcado */
+.escala-mini {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: 3.5rem auto;
+  column-gap: 2px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--f-grotesca);
+  font-size: var(--t--1);
+}
+
+.escala-mini li {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.5rem;
+}
+
+.escala-mini li::before {
+  content: "";
+  background: var(--c);
+}
+
+.escala-mini li span {
+  color: var(--gris);
+  overflow-wrap: anywhere;
+}
+
+.escala-mini li[aria-current="true"]::before {
+  box-shadow: inset 0 0 0 3px var(--tinta);
+}
+
+.escala-mini li[aria-current="true"] span {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+/* Receta: 4 cifras en 4 celdas */
+.receta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--tinta);
+}
+
+.receta div {
+  display: grid;
+  row-gap: 0.25rem;
+  padding: var(--s-3) var(--s-3) var(--s-3) 0;
+}
+
+.receta div + div {
+  border-left: 1px solid var(--linea);
+  padding-left: var(--s-3);
+}
+
+.receta dt {
+  order: 2;
+  color: var(--gris);
+}
+
+.receta dd {
+  margin: 0;
+  font-family: var(--f-grotesca);
+  font-size: var(--t-4);
+  font-weight: 300;
+  line-height: 1;
+}
+
+@media (max-width: 60rem) {
+  .ficha {
+    grid-template-areas:
+      "galeria"
+      "compra";
+    grid-template-columns: 1fr;
+  }
+
+  .compra {
+    position: static;
+  }
+
+  .detalles__datos,
+  .detalles__escala {
+    grid-column: 1 / -1;
+  }
+
+  .receta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .receta div:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+/* =========================================================
+   EQUIPO
+   auto-fill + minmax reparte columnas según el ancho;
+   el producto destacado ocupa 2 × 2 celdas y dense rellena huecos.
+   ========================================================= */
+
+.tienda {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-auto-flow: dense;
+  gap: var(--s-5) var(--gap);
+}
+
+.articulo {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  row-gap: 0.5rem;
+  align-content: start;
+}
+
+.articulo .foto {
+  --proporcion: 4 / 5;
+  margin-bottom: var(--s-1);
+}
+
+/* El destacado ocupa 2 × 2: su foto crece (1fr) hasta llenar las dos filas */
+.articulo--destacado {
+  grid-column: span 2;
+  grid-row: span 2;
+  grid-template-rows: 1fr auto auto auto;
+}
+
+.articulo--destacado .foto {
+  --proporcion: auto;
+  min-height: 24rem;
+}
+
+.articulo--destacado .producto__nombre {
+  font-size: var(--t-3);
+}
+
+.articulo .producto__compra {
+  grid-template-columns: 1fr auto;
+}
+
+@media (max-width: 34rem) {
+  .articulo--destacado {
+    grid-column: auto;
+    grid-row: auto;
+    grid-template-rows: auto auto 1fr auto;
+  }
+
+  .articulo--destacado .foto {
+    --proporcion: 4 / 5;
+    min-height: 0;
+  }
+}
+
+/* =========================================================
+   HISTORIA
+   ========================================================= */
+
+.historia-intro {
+  align-items: start;
+  padding-block: var(--s-6);
+}
+
+.historia-intro__ano {
+  grid-column: 1 / span 3;
+  font-family: var(--f-grotesca);
+  font-weight: 300;
+  font-size: clamp(4rem, 2rem + 9vw, 10rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+
+.historia-intro__texto {
+  grid-column: 5 / span 7;
+  display: grid;
+  row-gap: var(--s-3);
+}
+
+.historia-intro__texto h1 {
+  font-size: var(--t-5);
+}
+
+/* Línea de tiempo: cada hito es una fila que hereda las 12 columnas (subgrid) */
+.linea-tiempo {
+  padding: 0;
+  list-style: none;
+  row-gap: 0;
+}
+
+.linea-tiempo li {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding-block: var(--s-3);
+  border-top: 1px solid var(--linea);
+}
+
+.linea-tiempo li:last-child {
+  border-bottom: 1px solid var(--linea);
+}
+
+.linea-tiempo time {
+  grid-column: 1 / span 2;
+  font-family: var(--f-grotesca);
+  font-size: var(--t-3);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.linea-tiempo h3 {
+  grid-column: 3 / span 4;
+}
+
+.linea-tiempo p {
+  grid-column: 7 / -1;
+}
+
+/* Escala explicada: 8 columnas → 4 → 2 */
+.escala-completa {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--s-3) 2px;
+  padding: 0;
+  list-style: none;
+}
+
+.escala-completa li {
+  display: grid;
+  grid-template-rows: 9rem auto auto;
+  row-gap: 0.5rem;
+  align-content: start;
+}
+
+.escala-completa li::before {
+  content: "";
+  background: var(--c);
+}
+
+.escala-completa strong {
+  font-family: var(--f-grotesca);
+  font-weight: 600;
+  padding-inline: 0.25rem;
+}
+
+.escala-completa p {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--gris);
+  padding-inline: 0.25rem;
+}
+
+/* Los pasos que Touny no tuesta: color tachado con una raya diagonal */
+.escala-completa li.no-tostamos::before {
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), var(--papel) 50%, transparent calc(50% + 1px)),
+    var(--c);
+}
+
+.fincas {
+  align-items: start;
+}
+
+.fincas .foto {
+  grid-column: 1 / span 5;
+  --proporcion: 4 / 5;
+}
+
+.fincas__texto {
+  grid-column: 7 / -1;
+  display: grid;
+  row-gap: var(--s-3);
+}
+
+.criterios {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--s-2) var(--s-4);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--linea);
+}
+
+.criterios dt {
+  font-family: var(--f-grotesca);
+  font-weight: 600;
+}
+
+.criterios dd {
+  margin: 0;
+}
+
+@media (max-width: 60rem) {
+  .historia-intro__ano,
+  .historia-intro__texto,
+  .fincas .foto,
+  .fincas__texto {
+    grid-column: 1 / -1;
+  }
+
+  .linea-tiempo time {
+    grid-column: 1 / span 3;
+  }
+
+  .linea-tiempo h3 {
+    grid-column: 4 / -1;
+  }
+
+  .linea-tiempo p {
+    grid-column: 4 / -1;
+  }
+
+  .escala-completa {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .linea-tiempo time,
+  .linea-tiempo h3,
+  .linea-tiempo p {
+    grid-column: 1 / -1;
+  }
+
+  .escala-completa {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .criterios {
+    grid-template-columns: 1fr;
+  }
+
+  .receta {
+    grid-template-columns: 1fr 1fr;
+  }
+}
