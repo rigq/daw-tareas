@@ -1,0 +1,142 @@
+/* ---------- Chuleta: hoja A4 ---------- */
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 1rem 1.25rem 0.75rem;
+}
+
+.acciones p { margin: 0; color: var(--suave); }
+
+.hoja {
+    width: 100%;
+    max-width: 210mm;
+    margin: 0 auto 2rem;
+    padding: 8mm 10mm;
+    background: var(--blanco);
+    box-shadow: 0 2px 14px rgba(22, 33, 62, 0.15);
+    font-size: 0.82rem;
+    line-height: 1.35;
+}
+
+.hoja-cabecera h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; }
+.hoja-cabecera p { margin: 0.25rem 0 0.6rem; }
+
+.hoja code {
+    font-family: var(--fuente-codigo);
+    font-size: 0.78rem;
+}
+
+.columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+}
+
+.col { min-width: 0; }
+
+.col h2 {
+    display: flex;
+    flex-direction: column;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    background: var(--acento);
+    color: var(--blanco);
+    font-size: 1.15rem;
+    line-height: 1.15;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+.col h2 span {
+    font-family: var(--fuente-texto);
+    font-weight: 400;
+    font-size: 0.72rem;
+}
+
+.col-flex { --acento: #3b5bff; }
+.col-grid { --acento: #0a7d6c; }
+
+.basico { margin: 0.4rem 0 0.2rem; }
+.basico p { margin: 0 0 0.25rem; }
+
+.grupo-chuleta { margin-top: 0.45rem; }
+
+.grupo-chuleta h3 {
+    margin: 0 0 0.25rem;
+    font-family: var(--fuente-codigo);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--acento);
+}
+
+.grupo-chuleta h3 small {
+    font-family: var(--fuente-texto);
+    font-size: 0.72rem;
+    color: var(--suave);
+}
+
+.minis {
+    display: grid;
+    gap: 0.3rem 0.4rem;
+}
+
+.mini-item figcaption {
+    margin-top: 1px;
+    font-family: var(--fuente-codigo);
+    font-size: 0.62rem;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.mini-item { margin: 0; }
+
+/* Cajas diminutas para que quepan muchos dibujos */
+.mini-dibujo {
+    padding: 3px;
+    background: #fbfcff;
+    border: 1px solid var(--tinta);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.mini-dibujo .caja {
+    padding: calc(var(--py) * 0.28) calc(var(--px) * 0.35);
+    font-size: 0.6rem;
+    border-width: 1px;
+    border-radius: 3px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+.hoja-pie {
+    margin-top: 0.6rem;
+    padding-top: 0.4rem;
+    border-top: 2px solid var(--tinta);
+}
+
+.hoja-pie p { margin: 0; }
+
+@media (max-width: 640px) {
+    .columnas { grid-template-columns: 1fr; }
+}
+
+/* ---------- Impresión ---------- */
+@page { size: A4; margin: 0; }
+
+@media print {
+    body { background: #fff; }
+    .barra, .acciones { display: none; }
+    .hoja {
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+    .columnas { grid-template-columns: 1fr 1fr; }
+}

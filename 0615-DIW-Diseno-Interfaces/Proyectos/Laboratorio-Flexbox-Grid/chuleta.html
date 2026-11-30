@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuleta de Flexbox y Grid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chuleta.css">
+</head>
+<body data-modo="flex">
+
+    <nav class="barra" aria-label="Secciones">
+        <a href="index.html">Laboratorio</a>
+        <a href="practicar.html">Practicar</a>
+        <a href="chuleta.html" aria-current="page">Chuleta</a>
+    </nav>
+
+    <div class="acciones">
+        <p>Una hoja A4 para tener al lado mientras escribes a mano.</p>
+        <button type="button" class="boton" id="imprimir">Imprimir</button>
+    </div>
+
+    <main class="hoja">
+        <header class="hoja-cabecera">
+            <h1>Chuleta de Flexbox y Grid</h1>
+            <p>El <strong>contenedor</strong> es el elemento padre que lleva el <code>display</code>. Las <strong>cajas</strong> son sus hijos directos.</p>
+        </header>
+
+        <div class="columnas">
+            <section class="col col-flex" aria-labelledby="t-flex">
+                <h2 id="t-flex">Flexbox <span>una dimensión: fila o columna</span></h2>
+                <div class="basico">
+                    <p><code>display: flex;</code> activa flexbox en el contenedor.</p>
+                    <p><code>gap: 12px;</code> separa las cajas.</p>
+                    <p><b>Eje principal</b> = el de <code>flex-direction</code> (en <code>row</code>, el horizontal). <code>justify-content</code> trabaja en él y <code>align-items</code> en el cruzado.</p>
+                </div>
+                <div id="grupos-flex"></div>
+            </section>
+
+            <section class="col col-grid" aria-labelledby="t-grid">
+                <h2 id="t-grid">Grid <span>dos dimensiones: filas y columnas</span></h2>
+                <div class="basico">
+                    <p><code>display: grid;</code> activa la cuadrícula en el contenedor.</p>
+                    <p><b>fr</b> = una parte del espacio libre. <code>repeat(3, 1fr)</code> son 3 columnas iguales.</p>
+                    <p>Las filas se crean solas según las cajas que haya. <code>repeat(auto-fit, minmax(90px, 1fr))</code> pone tantas columnas como quepan.</p>
+                </div>
+                <div id="grupos-grid"></div>
+            </section>
+        </div>
+
+        <footer class="hoja-pie">
+            <p><b>¿Cuál elijo?</b> Una sola línea de cajas (menú, botones, tarjetas en fila): Flexbox. Una rejilla con filas y columnas (galería, página entera): Grid.</p>
+        </footer>
+    </main>
+
+    <script src="chuleta.js"></script>
+</body>
+</html>

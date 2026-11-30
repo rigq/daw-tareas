@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practicar Flexbox y Grid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="practicar.css">
+</head>
+<body data-modo="flex">
+
+    <nav class="barra" aria-label="Secciones">
+        <a href="index.html">Laboratorio</a>
+        <a href="practicar.html" aria-current="page">Practicar</a>
+        <a href="chuleta.html">Chuleta</a>
+    </nav>
+
+    <main class="practica">
+
+        <!-- Pantalla 1: elegir lección -->
+        <section id="pantalla-lecciones">
+            <h1>Practicar</h1>
+            <p class="intro">Lecciones cortas de unas 6 preguntas. Si fallas una, volverá a salir al final.</p>
+            <div class="lecciones" id="lecciones"></div>
+        </section>
+
+        <!-- Pantalla 2: preguntas -->
+        <section id="pantalla-pregunta" class="leccion" hidden>
+            <div class="superior">
+                <button type="button" class="salir" id="salir" aria-label="Salir de la lección">✕</button>
+                <div class="progreso" id="progreso" role="progressbar" aria-label="Progreso de la lección"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progreso-barra"></div></div>
+            </div>
+
+            <div class="pregunta">
+                <h2 id="enunciado" tabindex="-1"></h2>
+                <div id="medio"></div>
+                <div id="opciones"></div>
+            </div>
+
+            <div class="pie" id="pie">
+                <div class="pie-texto" id="mensaje" aria-live="polite"></div>
+                <button type="button" class="boton grande" id="comprobar" disabled>Comprobar</button>
+            </div>
+        </section>
+
+        <!-- Pantalla 3: resultado -->
+        <section id="pantalla-fin" class="fin" hidden>
+            <h2 id="fin-titulo" tabindex="-1"></h2>
+            <p class="fin-nota" id="fin-nota"></p>
+            <p class="fin-detalle" id="fin-detalle"></p>
+            <div class="fin-botones">
+                <button type="button" class="boton grande" id="repetir">Repetir lección</button>
+                <button type="button" class="boton grande secundario" id="volver">Volver a las lecciones</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="practicar.js"></script>
+</body>
+</html>

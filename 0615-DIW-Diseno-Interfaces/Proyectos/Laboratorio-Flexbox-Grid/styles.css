@@ -43,6 +43,30 @@ button { font: inherit; color: inherit; cursor: pointer; }
     outline-offset: 2px;
 }
 
+/* ---------- Barra de secciones (flexbox) ---------- */
+.barra {
+    display: flex;
+    gap: 0.4rem;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0.9rem 1.25rem 0;
+}
+
+.barra a {
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    color: var(--tinta);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.barra a:hover { background: var(--blanco); }
+
+.barra a[aria-current="page"] {
+    background: var(--tinta);
+    color: var(--blanco);
+}
+
 /* ---------- Cabecera (flexbox) ---------- */
 .cabecera {
     display: flex;
@@ -52,7 +76,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     gap: 1.25rem 2rem;
     max-width: 1180px;
     margin: 0 auto;
-    padding: 2rem 1.25rem 1.25rem;
+    padding: 1.25rem 1.25rem 1.25rem;
 }
 
 .cabecera h1 {
