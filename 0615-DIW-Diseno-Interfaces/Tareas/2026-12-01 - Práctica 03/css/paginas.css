@@ -899,6 +899,8 @@
 .articulo--destacado .foto {
   --proporcion: auto;
   min-height: 24rem;
+  /* El tamaño natural de la foto no cuenta: la altura la marcan las dos filas */
+  contain: size;
 }
 
 .articulo--destacado .producto__nombre {
@@ -919,6 +921,7 @@
   .articulo--destacado .foto {
     --proporcion: 4 / 5;
     min-height: 0;
+    contain: none;
   }
 }
 

@@ -56,10 +56,25 @@ Si quieres poner cara a la historia, se puede añadir un hueco en Historia junto
 | Retrato de Fabrizio Rigatouny | 4:5 | portrait of a fictional Italian man in his forties with a short grey-flecked beard, linen shirt, cupping coffee with a spoon at a roastery table, soft window light, documentary portrait, muted tones | `coffee roaster portrait`, `barista cupping portrait natural light` |
 | Venecia, de donde viene | 16:9 | a quiet Venetian canal at early morning, pastel facades, no tourists, soft overcast light, muted tones, editorial travel photography | `venice canal morning minimal`, `venecia amanecer sin gente` |
 
+## Imágenes usadas (carpeta `img/`)
+
+| Archivo | Dónde | Fuente |
+|---|---|---|
+| `hand-grinder.jpg`, `dripper.jpg`, `scale.jpg`, `jarra.jpg`, `prensa.jpg`, `aeropress.jpg`, `italiana.jpg` | Inicio y Equipo | Aportadas por el autor (origen: Pinterest, sin licencia comprobada) |
+| `hervidor.jpg` | Equipo | Unsplash, an_vision · unsplash.com/photos/kf0GtI-wKDo |
+| `filtros.jpg` | Equipo | Unsplash, Jacek (@klosinski) · unsplash.com/photos/1sAoxyo7K9s |
+| `taza.jpg` | Equipo | Unsplash, cafeconcetto · unsplash.com/photos/bWlbcvFMUh4 |
+| `finca.jpg` | Ficha de Huila | Unsplash, Dhan Sugui · unsplash.com/photos/AgPj0maIEEs |
+| `grano.jpg` | Ficha de Huila | Unsplash, Fatih Mehmet Yıldız · unsplash.com/photos/4KqHNQ3sJ6g |
+| `recoleccion.jpg` | Historia | Unsplash, Gerson Cifuentes · unsplash.com/photos/0-SWia-_xjA |
+
+Las de Unsplash se usan con su licencia (uso libre, sin atribución obligatoria; se cita igualmente).
+Las bolsas de café siguen dibujadas con CSS a propósito: cada una lleva el color de su tueste.
+
 ## Al sustituir un placeholder
 
-Cambia el `<div class="foto" ...>` por
-`<img src="img/nombre.jpg" alt="..." style="aspect-ratio: 4/5; object-fit: cover; width: 100%">`
-con la misma proporción del hueco y un `alt` que describa la foto.
+Cambia el `<div class="foto" ...>` por `<img class="foto" src="img/nombre.jpg" alt="...">`.
+La clase `foto` ya da la proporción del hueco y recorta la imagen (`object-fit: cover`).
+Para cambiar una foto basta con reemplazar el archivo en `img/` con el mismo nombre.
 Las imágenes de Pinterest suelen tener derechos de autor: para la entrega usa las tuyas,
 generadas o de bancos libres (Unsplash, Pexels) e indica la fuente.

@@ -135,6 +135,14 @@
   border-radius: var(--radio-bloque);
 }
 
+/* Foto real: misma proporción que el hueco, recortada para llenarlo */
+img.foto {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+}
+
 .foto__nota {
   grid-row: 2;
   font-family: var(--f-grotesca);
