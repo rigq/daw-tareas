@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Flexbox y Grid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-modo="flex">
+
+    <header class="cabecera">
+        <div class="cabecera-texto">
+            <h1>Laboratorio de Flexbox y Grid</h1>
+            <p>Pulsa las opciones de la izquierda y mira cómo se recolocan las cajas. Debajo tienes el CSS que lo produce.</p>
+        </div>
+        <div class="pestanas" role="tablist" aria-label="Sistema de maquetación">
+            <button type="button" role="tab" id="tab-flex" aria-selected="true" data-modo="flex">Flexbox</button>
+            <button type="button" role="tab" id="tab-grid" aria-selected="false" data-modo="grid">Grid</button>
+        </div>
+    </header>
+
+    <main class="laboratorio" role="tabpanel">
+
+        <form class="controles" id="controles" aria-label="Propiedades CSS" onsubmit="return false"></form>
+
+        <div class="derecha">
+            <section class="vista" aria-label="Resultado en vivo">
+                <div class="escenario" id="escenario"></div>
+                <p class="nota" id="nota" aria-live="polite"></p>
+            </section>
+
+            <section class="codigo" aria-label="Código CSS generado">
+                <div class="codigo-barra">
+                    <span>CSS</span>
+                    <button type="button" id="copiar">Copiar</button>
+                </div>
+                <pre><code id="codigo"></code></pre>
+            </section>
+        </div>
+
+        <section class="retos" aria-labelledby="retos-titulo">
+            <h2 id="retos-titulo">Retos</h2>
+            <div class="chips" id="chips"></div>
+            <p class="vacio" id="reto-vacio">Elige un reto para practicar: tendrás que dejar tus cajas igual que el objetivo.</p>
+
+            <div class="reto" id="reto" hidden>
+                <div class="reto-texto">
+                    <h3 id="reto-titulo"></h3>
+                    <p id="reto-descripcion"></p>
+                    <button type="button" class="boton" id="comprobar">Comprobar</button>
+                    <p class="resultado" id="resultado" aria-live="polite"></p>
+                </div>
+                <div class="reto-objetivo">
+                    <p class="etiqueta-objetivo">Objetivo</p>
+                    <div class="escenario mini" id="objetivo" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
