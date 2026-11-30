@@ -8,9 +8,9 @@ Entrega: proyecto en ZIP.
 ## 1. La marca
 
 **Touny** es una microtostaduría de Valencia (desde 2019). Compra directamente a fincas y vende
-café de especialidad, cafeteras y accesorios para prepararlo en casa. *Touny* era el apodo de su
-fundadora, Antonia Ferrer, que trabajó en cosechas de café en Huila (Colombia) antes de abrir el
-tostador. Tono: cercano, concreto, sin palabrería de "experiencia premium". Frases cortas.
+café de especialidad, cafeteras y accesorios para prepararlo en casa. *Touny* viene de su
+fundador, Fabrizio Rigatouny, nacido en Venecia, que pasó diez años recorriendo países cafeteros
+(de Etiopía a Brasil) buscando la mejor taza antes de abrir el tostador en Valencia. Tono: cercano, concreto, sin palabrería de "experiencia premium". Frases cortas.
 
 **Idea central: el tueste como identidad.** El tueste decide el sabor; Touny tuesta claro para que
 se note el origen. Todo el sistema visual sale de la **escala de tueste** (del grano crudo al casi
@@ -97,7 +97,7 @@ vacías. Así cambiarlas luego por `<img>` es trivial (misma caja, mismo `aspect
 |---|---|---|---|---|---|---|---|
 | Guji Uraga | Etiopía, Guji | Cooperativa Uraga | 2150 m | Natural | 2 Canela | arándano, jazmín, cacao | 16,50 € |
 | Nyeri Gatomboya | Kenia, Nyeri | Gatomboya | 1850 m | Lavado | 2 Canela | grosella negra, pomelo | 17,00 € |
-| Huila Las Brisas | Colombia, Huila | Las Brisas (fam. Ferrer-Cuéllar) | 1750 m | Lavado | 3 Claro | panela, naranja, nuez | 13,50 € |
+| Huila Las Brisas | Colombia, Huila | Las Brisas (fam. Cuéllar) | 1750 m | Lavado | 3 Claro | panela, naranja, nuez | 13,50 € |
 | Huehuetenango | Guatemala | El Injerto II | 1900 m | Lavado | 3 Claro | manzana roja, chocolate con leche | 14,00 € |
 | Tarrazú Honey | Costa Rica | La Pastora | 1650 m | Honey | 3 Claro | miel, melocotón, almendra | 14,50 € |
 | Gisenyi | Ruanda, Rubavu | Gisenyi Station | 1800 m | Lavado | 4 Avellana | ciruela, té negro | 15,00 € |
@@ -184,8 +184,8 @@ como convenga), `js/` (mínimo imprescindible). Todas las páginas comparten cab
 - Cada producto: placeholder (gris Línea), nombre, una línea de para qué sirve, precio, botón.
 
 ### Historia — `historia.html`
-- Inicio en 3+9: a la izquierda "2019" grande; a la derecha el relato de Antonia "Touny" Ferrer
-  (Huila → Valencia → primer tostador de 5 kg en un bajo de Russafa).
+- Inicio en 3+9: a la izquierda "2019" grande; a la derecha el relato de Fabrizio "Touny" Rigatouny
+  (Venecia → diez años de fincas por el mundo → Huila → tostador de 5 kg en Russafa, Valencia).
 - **Línea de tiempo en Grid** (es una secuencia, aquí sí van años): 2014 Huila, 2017 vuelta a
   Valencia, 2019 abre Touny, 2022 primer café comprado directamente a Las Brisas, 2025 tienda online.
   Cada hito como fila de Grid con el año en una columna estrecha.
