@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Del wireframe al código · Flexbox y Grid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="wireframe.css">
+</head>
+<body data-modo="grid">
+
+    <nav class="barra" aria-label="Secciones">
+        <a href="index.html">Laboratorio</a>
+        <a href="practicar.html">Practicar</a>
+        <a href="codear.html">Codear</a>
+        <a href="wireframe.html" aria-current="page">Wireframe</a>
+        <a href="chuleta.html">Chuleta</a>
+    </nav>
+
+    <main class="wf">
+        <header class="wf-cabecera">
+            <h1>Del wireframe al código</h1>
+            <p>Un wireframe de página completa maquetado paso a paso: primero el HTML, después Grid para la página y Flexbox o Grid dentro de cada zona. La vista de la derecha ejecuta el código de cada paso.</p>
+        </header>
+
+        <ol class="wf-pasos" id="lista-pasos" aria-label="Pasos"></ol>
+
+        <div class="wf-cuerpo">
+            <article class="wf-explica" aria-live="polite">
+                <p class="wf-numero" id="paso-numero"></p>
+                <h2 id="paso-titulo" tabindex="-1"></h2>
+                <div id="paso-texto"></div>
+                <ul class="wf-claves" id="paso-claves"></ul>
+
+                <div class="wf-navega">
+                    <button type="button" class="boton secundario" id="anterior">← Anterior</button>
+                    <button type="button" class="boton" id="siguiente">Siguiente →</button>
+                </div>
+            </article>
+
+            <section class="wf-vista" aria-label="Resultado del paso">
+                <div class="wf-vista-barra">
+                    <div class="pestanas pequenas" role="group" aria-label="Ancho de la vista">
+                        <button type="button" data-ancho="escritorio" aria-pressed="true">Escritorio</button>
+                        <button type="button" data-ancho="movil" aria-pressed="false">Móvil</button>
+                    </div>
+                    <label class="extra">
+                        <input type="checkbox" id="ver-clases" checked>
+                        Ver clases
+                    </label>
+                </div>
+                <div class="wf-marco" id="marco-caja">
+                    <iframe id="marco" title="Resultado del código de este paso" sandbox="allow-same-origin"></iframe>
+                </div>
+            </section>
+        </div>
+
+        <div class="wf-codigos">
+            <section class="codigo" aria-label="Código HTML">
+                <div class="codigo-barra">
+                    <span id="etiqueta-html">HTML</span>
+                    <button type="button" data-copiar="html">Copiar</button>
+                </div>
+                <pre><code id="codigo-html"></code></pre>
+            </section>
+            <section class="codigo" aria-label="Código CSS">
+                <div class="codigo-barra">
+                    <span>CSS <small class="leyenda">lo amarillo es lo nuevo de este paso</small></span>
+                    <button type="button" data-copiar="css">Copiar</button>
+                </div>
+                <pre><code id="codigo-css"></code></pre>
+            </section>
+        </div>
+    </main>
+
+    <script src="wireframe.js"></script>
+</body>
+</html>
