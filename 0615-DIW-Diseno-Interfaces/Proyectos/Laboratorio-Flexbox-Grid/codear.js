@@ -51,7 +51,7 @@
             pistas: ["Cada caja es un <div class=\"caja\"> con su número escrito dentro.", "Escribe las 4 cajas una debajo de otra, dentro del <div class=\"contenedor\">.", "<div class=\"caja\">1</div>"]
         },
         {
-            id: "fila", tag: "Flexbox", nivel: "Fácil", trabajo: "CSS", titulo: "Tres cajas en fila",
+            id: "fila", tag: "Flexbox", nivel: "Fácil", trabajo: "HTML + CSS", titulo: "Tres cajas en fila",
             enunciado: "Coloca las 3 cajas en una fila, con 16px de separación entre ellas.",
             cajas: ["1", "2", "3"], alto: 120,
             extra: ".caja{width:64px;height:64px}",
@@ -60,7 +60,7 @@
             pistas: ["Convierte el contenedor en flexbox con display: flex.", "Para separar las cajas usa gap: 16px."]
         },
         {
-            id: "centrado", tag: "Flexbox", nivel: "Fácil", trabajo: "CSS", titulo: "Centrado perfecto",
+            id: "centrado", tag: "Flexbox", nivel: "Fácil", trabajo: "HTML + CSS", titulo: "Centrado perfecto",
             enunciado: "Deja la caja justo en el centro del contenedor, en horizontal y en vertical.",
             cajas: ["1"], alto: 230,
             extra: ".contenedor{height:200px}.caja{width:80px;height:80px}",
@@ -69,7 +69,7 @@
             pistas: ["Empieza con display: flex.", "justify-content mueve las cajas en horizontal (eje principal).", "align-items las mueve en vertical (eje cruzado). Los dos con el valor center."]
         },
         {
-            id: "extremos", tag: "Flexbox", nivel: "Fácil", trabajo: "CSS", titulo: "Extremos",
+            id: "extremos", tag: "Flexbox", nivel: "Fácil", trabajo: "HTML + CSS", titulo: "Extremos",
             enunciado: "La primera caja pegada a la izquierda, la última a la derecha, y todas a media altura.",
             cajas: ["1", "2", "3"], alto: 150,
             extra: ".contenedor{height:120px}.caja{width:56px;height:56px}",
@@ -78,7 +78,7 @@
             pistas: ["justify-content reparte las cajas en horizontal.", "space-between pega la primera y la última a los extremos y deja el hueco entre las demás.", "align-items: center las centra en vertical."]
         },
         {
-            id: "pila-derecha", tag: "Flexbox", nivel: "Medio", trabajo: "CSS", titulo: "Pila a la derecha",
+            id: "pila-derecha", tag: "Flexbox", nivel: "Medio", trabajo: "HTML + CSS", titulo: "Pila a la derecha",
             enunciado: "Apila las cajas en una columna, separadas 10px y pegadas al lado derecho.",
             cajas: ["1", "2", "3"], alto: 250,
             extra: ".contenedor{height:220px}.caja{width:70px;height:40px}",
@@ -90,7 +90,7 @@
             pistas: ["flex-direction: column apila las cajas de arriba abajo.", "Con column, el eje principal es el vertical, así que el horizontal es el cruzado.", "Lo que mueve las cajas en el eje cruzado es align-items: flex-end."]
         },
         {
-            id: "salto", tag: "Flexbox", nivel: "Medio", trabajo: "CSS", titulo: "Salto de línea",
+            id: "salto", tag: "Flexbox", nivel: "Medio", trabajo: "HTML + CSS", titulo: "Salto de línea",
             enunciado: "Son 6 cajas de 90px en un contenedor de 320px. Haz que las que no caben pasen a la línea de abajo, con 12px de separación.",
             cajas: ["1", "2", "3", "4", "5", "6"], alto: 190,
             extra: ".caja{width:90px;height:50px}",
@@ -102,7 +102,7 @@
             pistas: ["Por defecto flexbox mete todo en una línea (nowrap).", "flex-wrap: wrap permite que las cajas pasen a la línea siguiente.", "Añade gap: 12px para separarlas."]
         },
         {
-            id: "tarjeta", tag: "Flexbox", nivel: "Medio", trabajo: "CSS", titulo: "Foto y texto",
+            id: "tarjeta", tag: "Flexbox", nivel: "Medio", trabajo: "HTML + CSS", titulo: "Foto y texto",
             enunciado: "Una tarjeta con una foto de 80px y un texto. El texto debe ocupar todo el ancho que sobra. Deja 12px entre los dos.",
             cajas: ["Foto", "Texto"], alto: 130,
             extra: ".caja{height:80px}.caja:first-child{width:80px}",
@@ -116,9 +116,8 @@
             cajas: ["Logo", "Inicio", "Contacto"], alto: 130,
             extra: ".contenedor{height:90px}.caja{height:40px;padding:0 14px}",
             solucion: ".contenedor {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n\n.caja:first-child {\n  margin-right: auto;\n}",
-            htmlInicial: CONTENEDOR_VACIO,
             requiere: FLEX_REQ,
-            pistas: ["Tres <div class=\"caja\"> dentro del contenedor, con los textos Logo, Inicio y Contacto.", "display: flex, align-items: center y gap: 10px.", "Un margen automático absorbe todo el espacio libre: margin-right: auto en el Logo empuja al resto a la derecha."]
+            pistas: ["display: flex, align-items: center y gap: 10px.", "Un margen automático absorbe todo el espacio libre: margin-right: auto en el Logo empuja al resto a la derecha."]
         },
         {
             id: "completa", tag: "Grid", nivel: "Fácil", trabajo: "HTML", titulo: "Completa la cuadrícula",
@@ -132,7 +131,7 @@
             pistas: ["Ahora hay 2 cajas y tienen que ser 6.", "Copia una línea <div class=\"caja\">…</div> y cambia el número.", "Las que faltan son la 3, la 4, la 5 y la 6, en ese orden."]
         },
         {
-            id: "tres-columnas", tag: "Grid", nivel: "Fácil", trabajo: "CSS", titulo: "Tres columnas iguales",
+            id: "tres-columnas", tag: "Grid", nivel: "Fácil", trabajo: "HTML + CSS", titulo: "Tres columnas iguales",
             enunciado: "Reparte las 6 cajas en 3 columnas del mismo ancho, con 10px de separación entre filas y columnas.",
             cajas: ["1", "2", "3", "4", "5", "6"], alto: 160,
             extra: ".caja{height:50px}",
@@ -141,7 +140,7 @@
             pistas: ["Activa la cuadrícula con display: grid.", "grid-template-columns define las columnas. repeat(3, 1fr) son 3 iguales.", "gap: 10px separa filas y columnas a la vez."]
         },
         {
-            id: "barra-lateral", tag: "Grid", nivel: "Fácil", trabajo: "CSS", titulo: "Barra lateral",
+            id: "barra-lateral", tag: "Grid", nivel: "Fácil", trabajo: "HTML + CSS", titulo: "Barra lateral",
             enunciado: "Dos columnas: la segunda el doble de ancha que la primera. Separación de 10px.",
             cajas: ["Menú", "Contenido", "Anuncio", "Pie"], alto: 160,
             extra: ".caja{height:56px}",
@@ -150,7 +149,7 @@
             pistas: ["display: grid y gap: 10px.", "1fr es una parte del espacio libre. Si la segunda columna es el doble, ¿qué escribirías?", "grid-template-columns: 1fr 2fr;"]
         },
         {
-            id: "destacada", tag: "Grid", nivel: "Medio", trabajo: "CSS", titulo: "Caja destacada",
+            id: "destacada", tag: "Grid", nivel: "Medio", trabajo: "HTML + CSS", titulo: "Caja destacada",
             enunciado: "3 columnas iguales con 8px de separación, y la caja 1 ocupando dos columnas.",
             cajas: ["1", "2", "3", "4", "5"], alto: 160,
             extra: ".caja{height:50px}",
@@ -159,7 +158,7 @@
             pistas: ["Empieza con la cuadrícula de 3 columnas iguales y gap: 8px.", "grid-column: span 2 hace que una caja ocupe 2 columnas.", "Aplícalo solo a la primera: .caja:first-child { … }"]
         },
         {
-            id: "celdas", tag: "Grid", nivel: "Medio", trabajo: "CSS", titulo: "Cada una en su celda",
+            id: "celdas", tag: "Grid", nivel: "Medio", trabajo: "HTML + CSS", titulo: "Cada una en su celda",
             enunciado: "Dos columnas iguales, filas de 80px de alto y cada caja centrada dentro de su celda.",
             cajas: ["1", "2", "3", "4"], alto: 210,
             extra: ".caja{width:50px;height:50px}",
@@ -173,9 +172,8 @@
             cajas: ["1", "2", "3", "4", "5"], alto: 170,
             extra: ".caja{height:50px}",
             solucion: ".contenedor {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 8px;\n}\n\n.caja:first-child {\n  grid-column: 1 / -1;\n}",
-            htmlInicial: CONTENEDOR_VACIO,
             requiere: GRID_REQ,
-            pistas: ["Cinco <div class=\"caja\"> dentro del contenedor, numeradas del 1 al 5.", "display: grid, grid-template-columns: repeat(3, 1fr) y gap: 8px.", "grid-column: span 3 sirve, y 1 / -1 significa \"de la primera línea a la última\": ocupa todas las columnas."]
+            pistas: ["display: grid, grid-template-columns: repeat(3, 1fr) y gap: 8px.", "grid-column: span 3 sirve, y 1 / -1 significa \"de la primera línea a la última\": ocupa todas las columnas."]
         }
     ];
 
@@ -197,7 +195,23 @@
     // El HTML que se espera, escrito tal cual lo escribiría una persona.
     const htmlCompleto = (reto) =>
         `<div class="contenedor">\n` + reto.cajas.map((t) => `  <div class="caja">${t}</div>`).join("\n") + `\n</div>`;
-    const htmlInicial = (reto) => reto.htmlInicial ?? htmlCompleto(reto);
+    // Por defecto el editor de HTML empieza vacío: el HTML también hay que escribirlo.
+    const htmlInicial = (reto) => reto.htmlInicial ?? "";
+
+    // Descripción de la estructura que se pide, igual que en un enunciado de examen.
+    function descripcionEstructura(reto) {
+        const n = reto.cajas.length;
+        const textos = reto.cajas.map((t) => `«${esc(t)}»`).join(", ");
+        return `<strong>HTML que debes escribir:</strong> un <code>&lt;div class="contenedor"&gt;</code> ` +
+               `con ${n} ${n === 1 ? "caja" : "cajas"} dentro, cada una un <code>&lt;div class="caja"&gt;</code>, ` +
+               `con ${n === 1 ? "el texto" : "los textos"} ${textos}${n === 1 ? "" : " en ese orden"}.`;
+    }
+
+    // Pistas del reto; si el HTML se escribe desde cero, la primera ayuda con la estructura.
+    function pistasDe(reto) {
+        if (reto.htmlInicial !== undefined) return reto.pistas;
+        return [`Cada caja se escribe así: <div class="caja">${reto.cajas[0]}</div>. Todas van dentro del <div class="contenedor">.`, ...reto.pistas];
+    }
     const cssInicial = (reto) => reto.cssInicial ?? CSS_VACIO;
 
     function documento(reto, html, css, wireframe) {
@@ -329,12 +343,13 @@
        ------------------------------------------------------------------ */
     let reto = null;
     let pistasMostradas = 0;
+    let pistasActuales = [];
     let temporizador = null;
     let cargado = false;
 
     const el = {
         pantallaLista: $("pantalla-lista"), pantallaReto: $("pantalla-reto"), lista: $("lista-retos"),
-        titulo: $("reto-titulo"), enunciado: $("reto-enunciado"),
+        titulo: $("reto-titulo"), enunciado: $("reto-enunciado"), estructura: $("reto-estructura"),
         marcoObjetivo: $("marco-objetivo"), marcoTuyo: $("marco-tuyo"),
         html: $("html"), codigo: $("codigo"), pista: $("pista"), pistas: $("pistas"),
         solucionHtml: $("solucion-html"), solucion: $("solucion"),
@@ -357,6 +372,7 @@
     async function abrir(id) {
         reto = RETOS.find((r) => r.id === id);
         pistasMostradas = 0;
+        pistasActuales = pistasDe(reto);
         cargado = false;
         document.body.dataset.modo = reto.tag.toLowerCase();
 
@@ -364,11 +380,12 @@
         el.pantallaReto.hidden = false;
         el.titulo.textContent = reto.titulo;
         el.enunciado.textContent = reto.enunciado;
+        el.estructura.innerHTML = descripcionEstructura(reto);
         el.solucionHtml.textContent = htmlCompleto(reto);
         el.solucion.textContent = reto.solucion;
         el.pistas.innerHTML = "";
         el.pista.disabled = false;
-        el.pista.textContent = `Pista (0/${reto.pistas.length})`;
+        el.pista.textContent = `Pista (0/${pistasActuales.length})`;
         el.aviso.hidden = true;
         el.resumen.textContent = "Cargando…";
         el.resumen.className = "consola-resumen";
@@ -454,12 +471,12 @@
     prepararEditor(el.codigo);
 
     el.pista.addEventListener("click", () => {
-        if (pistasMostradas >= reto.pistas.length) return;
+        if (pistasMostradas >= pistasActuales.length) return;
         const li = document.createElement("li");
-        li.textContent = reto.pistas[pistasMostradas++];
+        li.textContent = pistasActuales[pistasMostradas++];
         el.pistas.append(li);
-        el.pista.textContent = `Pista (${pistasMostradas}/${reto.pistas.length})`;
-        el.pista.disabled = pistasMostradas >= reto.pistas.length;
+        el.pista.textContent = `Pista (${pistasMostradas}/${pistasActuales.length})`;
+        el.pista.disabled = pistasMostradas >= pistasActuales.length;
     });
 
     $("restablecer").addEventListener("click", () => {

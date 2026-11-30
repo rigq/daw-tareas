@@ -66,6 +66,21 @@
 .info h2:focus { outline: none; }
 .info > p { margin: 0.4rem 0 0.9rem; max-width: 56ch; }
 
+.info > p.estructura {
+    padding: 0.7rem 0.9rem;
+    background: var(--blanco);
+    border: 2px solid var(--linea);
+    border-left: 6px solid var(--acento);
+    border-radius: 10px;
+    font-size: 0.92rem;
+}
+
+.estructura code {
+    font-family: var(--fuente-codigo);
+    font-size: 0.82rem;
+    color: var(--acento);
+}
+
 .etiqueta-bloque { display: block; margin: 0 0 0.3rem; font-size: 0.88rem; font-weight: 600; color: var(--suave); }
 
 .html-fijo {
