@@ -28,6 +28,9 @@ DROP USER IF EXISTS 'foro_app'@'localhost';
 DROP USER IF EXISTS 'foro_acceso'@'localhost';
 DROP ROLE IF EXISTS 'rol_admin', 'rol_soporte', 'rol_usuario', 'rol_acceso';
 DROP PROCEDURE IF EXISTS foro.editar_mensaje;
+DROP PROCEDURE IF EXISTS foro.editar_perfil;
+DROP PROCEDURE IF EXISTS foro.cambiar_password;
+DROP PROCEDURE IF EXISTS foro.borrar_mensaje;
 
 -- ---------------------------------------------------------------------------
 -- 1. Roles: conjuntos de privilegios que se asignan a las cuentas
@@ -95,6 +98,83 @@ BEGIN
 END//
 DELIMITER ;
 GRANT EXECUTE ON PROCEDURE foro.editar_mensaje TO 'rol_usuario';
+
+-- ---------------------------------------------------------------------------
+-- 5 bis. PERFIL DE USUARIO (Fase V): editar el perfil, cambiar la contraseña y
+--    borrar publicaciones propias. Mismo patrón que editar_mensaje: el rol de
+--    usuario no recibe UPDATE sobre `usuarios` ni DELETE sobre `mensajes` o
+--    `temas`, solo EXECUTE sobre estos procedimientos. Cada uno devuelve una
+--    fila con la columna `resultado` para que PHP sepa qué mostrar.
+--    Como en editar_mensaje, el id del usuario lo pasa PHP desde $_SESSION.
+-- ---------------------------------------------------------------------------
+DELIMITER //
+
+-- Cambia el nick y el correo. Resultados: ok | duplicado | no_permitido
+CREATE PROCEDURE foro.editar_perfil(
+  IN p_usuario_id INT UNSIGNED,
+  IN p_nick       VARCHAR(20),
+  IN p_email      VARCHAR(100))
+  SQL SECURITY DEFINER
+BEGIN
+  DECLARE EXIT HANDLER FOR 1062 SELECT 'duplicado' AS resultado;  -- nick o email ya usados
+  IF NOT EXISTS (SELECT 1 FROM foro.usuarios WHERE id = p_usuario_id AND bloqueado = 0) THEN
+    SELECT 'no_permitido' AS resultado;
+  ELSE
+    UPDATE foro.usuarios SET nick = p_nick, email = p_email WHERE id = p_usuario_id;
+    SELECT 'ok' AS resultado;
+  END IF;
+END//
+
+-- Guarda el hash de la nueva contraseña. Resultados: ok | no_permitido
+-- La contraseña ACTUAL no se puede verificar aquí (password_verify es de PHP): PHP la
+-- comprueba antes, con la cuenta de acceso (rol_acceso), y solo entonces llama a este
+-- procedimiento con el hash nuevo calculado con password_hash().
+CREATE PROCEDURE foro.cambiar_password(
+  IN p_usuario_id INT UNSIGNED,
+  IN p_hash       VARCHAR(255))
+  SQL SECURITY DEFINER
+BEGIN
+  IF p_hash = '' OR NOT EXISTS (SELECT 1 FROM foro.usuarios WHERE id = p_usuario_id AND bloqueado = 0) THEN
+    SELECT 'no_permitido' AS resultado;
+  ELSE
+    UPDATE foro.usuarios SET password_hash = p_hash WHERE id = p_usuario_id;
+    SELECT 'ok' AS resultado;
+  END IF;
+END//
+
+-- Borra una publicación propia. Resultados: mensaje_borrado | tema_borrado | no_permitido
+-- Si es el mensaje inicial del tema (el de menor id) se borra el tema completo y, por
+-- ON DELETE CASCADE, también sus respuestas y los reportes de esos mensajes.
+CREATE PROCEDURE foro.borrar_mensaje(
+  IN p_mensaje_id INT UNSIGNED,
+  IN p_usuario_id INT UNSIGNED)
+  SQL SECURITY DEFINER
+BEGIN
+  DECLARE v_tema INT UNSIGNED;
+  DECLARE v_inicial INT UNSIGNED;
+
+  SELECT m.tema_id INTO v_tema
+    FROM foro.mensajes m
+    JOIN foro.usuarios u ON u.id = m.usuario_id AND u.bloqueado = 0
+   WHERE m.id = p_mensaje_id AND m.usuario_id = p_usuario_id;
+
+  IF v_tema IS NULL THEN
+    SELECT 'no_permitido' AS resultado;      -- no existe, no es suyo o la cuenta está bloqueada
+  ELSE
+    SELECT MIN(id) INTO v_inicial FROM foro.mensajes WHERE tema_id = v_tema;
+    IF v_inicial = p_mensaje_id THEN
+      DELETE FROM foro.temas WHERE id = v_tema;
+      SELECT 'tema_borrado' AS resultado;
+    ELSE
+      DELETE FROM foro.mensajes WHERE id = p_mensaje_id;
+      SELECT 'mensaje_borrado' AS resultado;
+    END IF;
+  END IF;
+END//
+DELIMITER ;
+GRANT EXECUTE ON PROCEDURE foro.editar_perfil    TO 'rol_usuario';
+GRANT EXECUTE ON PROCEDURE foro.cambiar_password TO 'rol_usuario';
+GRANT EXECUTE ON PROCEDURE foro.borrar_mensaje   TO 'rol_usuario';
 
 -- ---------------------------------------------------------------------------
 -- 6. (OPCIONAL) CUENTA DE ACCESO: para iniciar sesión la aplicación necesita

@@ -45,7 +45,7 @@ Cada pantalla lleva **anotaciones numeradas** que explican qué hace cada botón
 
 ## Para cuando se programe (relación con las fases anteriores)
 
-Los permisos del usuario convencional de la **Fase III** no bastan para todo el perfil, y habrá que ampliarlos. Ahora mismo `rol_usuario` no tiene `UPDATE` sobre `usuarios` ni `DELETE` sobre `mensajes` y `temas`. El enunciado de la Fase III ya advierte de que limitar al usuario a sus propios datos no se resuelve con permisos de MySQL, sino con lógica de aplicación o procedimientos almacenados, como el `editar_mensaje` que ya existe. Harían falta tres más, con el mismo patrón y `EXECUTE` en lugar de privilegios directos:
+Los permisos del usuario convencional de la **Fase III** no bastaban para todo el perfil: `rol_usuario` no tiene `UPDATE` sobre `usuarios` ni `DELETE` sobre `mensajes` y `temas`. El enunciado de la Fase III ya advierte de que limitar al usuario a sus propios datos no se resuelve con permisos de MySQL, sino con lógica de aplicación o procedimientos almacenados, como el `editar_mensaje` que ya existía. Por eso se han añadido tres procedimientos más a [`permisos.sql`](../2026-11-17%20-%20Proyecto%20Foro%20Fase%20III%20Dise%C3%B1o%20usuarios%20proyecto/sql/permisos.sql), con `EXECUTE` en lugar de privilegios directos, y se han probado en MySQL:
 
 | Funcionalidad | Procedimiento | Qué comprueba |
 |---|---|---|

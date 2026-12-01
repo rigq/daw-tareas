@@ -2,7 +2,7 @@
 
 Entrega: este documento y el script [`sql/permisos.sql`](sql/permisos.sql), que crea los roles, las cuentas y los permisos sobre la base de datos `foro` de la Fase II.
 
-Se ha probado en MySQL 8.4: tras cargar `foro.sql` y `permisos.sql`, se han ejecutado 31 operaciones con las distintas cuentas y todas dan el resultado esperado (las permitidas funcionan y las prohibidas fallan). El script se puede ejecutar varias veces.
+Se ha probado en MySQL 8.4: tras cargar `foro.sql` y `permisos.sql`, se han ejecutado 31 operaciones con las distintas cuentas y todas dan el resultado esperado (las permitidas funcionan y las prohibidas fallan). Además se han probado los cuatro procedimientos almacenados (apartado 3), con casos permitidos y denegados. El script se puede ejecutar varias veces.
 
 > **Terminología:** el enunciado habla de «hilos». En nuestro modelo son los **temas** (tabla `temas`).
 
@@ -29,10 +29,10 @@ Para comprobar la contraseña en `login.php`, la aplicación tiene que leer `pas
 
 | Tabla | Administrador | Soporte | Usuario convencional | Acceso (opcional) |
 |---|---|---|---|---|
-| **usuarios** | Todo | S (id, nick, email, rol, bloqueado, fecha_alta, ultimo_acceso)<br>U (bloqueado) | S (id, nick, rol, bloqueado)<br>I (nick, email, password_hash) | S (id, nick, email, password_hash, rol, bloqueado)<br>U (ultimo_acceso) |
+| **usuarios** | Todo | S (id, nick, email, rol, bloqueado, fecha_alta, ultimo_acceso)<br>U (bloqueado) | S (id, nick, rol, bloqueado)<br>I (nick, email, password_hash)<br>+ editar su perfil y su contraseña (procedimientos) | S (id, nick, email, password_hash, rol, bloqueado)<br>U (ultimo_acceso) |
 | **categorias** | Todo | S | S | — |
 | **temas** | Todo | S<br>U (cerrado) | S, I | — |
-| **mensajes** | Todo | S<br>U (oculto) | S, I<br>+ editar sus propios mensajes (procedimiento) | — |
+| **mensajes** | Todo | S<br>U (oculto) | S, I<br>+ editar y borrar sus propios mensajes (procedimientos) | — |
 | **reportes** | Todo | S<br>U (estado) | I | — |
 
 Cada celda responde a una acción concreta del enunciado:
@@ -71,7 +71,19 @@ Comprobado: el propietario lo edita y se registra `fecha_edicion`; otro usuario 
 
 **Limitación:** la aplicación entra con una única cuenta (`foro_app`), así que MySQL no sabe qué usuario del foro está conectado. El `p_usuario_id` lo pasa PHP desde `$_SESSION`. El procedimiento protege contra errores y consultas manipuladas con el rol de usuario, pero no sustituye a que PHP use siempre el id de la sesión.
 
-El borrado de las propias publicaciones (RF8) seguiría el mismo patrón con un procedimiento `borrar_mensaje`; no se incluye porque la Fase III solo pide los permisos listados arriba.
+### Procedimientos del perfil de usuario (Fase V)
+
+El perfil de la Fase V necesita tres operaciones más que el usuario convencional no puede hacer con sus privilegios directos (no tiene `UPDATE` sobre `usuarios` ni `DELETE` sobre `mensajes` o `temas`). Siguen el mismo patrón: solo `EXECUTE`, comprobación del propietario dentro del procedimiento, y una fila de respuesta con la columna `resultado`.
+
+| Procedimiento | Qué hace | Resultados |
+|---|---|---|
+| `editar_perfil(id, nick, email)` | Cambia el nick y el correo del usuario. Las restricciones `UNIQUE` impiden duplicados. | `ok`, `duplicado`, `no_permitido` |
+| `cambiar_password(id, hash)` | Guarda el hash de la nueva contraseña. | `ok`, `no_permitido` |
+| `borrar_mensaje(id_mensaje, id_usuario)` | Borra una publicación propia. Si es el mensaje inicial del tema, borra el tema completo con sus respuestas (`ON DELETE CASCADE`). | `mensaje_borrado`, `tema_borrado`, `no_permitido` |
+
+Todos devuelven `no_permitido` si el usuario está bloqueado. `cambiar_password` no puede verificar la contraseña actual, porque `password_verify()` es de PHP: PHP la comprueba antes con la cuenta de acceso (`rol_acceso`) y solo entonces llama al procedimiento con el hash nuevo.
+
+Comprobado: el propietario edita y borra lo suyo; otro usuario recibe `no_permitido` y no cambia nada; un nick o correo ya usado devuelve `duplicado`; y un `UPDATE` o `DELETE` directo con la cuenta de usuario sigue dando error.
 
 ## 4. Relación con el rol de la tabla `usuarios`
 
