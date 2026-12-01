@@ -77,9 +77,28 @@ export async function pintarInicio(cont, ctx) {
 export function pararInicio() { clearInterval(est.reloj); est.reloj = null; }
 
 // ---------- foto de fondo ----------
+// Fotos de la carpeta dashboard/fondos del repo: viajan con git a todos los PCs, sin subirlas a mano.
+// Se listan con la API de directorio del paquete; si Chrome no la ofrece, simplemente no hay fotos del repo.
+const IMAGEN = /\.(jpe?g|png|webp|avif)$/i;
+function fotosDelRepo() {
+  return new Promise(ok => {
+    if (!chrome.runtime.getPackageDirectoryEntry) return ok([]);
+    chrome.runtime.getPackageDirectoryEntry(raiz => raiz.getDirectory('fondos', {}, dir => {
+      const lector = dir.createReader(), nombres = [];
+      const leer = () => lector.readEntries(entradas => {
+        if (!entradas.length) return ok(nombres.sort().map(n => chrome.runtime.getURL(`fondos/${encodeURIComponent(n)}`)));
+        nombres.push(...entradas.filter(e => e.isFile && IMAGEN.test(e.name)).map(e => e.name));
+        leer();
+      }, () => ok([]));
+      leer();
+    }, () => ok([])));
+  });
+}
+
 export async function pintarFondo() {
   const capa = document.getElementById('fondo-foto');
-  const foto = fotoDelDia((await almacen.get('fondos')) || []);
+  const fotos = [...await fotosDelRepo(), ...((await almacen.get('fondos')) || [])];
+  const foto = fotoDelDia(fotos);
   capa.classList.toggle('sin-foto', !foto);
   document.documentElement.classList.toggle('sin-foto', !foto);
   if (foto) capa.style.setProperty('--foto', `url("${foto}")`); else capa.style.removeProperty('--foto');
