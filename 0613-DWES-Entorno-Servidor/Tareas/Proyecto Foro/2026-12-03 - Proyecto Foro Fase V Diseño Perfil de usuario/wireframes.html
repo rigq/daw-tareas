@@ -24,8 +24,12 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: #2b2f38; font-size: 11
 .pos > .n { position: absolute; right: -2.2mm; top: -2.2mm; z-index: 3; }
 /* ---- marco del wireframe ---- */
 .marco { border: 1.5px solid #9aa6bd; border-radius: 3px; background: #fff; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
-.barra { background: #cfd9ec; border-bottom: 1px solid #9aa6bd; padding: 2.4mm 4mm; display: flex; justify-content: space-between; align-items: center; }
-.marca { font-weight: 700; font-size: 13px; color: #1f2d4d; }
+.barra { background: #fff; border-bottom: 1px solid #c3ccdd; padding: 2.4mm 4mm; display: flex; justify-content: space-between; align-items: center; }
+.marca { font-weight: 700; font-size: 13px; color: #1f2d4d; display: inline-flex; align-items: center; gap: 1.6mm; }
+.marca::before { content: ""; width: 3.6mm; height: 3.6mm; border-radius: 1mm; background: #4f46e5; }
+.grupo { display: flex; align-items: center; gap: 5mm; font-size: 10px; color: #4a5264; }
+.yo { display: inline-flex; align-items: center; gap: 1.6mm; font-weight: 600; color: #1f2d4d; }
+.yo i { display: inline-flex; align-items: center; justify-content: center; width: 5mm; height: 5mm; border-radius: 50%; background: #eef0ff; color: #4f46e5; font-style: normal; font-size: 8.5px; }
 .salir { font-size: 9.5px; color: #1f2d4d; border: 1px solid #8794b0; border-radius: 2px; padding: 1mm 2.5mm; background: #eaf0fb; }
 .layout { display: flex; flex: 1; min-height: 0; }
 .lateral { width: 34mm; background: #eef2f9; border-right: 1px solid #c3ccdd; padding: 3mm 2.5mm; }
@@ -56,7 +60,8 @@ h3.t { margin: 0 0 3mm; font-size: 17px; color: #1f2d4d; border-bottom: 1px soli
 .dato span { width: 38mm; color: #6a7283; }
 .btns { display: flex; gap: 3mm; margin-top: 4mm; }
 .bt { border: 1px solid #5d7197; border-radius: 2px; padding: 1.8mm 4.5mm; font-size: 10px; color: #1f2d4d; background: #fff; }
-.bt.pr { background: #5d7197; color: #fff; }
+.barra .pos { padding-right: 3.6mm; }
+.bt.pr { background: #4f46e5; border-color: #4f46e5; color: #fff; }
 .bt.pe { border-color: #b42318; background: #b42318; color: #fff; }
 .bt.sm { padding: 1mm 2.4mm; font-size: 9px; }
 table.tb { width: 100%; border-collapse: collapse; font-size: 10px; }
@@ -87,15 +92,15 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
     anotaciones numeradas que explican qué hace cada botón, enlace y formulario, y al final hay un mapa de navegación.
   </p>
   <table class="res">
-    <tr><th style="width:36mm">Funcionalidad</th><th style="width:70mm">Descripción (enunciado)</th><th style="width:40mm">Pantalla</th><th>Acción sobre la base de datos (modelo de la Fase II)</th></tr>
-    <tr><td><b>Ver perfil</b></td><td>El usuario puede ver su información personal.</td><td>Ver perfil</td><td class='cod'>SELECT en usuarios (nick, email, rol, fecha_alta, ultimo_acceso)</td></tr><tr><td><b>Editar perfil</b></td><td>Permite modificar nombre, email, etc.</td><td>Editar perfil</td><td class='cod'>UPDATE usuarios SET nick, email</td></tr><tr><td><b>Cambiar contraseña</b></td><td>Permite cambiar la contraseña verificando la actual.</td><td>Cambiar contraseña</td><td class='cod'>SELECT password_hash + UPDATE usuarios SET password_hash</td></tr><tr><td><b>Mis temas</b></td><td>El usuario puede ver los temas creados.</td><td>Mis temas</td><td class='cod'>SELECT en temas WHERE usuario_id = ?</td></tr><tr><td><b>Mis publicaciones</b></td><td>El usuario puede ver sus publicaciones.</td><td>Mis publicaciones</td><td class='cod'>SELECT en mensajes WHERE usuario_id = ?</td></tr><tr><td><b>Crea una publicación</b></td><td>Acceso a crear una publicación nueva.</td><td>Crear una publicación</td><td class='cod'>INSERT en temas + INSERT del mensaje inicial en mensajes</td></tr><tr><td><b>Editar una publicación</b></td><td>Modificar sus publicaciones.</td><td>Editar una publicación</td><td class='cod'>UPDATE mensajes (contenido, fecha_edicion) solo del autor</td></tr><tr><td><b>Borrar una publicación</b></td><td>Eliminar sus publicaciones.</td><td>Confirmar borrado</td><td class='cod'>DELETE en mensajes (o en temas) solo del autor</td></tr>
+    <tr><th style="width:36mm">Funcionalidad</th><th style="width:70mm">Descripción (enunciado)</th><th style="width:40mm">Pantalla</th><th>Acción sobre la base de datos (modelo de la Fase I)</th></tr>
+    <tr><td><b>Ver perfil</b></td><td>El usuario puede ver su información personal.</td><td>Ver perfil</td><td class='cod'>SELECT en usuarios (nombre_usuario, email, rol, fecha_registro, ultimo_acceso)</td></tr><tr><td><b>Editar perfil</b></td><td>Permite modificar nombre, email, etc.</td><td>Editar perfil</td><td class='cod'>UPDATE usuarios SET nombre_usuario, email</td></tr><tr><td><b>Cambiar contraseña</b></td><td>Permite cambiar la contraseña verificando la actual.</td><td>Cambiar contraseña</td><td class='cod'>SELECT password_hash + UPDATE usuarios SET password_hash</td></tr><tr><td><b>Mis temas</b></td><td>El usuario puede ver los temas creados.</td><td>Mis temas</td><td class='cod'>SELECT en temas WHERE id_usuario = ?</td></tr><tr><td><b>Mis publicaciones</b></td><td>El usuario puede ver sus publicaciones.</td><td>Mis publicaciones</td><td class='cod'>SELECT en mensajes WHERE id_usuario = ?</td></tr><tr><td><b>Crea una publicación</b></td><td>Acceso a crear una publicación nueva.</td><td>Crear una publicación</td><td class='cod'>INSERT en temas + INSERT en mensajes con es_inicial = 1</td></tr><tr><td><b>Editar una publicación</b></td><td>Modificar sus publicaciones.</td><td>Editar una publicación</td><td class='cod'>UPDATE mensajes (y temas: titulo, id_categoria, si es_inicial)</td></tr><tr><td><b>Borrar una publicación</b></td><td>Eliminar sus publicaciones.</td><td>Confirmar borrado</td><td class='cod'>DELETE en mensajes (o en temas) solo del autor</td></tr>
   </table>
   <div class="notas" style="margin-top:5mm;max-width:262mm"><div class="caja">
     <b>Decisiones de diseño.</b>
     «Publicación» = un mensaje del foro: el mensaje inicial de un tema o una respuesta. «Crear una publicación» abre un tema nuevo con su mensaje inicial
     (las respuestas se escriben dentro de la página de cada tema). Todas las pantallas exigen sesión iniciada y solo muestran datos del propio usuario.
     El rol y las fechas se muestran, pero no se pueden editar. El avatar es un marcador fijo, porque el modelo de datos no guarda imágenes.
-    Cualquier operación de modificar o borrar comprueba en el servidor que el registro pertenece al usuario de la sesión.
+    Cualquier operación de modificar o borrar comprueba en el servidor que el registro pertenece al usuario de la sesión. La cabecera, los colores, los usuarios de ejemplo y las categorías son los de los wireframes de la Fase I.
   </div></div>
   <div class="pie"><span>Proyecto Foro · Fase V · Diseño del perfil de usuario · Módulo 0613 DWES</span><span>Página 1</span></div>
 </section>
@@ -104,12 +109,12 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
   <div class="cuerpo">
     <div>
 <div class="marco">
-  <div class="barra"><span class="marca">Foro DAW</span><div class="pos "><i class="n">3</i><span class="salir">&#x21AA; Cerrar sesión</span></div></div>
+  <div class="barra"><div class="pos ib"><i class="n">5</i><span class="grupo"><span class="marca">foro</span><span>Inicio</span><span>Buscar</span></span></div><span class="grupo"><div class="pos ib"><i class="n">6</i><span class="yo"><i>A</i>ana</span></div><div class="pos ib"><i class="n">3</i><span class="salir">Cerrar sesión</span></div></span></div>
   <div class="layout">
     <div class="lateral"><div class="pos "><i class="n">4</i><div class="item act"><span class="ico"></span> Mi perfil</div></div></div>
     <div class="cont"><div class="migas">Inicio › <b>Mi perfil</b></div>
 <h3 class="t">Mi perfil</h3>
-<div class="pos "><i class="n">1</i><div class="perfil"><div class="avatar"></div><div><b>Ana García</b><span>ana@ejemplo.com</span></div></div></div>
+<div class="pos "><i class="n">1</i><div class="perfil"><div class="avatar"></div><div><b>ana</b><span>ana@foro.test</span></div></div></div>
 <div class="pos "><i class="n">2</i><div class="lista">
   <div class="fila">Ver perfil</div><div class="fila">Editar perfil</div><div class="fila">Cambiar contraseña</div>
   <div class="fila">Mis temas</div><div class="fila">Mis publicaciones</div><div class="fila">Crear una publicación</div>
@@ -117,7 +122,7 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
 </div>
   </div>
 </div></div>
-    <div class="notas"><h2>Anotaciones</h2><ol><li><i class="n">1</i><p><b>Cabecera del usuario.</b> Avatar genérico, nombre y correo del usuario conectado, leídos de la sesión. Es solo informativo.</p></li><li><i class="n">2</i><p><b>Lista de funcionalidades.</b> Ocho filas, cada una es un enlace a su pantalla (flecha ›). Toda la fila es pulsable, no solo el texto.</p></li><li><i class="n">3</i><p><b>Cerrar sesión</b> (arriba a la derecha). Llama a <span class='cod'>logout.php</span>: destruye la sesión y vuelve a Inicio con el aviso «Has cerrado sesión».</p></li><li><i class="n">4</i><p><b>Menú lateral.</b> «Mi perfil» aparece marcado como sección activa. Es la única sección del menú en esta fase.</p></li></ol><div class="caja"><b>Acceso:</b> desde la barra de navegación de Inicio, en el saludo del usuario conectado. Un visitante sin sesión que escriba la URL es redirigido a <span class='cod'>login.php</span>.</div></div>
+    <div class="notas"><h2>Anotaciones</h2><ol><li><i class="n">1</i><p><b>Cabecera del usuario.</b> Avatar genérico, nombre y correo del usuario conectado, leídos de la sesión. Es solo informativo.</p></li><li><i class="n">2</i><p><b>Lista de funcionalidades.</b> Ocho filas, cada una es un enlace a su pantalla (flecha ›). Toda la fila es pulsable, no solo el texto.</p></li><li><i class="n">3</i><p><b>Cerrar sesión</b> (arriba a la derecha). Llama a <span class='cod'>logout.php</span>: destruye la sesión y vuelve a Inicio con el aviso «Has cerrado sesión».</p></li><li><i class="n">4</i><p><b>Menú lateral.</b> «Mi perfil» aparece marcado como sección activa. Es la única sección del menú en esta fase.</p></li><li><i class="n">5</i><p><b>Logo, Inicio y Buscar.</b> La misma cabecera de la Fase I: <span class='cod'>index.php</span> y <span class='cod'>buscar.php</span>. El administrador ve además «Panel».</p></li><li><i class="n">6</i><p><b>Nombre de usuario.</b> Es el enlace de la cabecera que abre «Mi perfil» desde cualquier página.</p></li></ol><div class="caja"><b>Acceso:</b> pulsando el nombre de usuario en la cabecera, con sesión iniciada. Un visitante sin sesión que escriba la URL es redirigido a <span class='cod'>login.php</span>.</div></div>
   </div>
   <div class="pie"><span>Proyecto Foro · Fase V · Diseño del perfil de usuario · Módulo 0613 DWES</span><span>Página 2</span></div>
 </section>
@@ -126,20 +131,20 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
   <div class="cuerpo">
     <div>
 <div class="marco">
-  <div class="barra"><span class="marca">Foro DAW</span><span class="salir">&#x21AA; Cerrar sesión</span></div>
+  <div class="barra"><span class="grupo"><span class="marca">foro</span><span>Inicio</span><span>Buscar</span></span><span class="grupo"><span class="yo"><i>A</i>ana</span><span class="salir">Cerrar sesión</span></span></div>
   <div class="layout">
     <div class="lateral"><div class="item act"><span class="ico"></span> Mi perfil</div></div>
     <div class="cont"><div class="migas">Inicio › Mi perfil › <b>Ver perfil</b></div>
 <h3 class="t">Ver perfil</h3>
-<div class="pos ib"><i class="n">1</i><div class="perfil"><div class="avatar"></div><div><b>Ana García</b><span>ana@ejemplo.com</span></div></div></div>
+<div class="pos ib"><i class="n">1</i><div class="perfil"><div class="avatar"></div><div><b>ana</b><span>ana@foro.test</span></div></div></div>
 <div class="pos "><i class="n">2</i><div>
-  <div class="dato"><span>Nombre de usuario</span>ana_garcia</div>
-  <div class="dato"><span>Correo electrónico</span>ana@ejemplo.com</div>
+  <div class="dato"><span>Nombre de usuario</span>ana</div>
+  <div class="dato"><span>Correo electrónico</span>ana@foro.test</div>
   <div class="dato"><span>Rol</span><i class="chip">usuario</i></div>
-  <div class="dato"><span>Miembro desde</span>14/09/2026</div>
-  <div class="dato"><span>Última conexión</span>01/12/2026 · 09:41</div>
-  <div class="dato"><span>Temas creados</span>3</div>
-  <div class="dato"><span>Publicaciones</span>12</div></div></div>
+  <div class="dato"><span>Miembro desde</span>28/09/2026</div>
+  <div class="dato"><span>Última conexión</span>22/10/2026 · 19:25</div>
+  <div class="dato"><span>Temas creados</span>5</div>
+  <div class="dato"><span>Publicaciones</span>17</div></div></div>
 <div class="btns"><div class="pos "><i class="n">3</i><span class="bt pr">Editar perfil</span></div><div class="pos "><i class="n">4</i><span class="bt">Cambiar contraseña</span></div><div class="pos "><i class="n">5</i><span class="bt">‹ Volver a Mi perfil</span></div></div>
 </div>
   </div>
@@ -153,19 +158,19 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
   <div class="cuerpo">
     <div>
 <div class="marco">
-  <div class="barra"><span class="marca">Foro DAW</span><span class="salir">&#x21AA; Cerrar sesión</span></div>
+  <div class="barra"><span class="grupo"><span class="marca">foro</span><span>Inicio</span><span>Buscar</span></span><span class="grupo"><span class="yo"><i>A</i>ana</span><span class="salir">Cerrar sesión</span></span></div>
   <div class="layout">
     <div class="lateral"><div class="item act"><span class="ico"></span> Mi perfil</div></div>
     <div class="cont"><div class="migas">Inicio › Mi perfil › <b>Editar perfil</b></div>
 <h3 class="t">Editar perfil</h3>
-<div class="campo"><div class="pos "><i class="n">1</i><label>Nombre de usuario</label><div class="in">ana_garcia</div><span class="ayuda">Entre 3 y 20 caracteres: letras, números y _.</span></div></div>
-<div class="campo"><div class="pos "><i class="n">2</i><label>Correo electrónico</label><div class="in">ana@ejemplo.com</div><span class="err">Ese correo ya está registrado. (ejemplo de error)</span></div></div>
+<div class="campo"><div class="pos "><i class="n">1</i><label>Nombre de usuario</label><div class="in">ana</div><span class="ayuda">Entre 3 y 20 caracteres: letras, números y _.</span></div></div>
+<div class="campo"><div class="pos "><i class="n">2</i><label>Correo electrónico</label><div class="in">ana@foro.test</div><span class="err">Ese correo ya está registrado. (ejemplo de error)</span></div></div>
 <div class="campo"><div class="pos "><i class="n">3</i><label>Rol</label><div class="in gris" style="background:#f1f3f7">usuario</div><span class="ayuda">No se puede modificar.</span></div></div>
 <div class="btns"><div class="pos "><i class="n">4</i><span class="bt pr">Guardar cambios</span></div><div class="pos "><i class="n">5</i><span class="bt">Cancelar</span></div></div>
 </div>
   </div>
 </div></div>
-    <div class="notas"><h2>Anotaciones</h2><ol><li><i class="n">1</i><p><b>Nombre de usuario.</b> Campo de texto relleno con el valor actual. Mismas reglas que en el registro: 3 a 20 caracteres, solo letras, números y _, único sin distinguir mayúsculas.</p></li><li><i class="n">2</i><p><b>Correo electrónico.</b> Debe tener formato válido y no estar usado por otra cuenta. El error se muestra debajo del campo, en rojo, y el formulario conserva lo escrito.</p></li><li><i class="n">3</i><p><b>Rol.</b> Campo bloqueado (solo informativo): un usuario no puede cambiarse el rol.</p></li><li><i class="n">4</i><p><b>Guardar cambios.</b> Valida en el servidor; si todo es correcto actualiza <span class='cod'>usuarios</span>, actualiza el nombre en la sesión y vuelve a «Ver perfil» con el aviso «Perfil actualizado».</p></li><li><i class="n">5</i><p><b>Cancelar.</b> Descarta los cambios y vuelve a «Ver perfil» sin guardar nada.</p></li></ol><div class="caja"><b>Seguridad:</b> el id del usuario sale siempre de la sesión, nunca de un campo del formulario, y el carácter <span class='cod'>|</span> sigue prohibido mientras los datos estén en archivo de texto.</div></div>
+    <div class="notas"><h2>Anotaciones</h2><ol><li><i class="n">1</i><p><b>Nombre de usuario.</b> Campo de texto relleno con el valor actual. Mismas reglas que en el registro de la Fase IV: 3 a 20 caracteres, solo letras, números y _, único sin distinguir mayúsculas.</p></li><li><i class="n">2</i><p><b>Correo electrónico.</b> Debe tener formato válido y no estar usado por otra cuenta. El error se muestra debajo del campo, en rojo, y el formulario conserva lo escrito.</p></li><li><i class="n">3</i><p><b>Rol.</b> Campo bloqueado (solo informativo): un usuario no puede cambiarse el rol.</p></li><li><i class="n">4</i><p><b>Guardar cambios.</b> Valida en el servidor; si todo es correcto actualiza <span class='cod'>usuarios</span>, actualiza el nombre en la sesión y vuelve a «Ver perfil» con el aviso «Perfil actualizado».</p></li><li><i class="n">5</i><p><b>Cancelar.</b> Descarta los cambios y vuelve a «Ver perfil» sin guardar nada.</p></li></ol><div class="caja"><b>Seguridad:</b> el id del usuario sale siempre de la sesión, nunca de un campo del formulario, y el carácter <span class='cod'>|</span> sigue prohibido mientras los datos estén en archivo de texto.</div></div>
   </div>
   <div class="pie"><span>Proyecto Foro · Fase V · Diseño del perfil de usuario · Módulo 0613 DWES</span><span>Página 4</span></div>
 </section>
@@ -174,7 +179,7 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
   <div class="cuerpo">
     <div>
 <div class="marco">
-  <div class="barra"><span class="marca">Foro DAW</span><span class="salir">&#x21AA; Cerrar sesión</span></div>
+  <div class="barra"><span class="grupo"><span class="marca">foro</span><span>Inicio</span><span>Buscar</span></span><span class="grupo"><span class="yo"><i>A</i>ana</span><span class="salir">Cerrar sesión</span></span></div>
   <div class="layout">
     <div class="lateral"><div class="item act"><span class="ico"></span> Mi perfil</div></div>
     <div class="cont"><div class="migas">Inicio › Mi perfil › <b>Cambiar contraseña</b></div>
@@ -195,15 +200,17 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
   <div class="cuerpo">
     <div>
 <div class="marco">
-  <div class="barra"><span class="marca">Foro DAW</span><span class="salir">&#x21AA; Cerrar sesión</span></div>
+  <div class="barra"><span class="grupo"><span class="marca">foro</span><span>Inicio</span><span>Buscar</span></span><span class="grupo"><span class="yo"><i>A</i>ana</span><span class="salir">Cerrar sesión</span></span></div>
   <div class="layout">
     <div class="lateral"><div class="item act"><span class="ico"></span> Mi perfil</div></div>
     <div class="cont"><div class="migas">Inicio › Mi perfil › <b>Mis temas</b></div>
 <h3 class="t">Mis temas</h3>
 <div class="pos "><i class="n">1</i><table class="tb"><tr><th>Título</th><th>Categoría</th><th>Fecha</th><th>Respuestas</th><th></th></tr>
-<tr><td>Mi sesión se pierde al cambiar de página</td><td><i class="chip">PHP y servidor</i></td><td>12/10/2026</td><td>4</td><td><span class="bt sm">Ver</span></td></tr>
-<tr><td>Cookie «Recordar usuario» no se borra</td><td><i class="chip">PHP y servidor</i></td><td>28/10/2026</td><td>2</td><td><span class="bt sm">Ver</span></td></tr>
-<tr><td>Atajos de teclado imprescindibles</td><td><i class="chip">Zona libre</i></td><td>07/11/2026</td><td>0</td><td><span class="bt sm">Ver</span></td></tr></table></div>
+<tr><td>Diferencia entre include y require en PHP</td><td><i class="chip">Programación</i></td><td>06/10/2026</td><td>2</td><td><span class="bt sm">Ver</span></td></tr>
+<tr><td>Validar formularios en el servidor</td><td><i class="chip">Programación</i></td><td>04/10/2026</td><td>2</td><td><span class="bt sm">Ver</span></td></tr>
+<tr><td>Series para desconectar</td><td><i class="chip">Ocio</i></td><td>02/10/2026</td><td>2</td><td><span class="bt sm">Ver</span></td></tr>
+<tr><td>¿Café o té para programar?</td><td><i class="chip">Off-topic</i></td><td>01/10/2026</td><td>2</td><td><span class="bt sm">Ver</span></td></tr>
+<tr><td>Cómo configurar XAMPP en Windows</td><td><i class="chip">Programación</i></td><td>01/10/2026</td><td>2</td><td><span class="bt sm">Ver</span></td></tr></table></div>
 <div style="margin-top:3mm;display:flex;gap:3mm;align-items:center"><div class="pos "><i class="n">2</i><span class="bt">‹ Anterior</span></div><span class="gris">Página 1 de 1</span><div class="pos "><i class="n">2</i><span class="bt">Siguiente ›</span></div></div>
 <div style="margin-top:4mm"><div class="pos ib"><i class="n">3</i><span class="bt pr">+ Crear una publicación</span></div></div>
 <div style="margin-top:4mm" class="gris">Estado vacío: «Todavía no has creado ningún tema.»</div>
@@ -219,22 +226,22 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
   <div class="cuerpo">
     <div>
 <div class="marco">
-  <div class="barra"><span class="marca">Foro DAW</span><span class="salir">&#x21AA; Cerrar sesión</span></div>
+  <div class="barra"><span class="grupo"><span class="marca">foro</span><span>Inicio</span><span>Buscar</span></span><span class="grupo"><span class="yo"><i>A</i>ana</span><span class="salir">Cerrar sesión</span></span></div>
   <div class="layout">
     <div class="lateral"><div class="item act"><span class="ico"></span> Mi perfil</div></div>
     <div class="cont"><div class="migas">Inicio › Mi perfil › <b>Mis publicaciones</b></div>
 <h3 class="t">Mis publicaciones</h3>
 <div class="aviso ok"><div class="pos "><i class="n">4</i>Publicación eliminada correctamente.</div></div>
 <div class="pos "><i class="n">1</i><table class="tb"><tr><th>Publicación</th><th>En el tema</th><th>Fecha</th><th style="width:34mm">Acciones <i class="n">5</i></th></tr>
-<tr><td>Prueba con var_dump($_SESSION) en cada página…</td><td>Mi sesión se pierde al cambiar…</td><td>13/10/2026</td><td><span class="bt sm">Editar</span> <span class="bt sm pe">Borrar</span></td></tr>
-<tr><td>Recuerda que setcookie() y header() deben ir antes…</td><td>Error «headers already sent»</td><td>15/10/2026 <i class="chip">editado</i></td><td><span class="bt sm">Editar</span> <span class="bt sm pe">Borrar</span></td></tr>
-<tr><td>Yo usaría SET NULL para conservar el historial…</td><td>Elegir entre CASCADE y SET NULL</td><td>20/10/2026</td><td><span class="bt sm">Editar</span> <span class="bt sm pe">Borrar</span></td></tr></table></div>
+<tr><td>Yo reservo las tardes para las prácticas más…</td><td>¿Cómo organizáis vuestro día?</td><td>22/10/2026</td><td><span class="bt sm">Editar</span> <span class="bt sm pe">Borrar</span></td></tr>
+<tr><td>Que ya se ha enviado salida antes del header()…</td><td>Error "headers already sent" en PHP</td><td>10/10/2026</td><td><span class="bt sm">Editar</span> <span class="bt sm pe">Borrar</span></td></tr>
+<tr><td>Gracias, ahora lo entiendo. Usaré require_once…</td><td>Diferencia entre include y require en PHP</td><td>08/10/2026</td><td><span class="bt sm">Editar</span> <span class="bt sm pe">Borrar</span></td></tr></table></div>
 <div style="margin-top:3mm;display:flex;gap:3mm;align-items:center"><div class="pos "><i class="n">2</i><span class="bt">‹ Anterior</span></div><span class="gris">Página 1 de 2</span><div class="pos "><i class="n">2</i><span class="bt">Siguiente ›</span></div></div>
 <div style="margin-top:4mm"><div class="pos ib"><i class="n">3</i><span class="bt pr">+ Crear una publicación</span></div></div>
 </div>
   </div>
 </div></div>
-    <div class="notas"><h2>Anotaciones</h2><ol><li><i class="n">1</i><p><b>Listado.</b> Todos los mensajes escritos por el usuario (mensajes iniciales y respuestas), del más reciente al más antiguo: extracto del texto, tema en el que están, fecha y la etiqueta «editado» si se modificaron. Pulsar el extracto abre el tema.</p></li><li><i class="n">2</i><p><b>Paginación</b> de 10 en 10. Si no hay ninguna publicación se muestra «Todavía no has escrito ninguna publicación».</p></li><li><i class="n">3</i><p><b>Crear una publicación.</b> Lleva a la pantalla 8.</p></li><li><i class="n">4</i><p><b>Avisos.</b> Tras cada operación aparece un mensaje de confirmación o de error («Publicación eliminada correctamente», «Publicación actualizada», «No tienes permiso…»).</p></li><li><i class="n">5</i><p><b>Editar</b> (por fila) → pantalla 9. <b>Borrar</b> (por fila, en rojo) → pantalla 10 con confirmación previa. Estos botones solo existen en las filas del propio usuario.</p></li></ol><div class="caja"><b>Nota:</b> los mensajes ocultos por el soporte no se pueden editar, y el botón «Editar» no aparece en ellos.</div></div>
+    <div class="notas"><h2>Anotaciones</h2><ol><li><i class="n">1</i><p><b>Listado.</b> Todos los mensajes escritos por el usuario (mensajes iniciales y respuestas), del más reciente al más antiguo: extracto del texto, tema en el que están, fecha y la etiqueta «editado» si <span class='cod'>fecha_edicion</span> no es nula. Pulsar el extracto abre el tema.</p></li><li><i class="n">2</i><p><b>Paginación</b> de 10 en 10. Si no hay ninguna publicación se muestra «Todavía no has escrito ninguna publicación».</p></li><li><i class="n">3</i><p><b>Crear una publicación.</b> Lleva a la pantalla 8.</p></li><li><i class="n">4</i><p><b>Avisos.</b> Tras cada operación aparece un mensaje de confirmación o de error («Publicación eliminada correctamente», «Publicación actualizada», «No tienes permiso…»).</p></li><li><i class="n">5</i><p><b>Editar</b> (por fila) → pantalla 9. <b>Borrar</b> (por fila, en rojo) → pantalla 10 con confirmación previa. Estos botones solo existen en las filas del propio usuario.</p></li></ol><div class="caja"><b>Nota:</b> los mensajes ocultos por el soporte no se pueden editar, y el botón «Editar» no aparece en ellos.</div></div>
   </div>
   <div class="pie"><span>Proyecto Foro · Fase V · Diseño del perfil de usuario · Módulo 0613 DWES</span><span>Página 7</span></div>
 </section>
@@ -243,7 +250,7 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
   <div class="cuerpo">
     <div>
 <div class="marco">
-  <div class="barra"><span class="marca">Foro DAW</span><span class="salir">&#x21AA; Cerrar sesión</span></div>
+  <div class="barra"><span class="grupo"><span class="marca">foro</span><span>Inicio</span><span>Buscar</span></span><span class="grupo"><span class="yo"><i>A</i>ana</span><span class="salir">Cerrar sesión</span></span></div>
   <div class="layout">
     <div class="lateral"><div class="item act"><span class="ico"></span> Mi perfil</div></div>
     <div class="cont"><div class="migas">Inicio › Mi perfil › <b>Crear una publicación</b></div>
@@ -255,27 +262,29 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
 </div>
   </div>
 </div></div>
-    <div class="notas"><h2>Anotaciones</h2><ol><li><i class="n">1</i><p><b>Categoría.</b> Lista desplegable con las categorías de la tabla <span class='cod'>categorias</span>. Obligatoria.</p></li><li><i class="n">2</i><p><b>Título.</b> Obligatorio, de 1 a 150 caracteres.</p></li><li><i class="n">3</i><p><b>Mensaje.</b> Obligatorio. Será el mensaje inicial del tema. El autor y la fecha no se piden: los asigna el servidor (usuario de la sesión y fecha actual).</p></li><li><i class="n">4</i><p><b>Publicar.</b> Valida en el servidor, crea el tema y su primer mensaje en una sola operación y abre el tema recién creado con el aviso «Tema creado».</p></li><li><i class="n">5</i><p><b>Cancelar.</b> Descarta lo escrito y vuelve a «Mi perfil».</p></li></ol><div class="caja"><b>Usuarios bloqueados:</b> si la cuenta está bloqueada, el formulario no se muestra y se avisa «Tu cuenta está bloqueada».</div></div>
+    <div class="notas"><h2>Anotaciones</h2><ol><li><i class="n">1</i><p><b>Categoría.</b> Lista desplegable con las categorías de la tabla <span class='cod'>categorias</span>. Obligatoria.</p></li><li><i class="n">2</i><p><b>Título.</b> Obligatorio, de 1 a 150 caracteres.</p></li><li><i class="n">3</i><p><b>Mensaje.</b> Obligatorio. Se guarda en <span class='cod'>mensajes</span> con <span class='cod'>es_inicial = 1</span>. El autor y la fecha no se piden: los asigna el servidor (usuario de la sesión y fecha actual).</p></li><li><i class="n">4</i><p><b>Publicar.</b> Valida en el servidor, crea el tema y su primer mensaje en una sola operación y abre el tema recién creado con el aviso «Tema creado».</p></li><li><i class="n">5</i><p><b>Cancelar.</b> Descarta lo escrito y vuelve a «Mi perfil».</p></li></ol><div class="caja"><b>Fase I:</b> es la pantalla «Crear un tema nuevo» (<span class='cod'>temas/nuevo.php</span>), abierta desde el perfil. <b>Usuarios bloqueados:</b> si la cuenta está bloqueada, el formulario no se muestra y se avisa «Tu cuenta está bloqueada».</div></div>
   </div>
   <div class="pie"><span>Proyecto Foro · Fase V · Diseño del perfil de usuario · Módulo 0613 DWES</span><span>Página 8</span></div>
 </section>
 <section class="pagina">
-  <div class="cab"><h1>9. Editar una publicación</h1><span>Funcionalidad: «Modificar sus publicaciones»</span></div>
+  <div class="cab"><h1>9. Editar una publicación</h1><span>Funcionalidad: «Modificar sus publicaciones» · pantalla 4 de la Fase I</span></div>
   <div class="cuerpo">
     <div>
 <div class="marco">
-  <div class="barra"><span class="marca">Foro DAW</span><span class="salir">&#x21AA; Cerrar sesión</span></div>
+  <div class="barra"><span class="grupo"><span class="marca">foro</span><span>Inicio</span><span>Buscar</span></span><span class="grupo"><span class="yo"><i>A</i>ana</span><span class="salir">Cerrar sesión</span></span></div>
   <div class="layout">
     <div class="lateral"><div class="item act"><span class="ico"></span> Mi perfil</div></div>
     <div class="cont"><div class="migas">Inicio › Mi perfil › Mis publicaciones › <b>Editar</b></div>
-<h3 class="t">Editar una publicación</h3>
-<div class="pos "><i class="n">1</i><div class="cita"><b>En el tema:</b> Error «headers already sent»<br><span class="gris">Publicado el 15/10/2026 · 18:20</span></div></div>
-<div class="campo"><div class="pos "><i class="n">2</i><label>Mensaje</label><div class="in area">Recuerda que setcookie() y header() deben ir antes de cualquier HTML o echo.</div><span class="ayuda">Al guardar se anotará la fecha de edición.</span></div></div>
-<div class="btns"><div class="pos "><i class="n">3</i><span class="bt pr">Guardar cambios</span></div><div class="pos "><i class="n">4</i><span class="bt">Cancelar</span></div></div>
+<h3 class="t">Editar publicación</h3>
+<div class="pos "><i class="n">1</i><div class="cita">Estás editando tu mensaje en «Diferencia entre include y require en PHP».<br><span class="gris">Publicado el 06/10/2026 · 10:00</span></div></div>
+<div class="campo"><div class="pos "><i class="n">2</i><label>Título</label><div class="in">Diferencia entre include y require en PHP</div></div></div>
+<div class="campo"><div class="pos "><i class="n">2</i><label>Categoría</label><div class="in">Programación ▾</div></div></div>
+<div class="campo"><div class="pos "><i class="n">3</i><label>Mensaje</label><div class="in area">No termino de entender cuándo usar include y cuándo require. ¿Cuál es la diferencia real?</div><span class="ayuda">La fecha de edición se guardará automáticamente al pulsar «Guardar cambios».</span></div></div>
+<div class="btns"><div class="pos "><i class="n">4</i><span class="bt pr">Guardar cambios</span></div><div class="pos "><i class="n">5</i><span class="bt">Cancelar</span></div><div class="pos "><i class="n">6</i><span class="bt pe">Borrar publicación</span></div></div>
 </div>
   </div>
 </div></div>
-    <div class="notas"><h2>Anotaciones</h2><ol><li><i class="n">1</i><p><b>Contexto.</b> Tema y fecha de la publicación, solo lectura, para saber qué se está editando.</p></li><li><i class="n">2</i><p><b>Mensaje.</b> Área de texto con el contenido actual. No puede quedar vacío. No se puede cambiar el tema ni el autor.</p></li><li><i class="n">3</i><p><b>Guardar cambios.</b> Actualiza el texto y la fecha de edición (aparecerá «editado» en el tema) y vuelve a «Mis publicaciones» con el aviso «Publicación actualizada».</p></li><li><i class="n">4</i><p><b>Cancelar.</b> Vuelve a «Mis publicaciones» sin guardar.</p></li></ol><div class="caja"><b>Comprobación de autoría:</b> el servidor verifica que el mensaje pertenece al usuario de la sesión. Si alguien cambia el id en la URL de otro mensaje, recibe «No tienes permiso» y no se modifica nada. Tampoco se pueden editar mensajes ocultos.</div></div>
+    <div class="notas"><h2>Anotaciones</h2><ol><li><i class="n">1</i><p><b>Contexto de edición.</b> Indica qué se está editando y en qué tema.</p></li><li><i class="n">2</i><p><b>Título y categoría.</b> Solo aparecen al editar el mensaje inicial (<span class='cod'>temas/editar.php</span>). Al editar una respuesta (<span class='cod'>mensajes/editar.php</span>) no se muestran.</p></li><li><i class="n">3</i><p><b>Mensaje.</b> Campo precargado y obligatorio. El autor no se puede cambiar.</p></li><li><i class="n">4</i><p><b>Guardar cambios.</b> POST: valida, actualiza, rellena <span class='cod'>fecha_edicion</span> (aparece «editado») y vuelve a «Mis publicaciones» con el aviso «Publicación actualizada».</p></li><li><i class="n">5</i><p><b>Cancelar.</b> Vuelve a «Mis publicaciones» sin guardar.</p></li><li><i class="n">6</i><p><b>Borrar publicación.</b> Lleva a la confirmación de la pantalla 10.</p></li></ol><div class="caja"><b>Comprobación de autoría:</b> el servidor verifica que la publicación es del usuario de la sesión. Si alguien cambia el id en la URL, recibe «No permitido» y no se modifica nada. Tampoco se editan mensajes ocultos.</div></div>
   </div>
   <div class="pie"><span>Proyecto Foro · Fase V · Diseño del perfil de usuario · Módulo 0613 DWES</span><span>Página 9</span></div>
 </section>
@@ -284,20 +293,20 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
   <div class="cuerpo">
     <div>
 <div class="marco">
-  <div class="barra"><span class="marca">Foro DAW</span><span class="salir">&#x21AA; Cerrar sesión</span></div>
+  <div class="barra"><span class="grupo"><span class="marca">foro</span><span>Inicio</span><span>Buscar</span></span><span class="grupo"><span class="yo"><i>A</i>ana</span><span class="salir">Cerrar sesión</span></span></div>
   <div class="layout">
     <div class="lateral"><div class="item act"><span class="ico"></span> Mi perfil</div></div>
     <div class="cont velo"><div class="migas">Inicio › Mi perfil › Mis publicaciones › <b>Borrar</b></div>
 <div class="fondo">
 <h3 class="t">Mis publicaciones</h3>
 <table class="tb"><tr><th>Publicación</th><th>En el tema</th><th>Fecha</th><th style="width:34mm">Acciones</th></tr>
-<tr><td>Prueba con var_dump($_SESSION) en cada página…</td><td>Mi sesión se pierde al cambiar…</td><td>13/10/2026</td><td><span class="bt sm">Editar</span> <span class="bt sm pe">Borrar</span></td></tr>
-<tr><td>Recuerda que setcookie() y header() deben ir antes…</td><td>Error «headers already sent»</td><td>15/10/2026</td><td><span class="bt sm">Editar</span> <span class="bt sm pe">Borrar</span></td></tr>
-<tr><td>Yo usaría SET NULL para conservar el historial…</td><td>Elegir entre CASCADE y SET NULL</td><td>20/10/2026</td><td><span class="bt sm">Editar</span> <span class="bt sm pe">Borrar</span></td></tr></table>
+<tr><td>Yo reservo las tardes para las prácticas más…</td><td>¿Cómo organizáis vuestro día?</td><td>22/10/2026</td><td><span class="bt sm">Editar</span> <span class="bt sm pe">Borrar</span></td></tr>
+<tr><td>Que ya se ha enviado salida antes del header()…</td><td>Error "headers already sent" en PHP</td><td>10/10/2026</td><td><span class="bt sm">Editar</span> <span class="bt sm pe">Borrar</span></td></tr>
+<tr><td>Gracias, ahora lo entiendo. Usaré require_once…</td><td>Diferencia entre include y require en PHP</td><td>08/10/2026</td><td><span class="bt sm">Editar</span> <span class="bt sm pe">Borrar</span></td></tr></table>
 </div>
       <div class="modal">
         <div class="pos "><i class="n">1</i><h4>¿Borrar esta publicación?</h4></div>
-        <div class="cita">Recuerda que setcookie() y header() deben ir antes de cualquier HTML o echo.</div>
+        <div class="cita">Que ya se ha enviado salida antes del header(). Revisa los echo y los espacios antes de &lt;?php.</div>
         <div class="pos "><i class="n">2</i><div style="font-size:10px;line-height:1.4">Esta acción <b>no se puede deshacer</b>.</div></div>
         <div style="font-size:10px;line-height:1.4;margin-top:2mm;color:#b42318"><div class="pos "><i class="n">3</i>Si es el mensaje inicial de un tema, también se borrarán el tema y todas sus respuestas.</div></div>
         <div class="btns" style="justify-content:flex-end"><div class="pos "><i class="n">4</i><span class="bt">Cancelar</span></div><div class="pos "><i class="n">5</i><span class="bt pe">Sí, borrar</span></div></div>
@@ -305,7 +314,7 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
     </div>
   </div>
 </div></div>
-    <div class="notas"><h2>Anotaciones</h2><ol><li><i class="n">1</i><p><b>Diálogo de confirmación.</b> Aparece al pulsar «Borrar» en «Mis publicaciones»; el resto de la página queda atenuado. Muestra el texto de lo que se va a borrar.</p></li><li><i class="n">2</i><p><b>Aviso de irreversibilidad.</b> El borrado es definitivo.</p></li><li><i class="n">3</i><p><b>Aviso de tema completo.</b> Solo aparece si la publicación es el mensaje inicial de un tema: borrarla elimina el tema y sus respuestas (política <span class='cod'>ON DELETE CASCADE</span> del modelo). Si es una respuesta, se borra solo ese mensaje.</p></li><li><i class="n">4</i><p><b>Cancelar.</b> Cierra el diálogo y no cambia nada. Es el botón por defecto (recibe el foco).</p></li><li><i class="n">5</i><p><b>Sí, borrar.</b> Botón rojo. Envía el borrado por <span class='cod'>POST</span> (nunca por un enlace), comprueba la autoría en el servidor y vuelve a «Mis publicaciones» con el aviso «Publicación eliminada correctamente».</p></li></ol><div class="caja"><b>Sin JavaScript:</b> la confirmación es una página de confirmación normal, de modo que funciona aunque el navegador no ejecute scripts.</div></div>
+    <div class="notas"><h2>Anotaciones</h2><ol><li><i class="n">1</i><p><b>Diálogo de confirmación.</b> Aparece al pulsar «Borrar» en «Mis publicaciones»; el resto de la página queda atenuado. Muestra el texto de lo que se va a borrar.</p></li><li><i class="n">2</i><p><b>Aviso de irreversibilidad.</b> El borrado es definitivo.</p></li><li><i class="n">3</i><p><b>Aviso de tema completo.</b> Solo aparece si la publicación es el mensaje inicial (<span class='cod'>es_inicial = 1</span>): borrarla elimina el tema y sus respuestas (política <span class='cod'>ON DELETE CASCADE</span> del modelo). Si es una respuesta, se borra solo ese mensaje.</p></li><li><i class="n">4</i><p><b>Cancelar.</b> Cierra el diálogo y no cambia nada. Es el botón por defecto (recibe el foco).</p></li><li><i class="n">5</i><p><b>Sí, borrar.</b> Botón rojo. Envía el borrado por <span class='cod'>POST</span> (nunca por un enlace), comprueba la autoría en el servidor y vuelve a «Mis publicaciones» con el aviso «Publicación eliminada correctamente».</p></li></ol><div class="caja"><b>Administrador:</b> puede borrar cualquier publicación desde el Panel de la Fase I. <b>Sin JavaScript:</b> la confirmación es una página de confirmación normal, de modo que funciona aunque el navegador no ejecute scripts.</div></div>
   </div>
   <div class="pie"><span>Proyecto Foro · Fase V · Diseño del perfil de usuario · Módulo 0613 DWES</span><span>Página 10</span></div>
 </section>
@@ -314,8 +323,8 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
   <div style="height:150mm">
 <svg class="mapa" viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d7197"/></marker></defs>
-<rect x="20" y="235" width="110" height="50" rx="4" fill="#f1f3f7" stroke="#9aa6bd" stroke-width="1.5"/><text x="75.0" y="264.0" text-anchor="middle" font-size="11" fill="#1f2d4d" font-family="Segoe UI, Arial">Inicio</text>
-<rect x="170" y="235" width="120" height="50" rx="4" fill="#f1f3f7" stroke="#9aa6bd" stroke-width="1.5"/><text x="230.0" y="264.0" text-anchor="middle" font-size="11" fill="#1f2d4d" font-family="Segoe UI, Arial">Iniciar sesión</text>
+<rect x="20" y="235" width="110" height="50" rx="4" fill="#f1f3f7" stroke="#9aa6bd" stroke-width="1.5"/><text x="75.0" y="264.0" text-anchor="middle" font-size="11" fill="#1f2d4d" font-family="Segoe UI, Arial">Iniciar sesión</text>
+<rect x="170" y="235" width="120" height="50" rx="4" fill="#f1f3f7" stroke="#9aa6bd" stroke-width="1.5"/><text x="230.0" y="264.0" text-anchor="middle" font-size="11" fill="#1f2d4d" font-family="Segoe UI, Arial">Inicio</text>
 <rect x="330" y="235" width="130" height="50" rx="4" fill="#cfd9ec" stroke="#3d5a99" stroke-width="1.5"/><text x="395.0" y="257.5" text-anchor="middle" font-size="11" fill="#1f2d4d" font-family="Segoe UI, Arial">Mi perfil</text><text x="395.0" y="270.5" text-anchor="middle" font-size="11" fill="#1f2d4d" font-family="Segoe UI, Arial">(pantalla principal)</text>
 <line x1="130" y1="260" x2="170" y2="260" stroke="#5d7197" stroke-width="1.4" marker-end="url(#p)"/>
 <line x1="290" y1="260" x2="330" y2="260" stroke="#5d7197" stroke-width="1.4" marker-end="url(#p)"/>
@@ -346,7 +355,7 @@ table.res tr:nth-child(even) td { background: #f6f8fc; }
 <rect x="780" y="500" width="150" height="44" rx="4" fill="#f1f3f7" stroke="#9aa6bd" stroke-width="1.5"/><text x="855.0" y="519.5" text-anchor="middle" font-size="11" fill="#1f2d4d" font-family="Segoe UI, Arial">Tema nuevo</text><text x="855.0" y="532.5" text-anchor="middle" font-size="11" fill="#1f2d4d" font-family="Segoe UI, Arial">(recién creado)</text>
 <line x1="670" y1="522" x2="780" y2="522" stroke="#5d7197" stroke-width="1.4" marker-end="url(#p)"/><text x="725.0" y="519.0" text-anchor="middle" font-size="9" fill="#6a7283" font-family="Segoe UI, Arial">Publicar</text>
 </svg></div>
-  <div class="notas"><div class="caja" style="margin-top:0"><b>Cómo leerlo.</b> Azul claro: pantalla principal. Blanco: pantallas del perfil. Gris: páginas que ya existen en el foro. Rojo: confirmación de una acción destructiva. Línea discontinua: «Editar» y «Borrar» se alcanzan solo desde la lista «Mis publicaciones» (botones de cada fila).
+  <div class="notas"><div class="caja" style="margin-top:0"><b>Cómo leerlo.</b> Tras iniciar sesión se llega a Inicio, y desde el nombre de usuario de la cabecera a «Mi perfil». Azul claro: pantalla principal. Blanco: pantallas del perfil. Gris: páginas que ya existen en el foro. Rojo: confirmación de una acción destructiva. Línea discontinua: «Editar» y «Borrar» se alcanzan solo desde la lista «Mis publicaciones» (botones de cada fila).
     Desde cualquier pantalla del perfil se vuelve a «Mi perfil» con el enlace «‹ Volver» o las migas de pan, y «Cerrar sesión» está siempre disponible en la barra superior.
     Esos botones necesitan saber qué mensaje se va a modificar, por eso no cuelgan directamente del menú.</div></div>
   <div class="pie"><span>Proyecto Foro · Fase V · Diseño del perfil de usuario · Módulo 0613 DWES</span><span>Página 11</span></div>

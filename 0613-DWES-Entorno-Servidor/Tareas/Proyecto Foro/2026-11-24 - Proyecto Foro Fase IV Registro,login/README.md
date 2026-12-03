@@ -3,7 +3,7 @@
 - **Curso:** DAW - 0613. Desarrollo web en entorno servidor
 - **Cierre:** martes, 24 de noviembre de 2026, 14:30
 - **Campus:** https://campus.digitechfp.com/mod/assign/view.php?id=69482&action=editsubmission
-- **Adjunto del campus:** [Proyecto Foro Fase IV.pdf](https://campus.digitechfp.com/pluginfile.php/77825/mod_assign/introattachment/0/Proyecto%20Foro%20Fase%20IV.pdf?forcedownload=1) (copia local: [Proyecto-Foro-Fase-IV.pdf](Proyecto-Foro-Fase-IV.pdf)), publicado el 19 de noviembre de 2026, 10:37
+- **Adjunto del campus:** [Proyecto Foro Fase IV.pdf](https://campus.digitechfp.com/pluginfile.php/77825/mod_assign/introattachment/0/Proyecto%20Foro%20Fase%20IV.pdf?forcedownload=1) (copia local: [Proyecto-Foro-Fase-IV.pdf](Proyecto%20Foro%20Fase%20IV.pdf)), publicado el 19 de noviembre de 2026, 10:37
 
 ---
 

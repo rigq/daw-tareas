@@ -2,9 +2,9 @@
 
 Entrega: este documento y el script [`sql/permisos.sql`](sql/permisos.sql), que crea los roles, las cuentas y los permisos sobre la base de datos `foro` de la Fase II.
 
-Se ha probado en MySQL 8.4: tras cargar `foro.sql` y `permisos.sql`, se han ejecutado 31 operaciones con las distintas cuentas y todas dan el resultado esperado (las permitidas funcionan y las prohibidas fallan). Además se han probado los cuatro procedimientos almacenados (apartado 3), con casos permitidos y denegados. El script se puede ejecutar varias veces.
+Se ha probado en MySQL 8.4: tras cargar `foro.sql` y `permisos.sql` dos veces seguidas, las 59 comprobaciones de la batería dan el resultado esperado (5 sobre los datos, 33 de permisos con las cuatro cuentas, 19 de los cinco procedimientos almacenados del apartado 3 y 2 de `ON DELETE`). Las operaciones permitidas funcionan y las prohibidas fallan.
 
-> **Terminología:** el enunciado habla de «hilos». En nuestro modelo son los **temas** (tabla `temas`).
+> **Terminología:** el enunciado habla de «hilos» y de «nick». En el modelo entregado en la Fase I son los **temas** (tabla `temas`) y la columna `usuarios.nombre_usuario`.
 
 ## 1. Perfiles y cuentas
 
@@ -29,10 +29,10 @@ Para comprobar la contraseña en `login.php`, la aplicación tiene que leer `pas
 
 | Tabla | Administrador | Soporte | Usuario convencional | Acceso (opcional) |
 |---|---|---|---|---|
-| **usuarios** | Todo | S (id, nick, email, rol, bloqueado, fecha_alta, ultimo_acceso)<br>U (bloqueado) | S (id, nick, rol, bloqueado)<br>I (nick, email, password_hash)<br>+ editar su perfil y su contraseña (procedimientos) | S (id, nick, email, password_hash, rol, bloqueado)<br>U (ultimo_acceso) |
+| **usuarios** | Todo | S (id_usuario, nombre_usuario, email, rol, bloqueado, fecha_registro, ultimo_acceso)<br>U (bloqueado) | S (id_usuario, nombre_usuario, rol, bloqueado)<br>I (nombre_usuario, email, password_hash)<br>+ editar su perfil y su contraseña (procedimientos) | S (id_usuario, nombre_usuario, email, password_hash, rol, bloqueado)<br>U (ultimo_acceso) |
 | **categorias** | Todo | S | S | — |
 | **temas** | Todo | S<br>U (cerrado) | S, I | — |
-| **mensajes** | Todo | S<br>U (oculto) | S, I<br>+ editar y borrar sus propios mensajes (procedimientos) | — |
+| **mensajes** | Todo | S<br>U (oculto) | S, I<br>+ editar y borrar sus propios mensajes y temas (procedimientos) | — |
 | **reportes** | Todo | S<br>U (estado) | I | — |
 
 Cada celda responde a una acción concreta del enunciado:
@@ -44,7 +44,7 @@ Cada celda responde a una acción concreta del enunciado:
 | Cerrar hilos | Soporte | `UPDATE (cerrado)` en `temas`. |
 | Gestionar reportes | Soporte | `SELECT` y `UPDATE (estado)` en `reportes`. |
 | Bloquear cuentas | Soporte | `UPDATE (bloqueado)` en `usuarios`. No puede cambiar el rol. |
-| Registrarse | Usuario | `INSERT` solo en `nick`, `email` y `password_hash`. El resto de columnas toman su valor por defecto, así que nadie puede registrarse como administrador. |
+| Registrarse | Usuario | `INSERT` solo en `nombre_usuario`, `email` y `password_hash`. El resto de columnas toman su valor por defecto, así que nadie puede registrarse como administrador. |
 | Leer categorías, hilos y mensajes | Usuario | `SELECT`. |
 | Crear hilos, mensajes y reportes | Usuario | `INSERT` en `temas`, `mensajes` y `reportes`. Los reportes no puede leerlos: solo los ve el soporte. |
 
@@ -54,7 +54,7 @@ Notas de diseño:
 - **Permisos por columna.** El mismo mecanismo que impide al soporte leer el hash impide al usuario leer el email de los demás.
 - **Mensajes ocultos.** MySQL no puede impedir que el usuario convencional lea un mensaje con `oculto = 1`, porque el permiso es por columnas y no por filas. La aplicación debe filtrar con `WHERE oculto = 0`, como hace el ejemplo del final de `foro.sql`.
 
-## 3. Editar solo los propios mensajes
+## 3. Editar y borrar solo lo propio
 
 El enunciado avisa de que esto **no se puede resolver con permisos de MySQL**: los privilegios no saben quién es el autor de cada fila. Hay dos soluciones posibles:
 
@@ -62,8 +62,8 @@ El enunciado avisa de que esto **no se puede resolver con permisos de MySQL**: l
 2. **Procedimiento almacenado (la elegida):** el usuario **no** tiene `UPDATE` sobre `mensajes`; solo `EXECUTE` sobre `editar_mensaje`, que comprueba el autor dentro de la propia base de datos.
 
 ```sql
-CALL foro.editar_mensaje(9, 2, 'texto corregido');
--- Devuelve filas_modificadas = 1 si el mensaje 9 es del usuario 2 y no está oculto,
+CALL foro.editar_mensaje(53, 2, 'texto corregido');
+-- Devuelve filas_modificadas = 1 si el mensaje 53 es del usuario 2 (ana) y no está oculto,
 -- y 0 si no es suyo, está oculto o no existe.
 ```
 
@@ -71,19 +71,20 @@ Comprobado: el propietario lo edita y se registra `fecha_edicion`; otro usuario 
 
 **Limitación:** la aplicación entra con una única cuenta (`foro_app`), así que MySQL no sabe qué usuario del foro está conectado. El `p_usuario_id` lo pasa PHP desde `$_SESSION`. El procedimiento protege contra errores y consultas manipuladas con el rol de usuario, pero no sustituye a que PHP use siempre el id de la sesión.
 
-### Procedimientos del perfil de usuario (Fase V)
+### Procedimientos del perfil de usuario (Fases I y V)
 
-El perfil de la Fase V necesita tres operaciones más que el usuario convencional no puede hacer con sus privilegios directos (no tiene `UPDATE` sobre `usuarios` ni `DELETE` sobre `mensajes` o `temas`). Siguen el mismo patrón: solo `EXECUTE`, comprobación del propietario dentro del procedimiento, y una fila de respuesta con la columna `resultado`.
+Las pantallas de edición de la Fase I y el perfil de la Fase V necesitan cuatro operaciones más que el usuario convencional no puede hacer con sus privilegios directos (no tiene `UPDATE` sobre `usuarios` ni `temas`, ni `DELETE` sobre `mensajes` o `temas`). Siguen el mismo patrón: solo `EXECUTE`, comprobación del propietario dentro del procedimiento, y una fila de respuesta con la columna `resultado`.
 
 | Procedimiento | Qué hace | Resultados |
 |---|---|---|
-| `editar_perfil(id, nick, email)` | Cambia el nick y el correo del usuario. Las restricciones `UNIQUE` impiden duplicados. | `ok`, `duplicado`, `no_permitido` |
+| `editar_tema(id_tema, id_usuario, titulo, id_categoria, contenido)` | Edita un tema propio: título, categoría y mensaje inicial, en una transacción (pantalla «Editar publicación» de la Fase I). | `ok`, `datos_no_validos`, `categoria_no_valida`, `no_permitido` |
+| `editar_perfil(id_usuario, nombre_usuario, email)` | Cambia el nombre y el correo del usuario. Las restricciones `UNIQUE` impiden duplicados. | `ok`, `duplicado`, `no_permitido` |
 | `cambiar_password(id, hash)` | Guarda el hash de la nueva contraseña. | `ok`, `no_permitido` |
-| `borrar_mensaje(id_mensaje, id_usuario)` | Borra una publicación propia. Si es el mensaje inicial del tema, borra el tema completo con sus respuestas (`ON DELETE CASCADE`). | `mensaje_borrado`, `tema_borrado`, `no_permitido` |
+| `borrar_mensaje(id_mensaje, id_usuario)` | Borra una publicación propia. Si es el mensaje inicial (`es_inicial`) de un tema propio, borra el tema completo con sus respuestas (`ON DELETE CASCADE`). | `mensaje_borrado`, `tema_borrado`, `no_permitido` |
 
 Todos devuelven `no_permitido` si el usuario está bloqueado. `cambiar_password` no puede verificar la contraseña actual, porque `password_verify()` es de PHP: PHP la comprueba antes con la cuenta de acceso (`rol_acceso`) y solo entonces llama al procedimiento con el hash nuevo.
 
-Comprobado: el propietario edita y borra lo suyo; otro usuario recibe `no_permitido` y no cambia nada; un nick o correo ya usado devuelve `duplicado`; y un `UPDATE` o `DELETE` directo con la cuenta de usuario sigue dando error.
+Comprobado: el propietario edita y borra lo suyo; otro usuario recibe `no_permitido` y no cambia nada; un nombre o correo ya usado devuelve `duplicado`; y un `UPDATE` o `DELETE` directo con la cuenta de usuario sigue dando error.
 
 ## 4. Relación con el rol de la tabla `usuarios`
 
