@@ -4,6 +4,8 @@ Tareas, apuntes y exámenes de **Desarrollo de Aplicaciones Web** (Digitech FP),
 
 👉 **[PENDIENTES.md](PENDIENTES.md)**: próximas entregas y tareas vencidas sin entregar.
 
+📚 **[Estudio-Examenes-Diciembre](Estudio-Examenes-Diciembre/README.md)**: plan de estudio del 14 al 17 de diciembre (exámenes en papel), con guías, ejercicios y soluciones.
+
 ## Módulos
 
 | Carpeta | Módulo |
