@@ -273,7 +273,7 @@ Cada string es una fila; cada palabra, una columna. Repetir un nombre hace que e
 
 ### Maquetar un boceto (como el examen)
 
-Reproduce este boceto con **HTML semántico** y **medidas relativas**. Hazlo **dos veces**: una **solo con Flexbox** y otra **solo con Grid**. En móvil todo debe quedar en una sola columna.
+**M · Monta el boceto.** Reproduce este boceto con **HTML semántico** y **medidas relativas**. Hazlo **dos veces**: una **solo con Flexbox** y otra **solo con Grid**. En móvil todo debe quedar en una sola columna.
 
 ```
 +------------------------------------------------------+
@@ -289,7 +289,7 @@ Reproduce este boceto con **HTML semántico** y **medidas relativas**. Hazlo **d
 +------------------------------------------------------+
 ```
 
-**Y tu Práctica 04**: el boceto está en `0615-DIW-Diseno-Interfaces/Tareas/2026-12-01 - Práctica 04 - Diseño con FlexBox y Grid Layout/boceto.png` (una cabecera con 3 cajas, un bloque izquierdo con 1 caja grande arriba y 2 pequeñas abajo, un bloque derecho grande y un pie con 5 cajas). Dibújalo en papel con sus clases y escribe el CSS en las dos versiones. Sigue sin entregar: si la pasas a limpio, de paso la entregas.
+**P · Tu Práctica 04.** El boceto está en `0615-DIW-Diseno-Interfaces/Tareas/2026-12-01 - Práctica 04 - Diseño con FlexBox y Grid Layout/boceto.png` (una cabecera con 3 cajas, un bloque izquierdo con 1 caja grande arriba y 2 pequeñas abajo, un bloque derecho grande y un pie con 5 cajas). Dibújalo en papel con sus clases y escribe el CSS en las dos versiones. Sigue sin entregar: si la pasas a limpio, de paso la entregas.
 
 ---
 
@@ -315,7 +315,7 @@ Reproduce este boceto con **HTML semántico** y **medidas relativas**. Hazlo **d
 16. Tres columnas en proporción 1:2:1 (4 partes): **20rem, 40rem y 20rem**.
 17. Crea tantas columnas como quepan, cada una de 15rem como mínimo; el espacio sobrante se reparte entre ellas (`1fr`). Al estrechar la pantalla baja el número de columnas sin usar media queries.
 
-### Boceto: HTML (el mismo para las dos versiones)
+### M · HTML (el mismo para las dos versiones)
 
 ```html
 <!DOCTYPE html>
@@ -350,7 +350,7 @@ Reproduce este boceto con **HTML semántico** y **medidas relativas**. Hazlo **d
 </html>
 ```
 
-### Boceto: versión solo con Flexbox
+### M · Versión solo con Flexbox
 
 ```css
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -396,7 +396,7 @@ Reproduce este boceto con **HTML semántico** y **medidas relativas**. Hazlo **d
 }
 ```
 
-### Boceto: versión solo con Grid
+### M · Versión solo con Grid
 
 ```css
 * { box-sizing: border-box; margin: 0; padding: 0; }
