@@ -598,7 +598,7 @@ W.quiz = () => {
 /* ============ contenido ============ */
 const MYSQL_XAMPP = String.raw`C:\xampp\mysql\bin\mysql.exe`;
 const CMD_DB = [
-  [String.raw`cmd /c 'C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 < "2026-11-12 - Proyecto Foro Fase II Creación de Script BBDD\sql\foro.sql"'`,
+  [String.raw`cd ".\2026-11-12 - Proyecto Foro Fase II Creación de Script BBDD\sql"; cmd /c "C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 < foro.sql"; cd ..\..`,
    "Carga el script (borra y vuelve a crear la base foro, así que repetirlo deja los datos como al principio). Si tu root tiene contraseña, añade -p después de root."],
   [String.raw`cmd /c 'C:\xampp\mysql\bin\mysql.exe -u root -e "SELECT COUNT(*) FROM usuarios; SELECT COUNT(*) FROM mensajes;" foro'`,
    "Comprueba que hay datos: 5 usuarios y 60 mensajes."]
@@ -697,7 +697,7 @@ const PHASES = [
       NOTE("<b>Limitación:</b> la web entra siempre con <code>foro_app</code>, así que MySQL no sabe qué usuario del foro está conectado. El id lo pasa PHP desde <code>$_SESSION</code>.", "warn")] },
     { t: "Cómo probarlo", b: () => [
       P("Con MySQL arrancado en XAMPP y <code class='i'>foro.sql</code> ya cargado (Fase II), desde la carpeta <code class='i'>Tareas/Proyecto Foro</code>:"),
-      C(String.raw`cmd /c 'C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 < "2026-11-17 - Proyecto Foro Fase III Diseño usuarios proyecto\sql\permisos.sql"'`, true),
+      C(String.raw`cd ".\2026-11-17 - Proyecto Foro Fase III Diseño usuarios proyecto\sql"; cmd /c "C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 < permisos.sql"; cd ..\..`, true),
       P("Entra como la aplicación. La contraseña está en el apartado 7 de <code>permisos.sql</code>:"),
       C(MYSQL_XAMPP + " -u foro_app -p --default-character-set=utf8mb4 foro", true),
       P("Prueba las mismas sentencias del simulador y sal con <code>exit</code>."),
