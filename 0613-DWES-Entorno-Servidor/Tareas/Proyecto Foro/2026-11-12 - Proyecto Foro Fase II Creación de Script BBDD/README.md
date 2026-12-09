@@ -2,13 +2,17 @@
 
 Entrega: [`sql/foro.sql`](sql/foro.sql). Implementa el modelo relacional de la **Fase I** (`usuarios`, `categorias`, `temas` y `mensajes`) y lo amplía con lo que necesitan las fases siguientes. Crea la base de datos `foro`, sus tablas, las claves, los índices de búsqueda, un *trigger* y los datos de prueba (5 usuarios, 4 categorías, 20 temas, 60 mensajes y 3 reportes).
 
-Se ha probado en MySQL 8.4: se carga sin errores, se puede ejecutar varias veces, el *trigger* rechaza un segundo mensaje inicial y las claves foráneas se comportan como se explica más abajo.
+Se ha probado en MariaDB 10.4.32 (la que trae XAMPP) y en MySQL 8.4: se carga sin errores, se puede ejecutar varias veces, el *trigger* rechaza un segundo mensaje inicial y las claves foráneas se comportan como se explica más abajo.
 
 ## Cómo ejecutarlo
+
+Con XAMPP: arranca **MySQL** en el panel de control y, desde la consola (botón **Shell** del panel o `C:\xampp\mysql\bin\mysql.exe`):
 
 ```
 mysql -u root -p < sql/foro.sql
 ```
+
+Si `root` no tiene contraseña, como en una instalación nueva de XAMPP, pulsa Intro cuando la pida.
 
 O desde phpMyAdmin: pestaña **Importar** y elegir `foro.sql`. Los 5 usuarios de prueba tienen la contraseña `Foro1234`, guardada como hash bcrypt (el formato de `password_hash()`).
 

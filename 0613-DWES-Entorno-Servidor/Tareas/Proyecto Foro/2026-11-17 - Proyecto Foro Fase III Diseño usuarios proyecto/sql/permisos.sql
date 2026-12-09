@@ -2,9 +2,10 @@
 -- permisos.sql - Proyecto Foro, Fase III: usuarios, roles y permisos de MySQL
 -- Módulo 0613. Desarrollo web en entorno servidor
 --
--- Requisitos: MySQL 8.0 o superior (usa CREATE ROLE) y haber ejecutado antes
--- foro.sql (Fase II). Ejecutar con una cuenta con privilegio CREATE USER y
--- ROLE_ADMIN, normalmente root:   mysql -u root -p < sql/permisos.sql
+-- Requisitos: MariaDB 10.4 o superior, la que trae XAMPP (usa CREATE ROLE y
+-- SET DEFAULT ROLE ... FOR, sintaxis de MariaDB; en MySQL 8 sería ... TO), y
+-- haber ejecutado antes foro.sql (Fase II). Ejecutar como root:
+--   mysql -u root -p < sql/permisos.sql
 --
 -- IMPORTANTE: las contraseñas de este script son de ejemplo. Cámbialas antes de
 -- usarlo en un servidor real.
@@ -252,5 +253,5 @@ SET DEFAULT ROLE 'rol_acceso'  FOR 'foro_acceso'@'localhost';
 -- ---------------------------------------------------------------------------
 -- 8. Comprobación: privilegios efectivos de cada rol
 -- ---------------------------------------------------------------------------
--- SHOW GRANTS FOR 'foro_soporte'@'localhost' USING 'rol_soporte';
--- SHOW GRANTS FOR 'foro_app'@'localhost'     USING 'rol_usuario';
+-- SHOW GRANTS FOR 'rol_soporte';
+-- SHOW GRANTS FOR 'rol_usuario';

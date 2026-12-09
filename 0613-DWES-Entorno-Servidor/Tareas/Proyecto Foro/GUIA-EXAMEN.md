@@ -134,7 +134,7 @@ GROUP BY t.id_tema;
 CREATE ROLE 'rol_soporte';
 GRANT UPDATE (oculto) ON foro.mensajes TO 'rol_soporte';   -- permiso sobre una columna
 GRANT 'rol_soporte' TO 'foro_soporte'@'localhost';
-SET DEFAULT ROLE 'rol_soporte' TO 'foro_soporte'@'localhost';
+SET DEFAULT ROLE 'rol_soporte' FOR 'foro_soporte'@'localhost';   -- MariaDB (XAMPP); en MySQL 8: TO
 ```
 
 - **Rol:** grupo de permisos que se asigna a cuentas.

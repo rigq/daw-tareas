@@ -596,11 +596,12 @@ W.quiz = () => {
 };
 
 /* ============ contenido ============ */
+const MYSQL_XAMPP = String.raw`C:\xampp\mysql\bin\mysql.exe`;
 const CMD_DB = [
-  ["docker run -d --name foro-db -e MYSQL_ALLOW_EMPTY_PASSWORD=yes mysql:8", "1. Arranca MySQL en un contenedor (si ya existe uno con ese nombre, bórralo antes: docker rm -f -v foro-db)."],
-  ['docker logs foro-db 2>&1 | Select-String "ready for connections.*port: 3306"', "2. Espera unos 30 s hasta que aparezca una línea."],
-  ['docker cp ".\\2026-11-12 - Proyecto Foro Fase II Creación de Script BBDD\\sql\\foro.sql" foro-db:/tmp/foro.sql', "3. Copia el script dentro del contenedor."],
-  ['docker exec foro-db sh -c "mysql -uroot < /tmp/foro.sql"', "4. Cárgalo (repetirlo devuelve los datos a su estado inicial)."]
+  [String.raw`cmd /c 'C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 < "2026-11-12 - Proyecto Foro Fase II Creación de Script BBDD\sql\foro.sql"'`,
+   "Carga el script (borra y vuelve a crear la base foro, así que repetirlo deja los datos como al principio). Si tu root tiene contraseña, añade -p después de root."],
+  [String.raw`cmd /c 'C:\xampp\mysql\bin\mysql.exe -u root -e "SELECT COUNT(*) FROM usuarios; SELECT COUNT(*) FROM mensajes;" foro'`,
+   "Comprueba que hay datos: 5 usuarios y 60 mensajes."]
 ];
 const PHASES = [
   { id: "inicio", num: "★", titulo: "Visión general", sub: "De qué va el proyecto", pasos: [
@@ -665,14 +666,13 @@ const PHASES = [
       C("START TRANSACTION;\nINSERT INTO temas (id_categoria, id_usuario, titulo) VALUES (2, 2, 'Mi tema');\nINSERT INTO mensajes (id_tema, id_usuario, contenido, es_inicial)\n  VALUES (LAST_INSERT_ID(), 2, 'Texto inicial', TRUE);\nCOMMIT;   -- o ROLLBACK si algo falla"),
       P("Ejemplos ilustrativos: no son sentencias del script.")] },
     { t: "Cómo verlo y probarlo", b: () => [
-      H3("Con Docker (Docker Desktop abierto)"),
-      P("Ejecuta cada comando en PowerShell, desde la carpeta <code class='i'>Tareas/Proyecto Foro</code>:"),
+      H3("Con XAMPP"),
+      P("Abre el <b>panel de control de XAMPP</b> y pulsa <b>Start</b> en <b>MySQL</b> y en <b>Apache</b> (este último hace falta para phpMyAdmin)."),
+      P("Después, en PowerShell y desde la carpeta <code class='i'>Tareas/Proyecto Foro</code>:"),
       ...CMD_DB.flatMap(([c, d]) => [P(d), C(c, true)]),
       H3("Para verlo en el navegador (phpMyAdmin)"),
-      C("docker run -d --name foro-pma --link foro-db:db -e PMA_HOST=db -e PMA_USER=root -p 127.0.0.1:8081:80 phpmyadmin:5.2", true),
-      P("Abre <code class='i'>http://localhost:8081</code> y elige la base <code>foro</code>. Entra sin contraseña y solo desde tu PC: es solo para pruebas."),
-      H3("Al terminar"),
-      C("docker rm -f -v foro-pma foro-db", true)] },
+      P("Abre <code class='i'>http://localhost/phpmyadmin</code> y elige la base <code>foro</code> en la columna de la izquierda."),
+      NOTE("XAMPP trae <b>MariaDB</b>, compatible con MySQL. <code>foro.sql</code> funciona igual en los dos.")] },
     { t: "Para explicarlo", b: () => [SAY("Pasé el modelo a MySQL con datos de prueba. El mensaje inicial se marca con es_inicial, y las respuestas se cuentan con una consulta en vez de guardarse."),
       QA("¿Qué pasa con los mensajes si se borra su tema?", "Se borran, por <code>ON DELETE CASCADE</code>."),
       QA("¿Y con los temas si se borra su autor?", "Se conservan con el autor a <code>NULL</code>, por <code>ON DELETE SET NULL</code>."),
@@ -682,13 +682,13 @@ const PHASES = [
     { t: "El problema", b: () => [
       H3("No todos pueden hacer todo"),
       P("Si la web se conectara a MySQL con una cuenta que lo puede todo, un fallo de seguridad lo pondría todo en riesgo. La solución es el <b>mínimo privilegio</b>: cada cuenta tiene solo lo que necesita."),
-      C("CREATE ROLE 'rol_soporte';\nGRANT UPDATE (oculto) ON foro.mensajes TO 'rol_soporte';   -- permiso solo sobre una columna\nGRANT 'rol_soporte' TO 'foro_soporte'@'localhost';\nSET DEFAULT ROLE 'rol_soporte' TO 'foro_soporte'@'localhost';"),
+      C("CREATE ROLE 'rol_soporte';\nGRANT UPDATE (oculto) ON foro.mensajes TO 'rol_soporte';   -- permiso solo sobre una columna\nGRANT 'rol_soporte' TO 'foro_soporte'@'localhost';\nSET DEFAULT ROLE 'rol_soporte' FOR 'foro_soporte'@'localhost';   -- MariaDB (XAMPP); en MySQL 8: TO"),
       UL(["Un <b>rol</b> es un grupo de permisos que se asigna a cuentas.", "Los permisos pueden darse <b>por columna</b>."]),
       NOTE("Hay dos «roles» distintos: <code class='i'>usuarios.rol</code> es lo que es una persona en el foro; <code class='i'>rol_usuario</code> es lo que puede hacer una <b>conexión</b> a MySQL.")] },
     { t: "Cuatro cuentas", b: () => [
       TABLE(["Cuenta", "Rol", "Puede"], [["<code>foro_admin</code>", "rol_admin", "Todo sobre <code>foro.*</code>"], ["<code>foro_soporte</code>", "rol_soporte", "Leer (sin contraseñas), ocultar mensajes, cerrar temas, gestionar reportes y bloquear cuentas"], ["<code>foro_app</code>", "rol_usuario", "Leer, crear temas, mensajes y reportes, y registrarse"], ["<code>foro_acceso</code>", "rol_acceso", "Solo lo necesario para el login: leer el hash y anotar el último acceso"]]),
       NOTE("¿Por qué una cuarta cuenta? Para comprobar la contraseña hay que leer <code>password_hash</code>, y la cuenta normal <b>no debe poder</b>. Si alguien inyectara SQL en la web, no podría llevarse los hashes.")] },
-    { t: "Pruébalo tú", b: () => [H3("Simulador de permisos"), P("Elige una cuenta y una sentencia. Los resultados y los mensajes de error son los reales de MySQL."), W.permisos()] },
+    { t: "Pruébalo tú", b: () => [H3("Simulador de permisos"), P("Elige una cuenta y una sentencia. Los resultados y los mensajes de error son los reales de MySQL 8; en MariaDB (XAMPP) los permisos son los mismos y el texto de algún error cambia un poco."), W.permisos()] },
     { t: "Editar solo lo propio", b: () => [
       H3("Procedimientos almacenados"),
       P("MySQL da permisos por tabla o columna, pero <b>no sabe de quién es cada fila</b>. Por eso el usuario <b>no tiene</b> <code class='i'>UPDATE</code> ni <code class='i'>DELETE</code>: solo <code class='i'>EXECUTE</code> sobre procedimientos que comprueban el autor y actúan con los permisos de quien los creó (<code class='i'>SQL SECURITY DEFINER</code>)."),
@@ -696,12 +696,12 @@ const PHASES = [
       H3("Pruébalo"), W.procedimientos(),
       NOTE("<b>Limitación:</b> la web entra siempre con <code>foro_app</code>, así que MySQL no sabe qué usuario del foro está conectado. El id lo pasa PHP desde <code>$_SESSION</code>.", "warn")] },
     { t: "Cómo probarlo", b: () => [
-      P("Con <code class='i'>foro.sql</code> ya cargado (Fase II) y el contenedor <code>foro-db</code> en marcha:"),
-      C('docker cp ".\\2026-11-17 - Proyecto Foro Fase III Diseño usuarios proyecto\\sql\\permisos.sql" foro-db:/tmp/permisos.sql', true),
-      C('docker exec foro-db sh -c "mysql -uroot < /tmp/permisos.sql"', true),
+      P("Con MySQL arrancado en XAMPP y <code class='i'>foro.sql</code> ya cargado (Fase II), desde la carpeta <code class='i'>Tareas/Proyecto Foro</code>:"),
+      C(String.raw`cmd /c 'C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 < "2026-11-17 - Proyecto Foro Fase III Diseño usuarios proyecto\sql\permisos.sql"'`, true),
       P("Entra como la aplicación. La contraseña está en el apartado 7 de <code>permisos.sql</code>:"),
-      C("docker exec -it foro-db mysql -u foro_app -p --default-character-set=utf8mb4 foro", true),
-      P("Y prueba las mismas sentencias del simulador.")] },
+      C(MYSQL_XAMPP + " -u foro_app -p --default-character-set=utf8mb4 foro", true),
+      P("Prueba las mismas sentencias del simulador y sal con <code>exit</code>."),
+      NOTE("El script usa la sintaxis de MariaDB, que es la que trae XAMPP: <code>SET DEFAULT ROLE … FOR</code>. En MySQL 8 habría que cambiar <code>FOR</code> por <code>TO</code> en esas cuatro líneas.")] },
     { t: "Para explicarlo", b: () => [SAY("Creé un rol para cada perfil y le di solo los permisos que necesita. Como MySQL no sabe de quién es cada fila, editar y borrar lo propio se hace con procedimientos almacenados."),
       QA("¿Qué es el mínimo privilegio?", "Que cada cuenta tenga solo los permisos que necesita para su trabajo."),
       QA("¿Por qué el usuario solo tiene EXECUTE?", "Porque el procedimiento comprueba el autor dentro de la base de datos. Sin <code>UPDATE</code> directo, no puede modificar filas ajenas."),
@@ -733,11 +733,13 @@ const PHASES = [
       NOTE("<code>flock</code> evita que dos peticiones escriban a la vez y corrompan el archivo.")] },
     { t: "Seguridad", b: () => [H3("¿Qué evita cada medida?"), W.seguridad()] },
     { t: "Cómo ejecutarlo", b: () => [
-      P("Copia la fase a una carpeta temporal (así no se modifica tu <code>usuarios.txt</code>) y arráncala con el PHP de XAMPP. Desde <code class='i'>Tareas/Proyecto Foro</code>:"),
-      C('$d="$env:TEMP\\foro4"; New-Item -ItemType Directory -Force $d | Out-Null; Copy-Item ".\\2026-11-24 - Proyecto Foro Fase IV Registro,login\\*" $d -Recurse -Force; & C:\\xampp\\php\\php.exe -S localhost:8000 -t $d "$d\\router.php"', true),
-      P("Abre <code class='i'>http://localhost:8000</code> y para el servidor con <code>Ctrl+C</code>. Prueba:"),
+      H3("Con Apache de XAMPP"),
+      P("Arranca <b>Apache</b> en el panel de XAMPP. Copia la fase a <code class='i'>C:\\xampp\\htdocs\\foro</code> (así tu <code>usuarios.txt</code> original no cambia). Desde <code class='i'>Tareas/Proyecto Foro</code>:"),
+      C(String.raw`Copy-Item ".\2026-11-24 - Proyecto Foro Fase IV Registro,login\*" (New-Item -ItemType Directory -Force C:\xampp\htdocs\foro) -Recurse -Force`, true),
+      P("Abre <code class='i'>http://localhost/foro/</code>. Prueba:"),
       UL(["Registrarte e iniciar sesión marcando «Recordar mi usuario».", "Fallar la contraseña cinco veces: bloqueo de 60 segundos.", "Abrir <code>/admin.php</code> sin sesión: te manda al login.", "Abrir <code>/datos/usuarios.txt</code>: acceso denegado.", "Entrar como administrador (la cuenta está en el README de la fase)."]),
-      NOTE("Pendiente en esta fase: la columna de la segunda herramienta de IA en la tabla de prompts, y comprobar visualmente la cuenta atrás.", "warn")] },
+      P("La URL de los archivos es <code>/foro/admin.php</code> y <code>/foro/datos/usuarios.txt</code>. Para empezar de cero, borra <code>C:\\xampp\\htdocs\\foro</code> y vuelve a copiarla."),
+      NOTE("Pendiente en esta fase: comprobar visualmente la cuenta atrás del bloqueo.", "warn")] },
     { t: "Para explicarlo", b: () => [SAY("El registro valida en el servidor y guarda en un archivo de texto la contraseña como hash. El login la verifica, crea la sesión y las cookies, y bloquea 60 segundos tras cinco fallos. Todo el acceso a datos está en funciones.php."),
       QA("¿Sesión o cookie para guardar el rol?", "Sesión: está en el servidor y el usuario no puede modificarla. Una cookie la puede cambiar cualquiera."),
       QA("¿Por qué <code>password_verify</code> y no comparar textos?", "Porque en el archivo solo está el hash, y el hash no se puede deshacer."),

@@ -2,7 +2,7 @@
 
 Entrega: este documento y el script [`sql/permisos.sql`](sql/permisos.sql), que crea los roles, las cuentas y los permisos sobre la base de datos `foro` de la Fase II.
 
-Se ha probado en MySQL 8.4: tras cargar `foro.sql` y `permisos.sql` dos veces seguidas, las 59 comprobaciones de la batería dan el resultado esperado (5 sobre los datos, 33 de permisos con las cuatro cuentas, 19 de los cinco procedimientos almacenados del apartado 3 y 2 de `ON DELETE`). Las operaciones permitidas funcionan y las prohibidas fallan.
+Está pensado para **MariaDB 10.4.32, la que trae XAMPP**. En ella se ha probado que, tras cargar `foro.sql` y `permisos.sql` dos veces seguidas, cada cuenta queda con su rol activo; que 64 comprobaciones de permisos (16 operaciones con las cuatro cuentas) dan el resultado esperado; y que los cinco procedimientos almacenados responden bien a los casos permitidos y a los prohibidos. Antes se había pasado en MySQL 8.4 una batería de 59 comprobaciones con la sintaxis de MySQL (ver el apartado 5). Las operaciones permitidas funcionan y las prohibidas fallan.
 
 > **Terminología:** el enunciado habla de «hilos» y de «nick». En el modelo entregado en la Fase I son los **temas** (tabla `temas`) y la columna `usuarios.nombre_usuario`.
 
@@ -97,15 +97,19 @@ Un visitante o usuario registrado se conecta siempre con `foro_app`; la aplicaci
 
 ## 5. Cómo ejecutarlo
 
+Con XAMPP: arranca **MySQL** en el panel de control y, desde la consola (botón **Shell** del panel o `C:\xampp\mysql\bin\mysql.exe`):
+
 ```
 mysql -u root -p < sql/foro.sql        # Fase II: tablas y datos
 mysql -u root -p < sql/permisos.sql    # Fase III: roles, cuentas y permisos
 ```
 
-(El `foro.sql` está en la carpeta de la Fase II.) Las contraseñas del script son de ejemplo: cámbialas antes de usarlo en un servidor real.
+(El `foro.sql` está en la carpeta de la Fase II.) Si `root` no tiene contraseña, como en una instalación nueva de XAMPP, pulsa Intro cuando la pida. Las contraseñas del script son de ejemplo: cámbialas antes de usarlo en un servidor real.
 
-Para ver los permisos efectivos de una cuenta:
+Para ver los permisos de un rol:
 
 ```sql
-SHOW GRANTS FOR 'foro_soporte'@'localhost' USING 'rol_soporte';
+SHOW GRANTS FOR 'rol_soporte';
 ```
+
+> **MariaDB o MySQL.** XAMPP trae MariaDB, y el script usa su sintaxis: `SET DEFAULT ROLE 'rol' FOR 'cuenta'@'localhost'`. Para MySQL 8 hay que cambiar `FOR` por `TO` en esas cuatro líneas (apartado 7 del script); el resto es igual.
