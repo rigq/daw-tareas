@@ -2,6 +2,8 @@
 
 Cómo ejecutar cada fase está en los README de sus carpetas. Aquí está lo que hay que **entender y saber contar**.
 
+**Versión interactiva:** abre [GUIA-INTERACTIVA.html](GUIA-INTERACTIVA.html) en el navegador: paso a paso, con simuladores y autoexamen.
+
 ## 0. ¿Está hecho a partir de los apuntes?
 
 **No como base.** Cada fase se hizo a partir del **PDF de su enunciado** y las fases II, III y V se adaptaron después a la entrega de la Fase I. Los [apuntes](../../Apuntes/) cubren una parte de lo que usa el proyecto.
