@@ -244,10 +244,10 @@ GRANT 'rol_usuario' TO 'foro_app'@'localhost';
 GRANT 'rol_acceso'  TO 'foro_acceso'@'localhost';
 
 -- Sin esto los roles no se activan al conectar y la cuenta no tendría permisos.
-SET DEFAULT ROLE 'rol_admin'   TO 'foro_admin'@'localhost';
-SET DEFAULT ROLE 'rol_soporte' TO 'foro_soporte'@'localhost';
-SET DEFAULT ROLE 'rol_usuario' TO 'foro_app'@'localhost';
-SET DEFAULT ROLE 'rol_acceso'  TO 'foro_acceso'@'localhost';
+SET DEFAULT ROLE 'rol_admin'   FOR 'foro_admin'@'localhost';
+SET DEFAULT ROLE 'rol_soporte' FOR 'foro_soporte'@'localhost';
+SET DEFAULT ROLE 'rol_usuario' FOR 'foro_app'@'localhost';
+SET DEFAULT ROLE 'rol_acceso'  FOR 'foro_acceso'@'localhost';
 
 -- ---------------------------------------------------------------------------
 -- 8. Comprobación: privilegios efectivos de cada rol
