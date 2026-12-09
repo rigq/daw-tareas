@@ -1,0 +1,203 @@
+{
+  "main": {
+    "id": "90d754da82c51992",
+    "type": "split",
+    "children": [
+      {
+        "id": "4942bf7e0806c730",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e20aa4ba631258c9",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Vista gráfica"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "e490a8d00c8eccbb",
+    "type": "split",
+    "children": [
+      {
+        "id": "c069d85e059f7323",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3c1f46d763ec66fc",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
+          },
+          {
+            "id": "01e1e7637c48382e",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Buscar"
+            }
+          },
+          {
+            "id": "bf9c4c9fce6b40e2",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "e6e4440b95ec0e71",
+    "type": "split",
+    "children": [
+      {
+        "id": "9a607a3cadfa118f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e9fbde8e95f835a5",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Enlaces entrantes"
+            }
+          },
+          {
+            "id": "5e443cf8f3c44b65",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Enlaces salientes"
+            }
+          },
+          {
+            "id": "6adfa7812d7aa040",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "066fc065cdcc1ff6",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas las propiedades"
+            }
+          },
+          {
+            "id": "e09521abe94d0bf4",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Esquema"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false
+    }
+  },
+  "active": "e20aa4ba631258c9",
+  "lastOpenFiles": [
+    "dashboard/datos/marcas.json.crswap",
+    "0613-DWES-Entorno-Servidor/README.md",
+    "PENDIENTES.md",
+    "0612-DWEC-Entorno-Cliente/Tareas/2026-11-05 - Ejercicios de Tarea sobre Funciones 1 al 10.md",
+    "Estudio-Examenes-Diciembre/web/datos/diw.js",
+    "Estudio-Examenes-Diciembre/web/datos/dwec.js",
+    "Estudio-Examenes-Diciembre/web/recursos/estudio.js",
+    "Estudio-Examenes-Diciembre/web/recursos/estudio.css",
+    "Estudio-Examenes-Diciembre/web/recursos",
+    "Estudio-Examenes-Diciembre/web/sedrzQqbL",
+    "Estudio-Examenes-Diciembre/web/datos/guias.js",
+    "Estudio-Examenes-Diciembre/web/datos",
+    "Estudio-Examenes-Diciembre/web/construir.mjs",
+    "Estudio-Examenes-Diciembre/5-IPE-II-Empresa.md",
+    "COM314-Ciberseguridad/Apuntes/RESUMEN.md",
+    "Estudio-Examenes-Diciembre/4-Ciberseguridad.md"
+  ]
+}

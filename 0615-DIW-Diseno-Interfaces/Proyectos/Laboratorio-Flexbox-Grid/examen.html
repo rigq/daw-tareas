@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen: monta el wireframe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="codear.css">
+    <link rel="stylesheet" href="examen.css">
+</head>
+<body data-modo="flex">
+
+    <nav class="barra" aria-label="Secciones">
+        <a href="index.html">Laboratorio</a>
+        <a href="practicar.html">Practicar</a>
+        <a href="codear.html">Codear</a>
+        <a href="wireframe.html">Wireframe</a>
+        <a href="examen.html" aria-current="page">Examen</a>
+        <a href="chuleta.html">Chuleta</a>
+    </nav>
+
+    <main class="examen">
+
+        <header class="examen-cabecera">
+            <h1>Examen: monta este wireframe</h1>
+            <p>El examen será así: te dan un dibujo y tienes que escribir el <strong>HTML</strong> y el <strong>CSS</strong> para reproducirlo. Primero lo construimos juntos, paso a paso. Después lo haces tú.</p>
+        </header>
+
+        <section class="lectura" aria-labelledby="t-lectura">
+            <figure class="wireframe">
+                <img src="examen-wireframe.png" alt="Wireframe: un marco grande con tres zonas. Arriba, una banda con tres cajas en fila. En medio, dos mitades: a la izquierda un panel con una caja ancha y dos pequeñas debajo, y a la derecha una caja grande. Abajo, una banda con cinco cajas pequeñas en fila.">
+                <figcaption>El wireframe del examen</figcaption>
+            </figure>
+
+            <div class="lectura-texto">
+                <h2 id="t-lectura">Cómo se lee un wireframe</h2>
+                <p>Antes de escribir nada, mira de fuera hacia dentro y pregúntate dos cosas en cada marco: <em>¿qué contiene?</em> y <em>¿cómo se colocan sus hijos: en fila, en columna o en rejilla?</em></p>
+                <table class="tabla-lectura">
+                    <thead>
+                        <tr><th scope="col">Lo que veo</th><th scope="col">Lo que escribo</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Un marco grande que lo contiene todo</td><td><code>&lt;div class="pagina"&gt;</code></td></tr>
+                        <tr><td>Tres zonas, una debajo de otra</td><td><code>header</code>, <code>main</code> y <code>footer</code> en una columna (flex)</td></tr>
+                        <tr><td>Arriba: 3 cajas en fila, repartidas</td><td><code>display: flex</code> + <code>justify-content: space-evenly</code></td></tr>
+                        <tr><td>En medio: dos mitades iguales</td><td><code>display: grid</code> con <code>1fr 1fr</code></td></tr>
+                        <tr><td>Mitad izquierda: 1 caja ancha y 2 pequeñas</td><td>otra rejilla de 2 columnas; la primera caja ocupa las 2</td></tr>
+                        <tr><td>Mitad derecha: una caja grande</td><td>una caja que se estira a toda la altura</td></tr>
+                        <tr><td>Abajo: 5 cajas pequeñas, pegadas a la izquierda</td><td><code>display: flex</code> + <code>gap</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="modos" role="tablist" aria-label="Modo">
+            <button type="button" role="tab" id="modo-guia" aria-selected="true" aria-controls="panel-guia">Paso a paso</button>
+            <button type="button" role="tab" id="modo-practica" aria-selected="false" aria-controls="panel-practica">Hazlo tú</button>
+        </div>
+
+        <!-- ============ Paso a paso ============ -->
+        <section id="panel-guia" role="tabpanel" aria-labelledby="modo-guia" class="guia">
+
+            <div class="guia-texto">
+                <p class="progreso-pasos" id="contador-paso" aria-live="polite"></p>
+                <h2 id="paso-titulo" tabindex="-1"></h2>
+                <p class="paso-objetivo" id="paso-objetivo"></p>
+
+                <div id="paso-codigo" class="paso-codigo">
+                    <p class="etiqueta-bloque">HTML</p>
+                    <pre class="codigo-paso"><code id="paso-html"></code></pre>
+                    <div id="bloque-css">
+                        <p class="etiqueta-bloque">CSS</p>
+                        <pre class="codigo-paso"><code id="paso-css"></code></pre>
+                    </div>
+                    <p class="leyenda-codigo" id="leyenda-codigo">Las líneas con fondo amarillo son las que añadimos en este paso.</p>
+                </div>
+
+                <div id="paso-lineas-bloque">
+                    <h3>Para qué sirve cada cosa</h3>
+                    <dl class="lineas" id="paso-lineas"></dl>
+                </div>
+
+                <aside class="porque" id="paso-porque-bloque">
+                    <h3>¿Por qué así?</h3>
+                    <p id="paso-porque"></p>
+                </aside>
+
+                <div class="paso-nav">
+                    <button type="button" class="boton secundario" id="anterior">← Anterior</button>
+                    <button type="button" class="boton" id="siguiente-paso">Siguiente →</button>
+                </div>
+            </div>
+
+            <div class="guia-vista">
+                <figure class="marco">
+                    <figcaption id="vista-titulo">Así queda ahora</figcaption>
+                    <div class="escala" id="escala-guia"><iframe id="marco-guia" title="Vista previa del paso" sandbox="allow-same-origin"></iframe></div>
+                </figure>
+                <ol class="indice-pasos" id="indice-pasos" aria-label="Pasos"></ol>
+            </div>
+        </section>
+
+        <!-- ============ Hazlo tú ============ -->
+        <section id="panel-practica" role="tabpanel" aria-labelledby="modo-practica" class="practica-examen" hidden>
+
+            <div class="practica-editor">
+                <h2>Ahora lo haces tú</h2>
+                <p>Reproduce el wireframe desde cero: escribe el HTML y el CSS. Las pruebas se actualizan mientras escribes.</p>
+
+                <p class="estructura">
+                    <strong>HTML que debes escribir:</strong> un <code>&lt;div class="pagina"&gt;</code> con tres zonas:
+                    un <code>&lt;header class="cabecera"&gt;</code> con 3 cajas, un <code>&lt;main class="principal"&gt;</code> con un
+                    <code>&lt;section class="panel"&gt;</code> (3 cajas, la primera con las clases <code>caja ancha</code>) y una caja con las clases
+                    <code>caja grande</code>, y un <code>&lt;footer class="pie"&gt;</code> con 5 cajas. Todas las cajas llevan la clase <code>caja</code> y están vacías.
+                </p>
+
+                <details class="medidas">
+                    <summary>Medidas que debes usar</summary>
+                    <ul>
+                        <li>Todos los bordes: <code>2px solid #16213e</code>.</li>
+                        <li><code>.pagina</code>: ancho 480px, padding 16px, radio 18px, separación entre zonas 14px.</li>
+                        <li><code>.cabecera</code>, <code>.panel</code> y <code>.pie</code>: padding 14px, radio 14px.</li>
+                        <li><code>.caja</code>: alto 48px, radio 10px. Las de la cabecera miden 100px de ancho. Las del pie, 56×40px.</li>
+                        <li><code>.principal</code>: 2 columnas iguales con 16px de separación. <code>.panel</code>: 2 columnas iguales con 10px.</li>
+                        <li><code>.pie</code>: cajas separadas 12px.</li>
+                    </ul>
+                </details>
+
+                <label for="ex-html" class="etiqueta-bloque">HTML</label>
+                <textarea id="ex-html" class="area-codigo area-alta" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" rows="14"></textarea>
+                <label for="ex-css" class="etiqueta-bloque etiqueta-css">CSS</label>
+                <textarea id="ex-css" class="area-codigo area-alta" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" rows="16"></textarea>
+                <p class="ayuda-editor">Tab inserta dos espacios. Pulsa Esc y después Tab para salir del editor.</p>
+
+                <div class="barra-reto">
+                    <button type="button" class="boton secundario" id="ex-pista">Pista (0/4)</button>
+                    <button type="button" class="boton secundario" id="ex-reiniciar">Empezar de cero</button>
+                </div>
+                <ol class="pistas" id="ex-pistas"></ol>
+                <details class="solucion">
+                    <summary>Ver la solución</summary>
+                    <p class="etiqueta-bloque">HTML</p>
+                    <pre class="html-fijo"><code id="ex-sol-html"></code></pre>
+                    <p class="etiqueta-bloque">CSS</p>
+                    <pre class="html-fijo"><code id="ex-sol-css"></code></pre>
+                </details>
+            </div>
+
+            <div class="practica-vista">
+                <figure class="marco">
+                    <figcaption>Objetivo</figcaption>
+                    <div class="escala" id="escala-objetivo"><iframe id="marco-objetivo" title="Objetivo: cómo debe quedar" sandbox="allow-same-origin"></iframe></div>
+                </figure>
+                <figure class="marco">
+                    <figcaption>Tu resultado</figcaption>
+                    <div class="escala" id="escala-tuyo"><iframe id="marco-tuyo" title="Tu resultado" sandbox="allow-same-origin"></iframe></div>
+                </figure>
+
+                <div class="aviso-resuelto" id="ex-resuelto" hidden>
+                    <strong>¡Examen superado! Todas las pruebas pasan.</strong>
+                </div>
+
+                <div class="consola" aria-label="Consola de pruebas">
+                    <p class="consola-resumen" id="ex-resumen" role="status"></p>
+                    <ul class="consola-lineas" id="ex-lineas"></ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="examen.js"></script>
+</body>
+</html>

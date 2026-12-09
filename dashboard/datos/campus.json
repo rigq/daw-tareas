@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-30T08:08:53.852Z",
+ "fecha": "2026-12-09T08:29:56.762Z",
  "cursos": [
   {
    "id": "768",
@@ -230,7 +230,7 @@
    "nombre": "Unit 2. Past Tenses - Speaking and Grammar Exercises - Deadline: 13/11/2026",
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-04T23:00:00.000Z",
-   "cierre": "2026-11-13T21:00:00.000Z",
+   "cierre": "2026-12-04T22:59:00.000Z",
    "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
@@ -279,7 +279,7 @@
    "nombre": "Unit 3. Passive voice, Perfect Tenses and Modals - Exercises - DEADLINE 20/11/2026",
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-12T23:00:00.000Z",
-   "cierre": "2026-11-20T17:00:00.000Z",
+   "cierre": "2026-12-04T22:59:00.000Z",
    "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
@@ -308,7 +308,7 @@
    "nombre": "Task 3. Passive Voice, Perfect Tenses and Modal Verbs- Exercises on modals",
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-19T23:00:00.000Z",
-   "cierre": "2026-11-20T16:00:00.000Z",
+   "cierre": "2026-12-04T22:59:00.000Z",
    "entrega": "Todavía no se han realizado envíos",
    "calif": "Sin calificar",
    "nota": null,
@@ -324,7 +324,7 @@
    "nombre": "Unit 3. Passive Voice, Perfect Tenses and Modals - Exercises on grammar and new vocabulary, exercises on listening, exercises on new grammar 2/12/2026",
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-23T23:00:00.000Z",
-   "cierre": "2026-12-02T09:00:00.000Z",
+   "cierre": "2026-12-04T22:59:00.000Z",
    "entrega": "Todavía no se han realizado envíos",
    "calif": "Sin calificar",
    "nota": null,
@@ -409,6 +409,48 @@
    },
    "enunciado": "",
    "adjuntos": [],
+   "error": false
+  },
+  {
+   "id": "71604",
+   "curso": "768",
+   "cursoNombre": "DAW - 0179. Inglés profesional",
+   "mod": "assign",
+   "nombre": "Unit 3. Passive Voice, Perfect Tenses and Modals - Reading exercise",
+   "seccion": "1ª Evaluación",
+   "apertura": null,
+   "cierre": null,
+   "entrega": "Todavía no se han realizado envíos",
+   "calif": "Sin calificar",
+   "nota": null,
+   "enunciado": "Importante: Esta tarea NO hay que subirla. Simplemente es un ejercicio que propongo por si os apetece practicar. Encontraréis las soluciones en esta misma carpeta por si queréis comparar respuestas.\n\nInstructions: Read the first four steps of the General troubleshooting section of this webpage: \"Fix Wi-Fi connection issues in Windows – Microsoft\".\n\nThen, answer the following questions in your own words.\n\n-\n\nWhat is the main purpose of this guide?\n\n-\n\nHow can you check whether your computer is connected to a Wi-Fi network?\n\n-\n\nWhat should you do if your usual network is not connected?\n\n-\n\nWhy is it important to check Airplane Mode?\n\n-\n\nWhat information do you need to reconnect to a network after forgetting it?\n\n-\n\nWhy can restarting your modem and router help solve connection problems?\n\n-\n\nHow does restarting the router affect other users?\n\n-\n\nWhat should you do if the modem lights remain on after unplugging it?\n\n-\n\nIn what order should you reconnect the modem and the router?\n\n-\n\nHow can you tell when both devices are ready to use again?\n\n- Answers.pdf\n4 de diciembre de 2026, 12:50",
+   "adjuntos": [
+    {
+     "nombre": "Answers.pdf",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79954/mod_assign/introattachment/0/Answers.pdf?forcedownload=1"
+    }
+   ],
+   "error": false
+  },
+  {
+   "id": "71605",
+   "curso": "768",
+   "cursoNombre": "DAW - 0179. Inglés profesional",
+   "mod": "assign",
+   "nombre": "Unit 3. Passive Voice, Perfect Tenses and Modals - Reading exercise - adapted",
+   "seccion": "1ª Evaluación",
+   "apertura": null,
+   "cierre": null,
+   "entrega": "Todavía no se han realizado envíos",
+   "calif": "Sin calificar",
+   "nota": null,
+   "enunciado": "Importante: Esta tarea NO hay que subirla. Esta tarea está diseñada para aquellos alumnos que presenten dificultades notorias en la comprensión de un texto en inglés. Encontraréis las soluciones en esta misma carpeta por si queréis comparar respuestas.\n\nInstructions: Read the first four steps of the General troubleshooting section and answer the following questions in English. You may use short answers, provided that they clearly demonstrate your understanding of the text. Use the section references in brackets if you need help finding the information.\n\n1. What is the main purpose of this guide? (Introduction to General troubleshooting)\n\n2. How can you check whether your computer is connected to a Wi-Fi network? (Step 1)\n\n3. What should you do if your usual network is not connected? (Step 1)\n\n4. Why is it important to check Airplane Mode? (Step 2)\n\n5. What information do you need to reconnect to a network after forgetting it? (Step 3)\n\n6. Why can restarting your modem and router help solve connection problems? (Step 4 – introductory paragraph)\n\n7. How does restarting the router affect other users? (Step 4 – introductory paragraph)\n\n8. What should you do if the modem lights remain on after unplugging it? (Step 4 – second bullet point)\n\n9. In what order should you reconnect the modem and the router? (Step 4 – fourth and fifth bullet points)\n\n10. How can you tell when both devices are ready to use again? (Step 4 – sixth bullet point)\n\nGlosario de apoyo\n\n-\n\nTaskbar: barra de tareas.\n\n-\n\nNetwork: red.\n\n-\n\nEnabled: activado.\n\n-\n\nAvailable: disponible.\n\n-\n\nRemain: permanecer.\n\n-\n\nPower supply: fuente de alimentación.\n\n-\n\nBackup battery: batería de respaldo.\n\n-\n\nTemporarily: temporalmente.\n\n-\n\nBlink: parpadear.\n\n-\n\nInternet service provider (ISP): proveedor de servicios de Internet.\n\n- Answers.pdf\n4 de diciembre de 2026, 12:50",
+   "adjuntos": [
+    {
+     "nombre": "Answers.pdf",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79955/mod_assign/introattachment/0/Answers.pdf?forcedownload=1"
+    }
+   ],
    "error": false
   },
   {
@@ -738,6 +780,22 @@
      "url": "https://campus.digitechfp.com/pluginfile.php/79066/mod_assign/introattachment/0/Guia_Estudiantes_Reto_Expedicion_Cientifica%20%281%29.docx?forcedownload=1"
     }
    ],
+   "error": false
+  },
+  {
+   "id": "71588",
+   "curso": "759",
+   "cursoNombre": "DAW - 0612. Desarrollo web en entorno cliente",
+   "mod": "assign",
+   "nombre": "Ejercicios de Import y Export 04/12/2026",
+   "seccion": "1ª Evaluación",
+   "apertura": "2026-12-03T23:00:00.000Z",
+   "cierre": "2026-12-10T23:00:00.000Z",
+   "entrega": "Todavía no se han realizado envíos",
+   "calif": "Sin calificar",
+   "nota": null,
+   "enunciado": "Ejercicio 1: Conversor y utilidades con .mjs, console.count() y console.trace()\n\nObjetivo: Practicar exportaciones nombradas y por defecto en .mjs, combinando cálculos nuevos con console.count(), console.countReset() y console.trace().\n\nEnunciado para el estudiante:\n\n-\nCrea temperature.mjs con:\n\n-\nUna exportación nombrada celsiusToFahrenheit(c) ((c * 9) / 5 + 32).\n\n-\nUna exportación nombrada KELVIN_OFFSET = 273.15.\n\n-\nUna exportación por defecto celsiusToKelvin(c) (c + KELVIN_OFFSET).\n\n-\nCrea nuevoEj1.mjs que importe todo desde ./temperature.mjs.\n\n-\nLlama varias veces a celsiusToFahrenheit() usando console.count(\"conversion-f\"), reinicia el contador con console.countReset(\"conversion-f\"), haz una conversión más y crea una función auxiliar validarRango() que llame a console.trace(\"Rastro de conversión\").\n\nEjercicio 2: Clase Rectangle en .cjs con console.group() y console.time()\n\nObjetivo: Crear y requerir una clase en .cjs, aplicando console.group() / console.groupEnd() y midiendo bloques con console.time().\n\nEnunciado para el estudiante:\n\n-\nCrea rectangle.cjs exportando la clase Rectangle con width y height, y los métodos area() (width * height) y perimeter() (2 * (width + height)).\n\n-\nCrea nuevoEj2.cjs e importa Rectangle mediante require(\"./rectangle.cjs\").\n\n-\nMide con console.time(\"medicion-rectangulos\") la creación de dos rectángulos (8x4 y 12x5) y muestra los datos de cada uno dentro de su propio console.group().\n\nEjercicio 3: Inspección de CPU y memoria con os en .cjs + console.table() y console.error()\n\nObjetivo: Utilizar más propiedades de os (os.cpus(), os.uptime(), os.freemem(), os.totalmem()) en un módulo .cjs y practicar salidas de error/advertencia en consola.\n\nEnunciado para el estudiante:\n\n-\nCrea hardwareCheck.cjs que exporte una función getHardwareStatus() devolviendo:\n\n-\ncores: número de núcleos (os.cpus().length)\n\n-\ncpuModel: modelo del primer núcleo (os.cpus()[0]?.model ?? \"Desconocido\")\n\n-\nuptimeMinutes: tiempo activo en minutos (Number((os.uptime() / 60).toFixed(1)))\n\n-\nfreeMemGB: memoria libre en GB (Number((os.freemem() / 1024 / 1024 / 1024).toFixed(2)))\n\n-\nCrea nuevoEj3.cjs que importe getHardwareStatus con require(\"./hardwareCheck.cjs\"), imprima el resultado con console.table(), y lance un console.error() si cores < 2 o un console.warn() si freeMemGB < 1.",
+   "adjuntos": [],
    "error": false
   },
   {
@@ -1316,12 +1374,17 @@
    "nombre": "Proyecto Foro Fase V Diseño Perfil de usuario",
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-30T09:08:00.000Z",
-   "cierre": "2026-12-03T13:30:00.000Z",
+   "cierre": "2026-12-09T10:30:00.000Z",
    "entrega": "Todavía no se han realizado envíos",
    "calif": "Sin calificar",
    "nota": null,
-   "enunciado": "",
-   "adjuntos": [],
+   "enunciado": "- Proyecto Foro Fase V Diseño Perfil.pdf\n24 de noviembre de 2026, 10:08",
+   "adjuntos": [
+    {
+     "nombre": "Proyecto Foro Fase V Diseño Perfil.pdf",
+     "url": "https://campus.digitechfp.com/pluginfile.php/78657/mod_assign/introattachment/0/Proyecto%20Foro%20Fase%20V%20Dise%C3%B1o%20Perfil.pdf?forcedownload=1"
+    }
+   ],
    "error": false
   },
   {
@@ -1365,10 +1428,47 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-23T23:00:00.000Z",
    "cierre": "2026-12-01T13:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "Elabora una web por medio, únicamente, de Grid Layout, para la venta de café de especialidad. La web deberá contar al menos con una página de inicio, otra con el muestreo de todos los cafés disponibles y otra con la historia de la empresa y del tipo de cafés que ofrece.\n\nEntrega el proyecto comprimido con ZIP.",
+   "adjuntos": [],
+   "error": false
+  },
+  {
+   "id": "70983",
+   "curso": "765",
+   "cursoNombre": "DAW - 0615. Diseño de interfaces web",
+   "mod": "assign",
+   "nombre": "Práctica 04 - Diseño con FlexBox y Grid Layout",
+   "seccion": "1ª Evaluación",
+   "apertura": "2026-11-29T23:00:00.000Z",
+   "cierre": "2026-11-30T23:00:00.000Z",
+   "entrega": "Todavía no se han realizado envíos",
+   "calif": "Sin calificar",
+   "nota": null,
+   "enunciado": "Elabora, a partir del boceto las siguientes dos tareas:\n\n- Una composición únicamente usando FlexBox como sistema de maquetación.\n\n- Una composición únicamente usando Grid Layout como sistema de maquetación.\n\nEn ambos casos debe realizarse con medidas relativas para ofrecer un diseño adaptativo que funcione correctamente en cualquier resolución.\n\nEntrega ambos proyectos comprimidos en un solo archivo ZIP.\n\n- boceto.png\n30 de noviembre de 2026, 11:17",
+   "adjuntos": [
+    {
+     "nombre": "boceto.png",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79332/mod_assign/introattachment/0/boceto.png?forcedownload=1"
+    }
+   ],
+   "error": false
+  },
+  {
+   "id": "71204",
+   "curso": "765",
+   "cursoNombre": "DAW - 0615. Diseño de interfaces web",
+   "mod": "assign",
+   "nombre": "Práctica 05 - Maquetación con FlexBox y con Grid Layout",
+   "seccion": "1ª Evaluación",
+   "apertura": "2026-11-30T23:00:00.000Z",
+   "cierre": "2026-12-10T13:30:00.000Z",
+   "entrega": "Todavía no se han realizado envíos",
+   "calif": "Sin calificar",
+   "nota": null,
+   "enunciado": "Siguiendo como modelo esta página maquétala, obteniendo exactamente el mismo resultado, una primera vez únicamente usando FlexBox y otra segunda vez usando Grid Layout.\n\nhttps://www.zara.com/es/es/woman-christmas-sweaters-l17201.html?v1=2825972\n\nRequisitos:\n\n- Usa únicamente FlexBox/Grid Layout (hasta 4 puntos).\n- Maqueta hasta la imagen número 10 (hasta 1 punto).\n- Usa únicamente medidas de valor relativo (hasta 2,5 puntos).\n- No olvides incluir los elementos propios del menú y el buscador (sin que los elementos se desplieguen) (hasta 2,5 puntos).\n\nPara superar el ejercicio se debe obtener un 5.\n\nEntregable:\n- Formato ZIP",
    "adjuntos": [],
    "error": false
   },
@@ -1445,13 +1545,96 @@
    "apertura": "2026-11-18T07:30:00.000Z",
    "cierre": "2026-11-23T22:59:00.000Z",
    "entrega": "Enviado para calificar",
-   "calif": "Sin calificar",
-   "nota": null,
+   "calif": "Calificado",
+   "nota": {
+    "valor": 8.32,
+    "max": 100
+   },
    "enunciado": "- PRACTICA 1 CS 2026-2027.docx\n18 de noviembre de 2026, 09:58",
    "adjuntos": [
     {
      "nombre": "PRACTICA 1 CS 2026-2027.docx",
      "url": "https://campus.digitechfp.com/pluginfile.php/75747/mod_assign/introattachment/0/PRACTICA%201%20CS%202026-2027.docx?forcedownload=1"
+    }
+   ],
+   "error": false
+  },
+  {
+   "id": "71249",
+   "curso": "762",
+   "cursoNombre": "DAW - COM314. Ciberseguridad",
+   "mod": "assign",
+   "nombre": "PRACTICA 2",
+   "seccion": "1ª Evaluación",
+   "apertura": "2026-12-02T07:30:00.000Z",
+   "cierre": "2026-12-04T22:59:00.000Z",
+   "entrega": "Todavía no se han realizado envíos",
+   "calif": "Calificado",
+   "nota": {
+    "valor": 0,
+    "max": 100
+   },
+   "enunciado": "- ÁLVARO QUERO SANDOVAL_444202_assignsubmission_file_quero.alvaro.p1.pdf\n1 de diciembre de 2026, 20:45\n\n- DIEGO RIOS ARROYO_444199_assignsubmission_file_rios.diego.p1.pdf\n1 de diciembre de 2026, 20:45\n\n- ELÍAS JOSÉ NIETO URIETA_444195_assignsubmission_file_Nieto.Elias.p1.docx.pdf\n1 de diciembre de 2026, 20:45\n\n- EMERSON GEOVANY RODRIGUEZ ESCOBAR_444204_assignsubmission_file_RODRIGUEZESCOBAR.EMERSONGEOVANY.P1.pdf\n1 de diciembre de 2026, 20:45\n\n- FABRIZIO ALEJANDRO RIGA ROSA_444207_assignsubmission_file_riga.fabrizio.p1.docx\n1 de diciembre de 2026, 20:45\n\n- HÉCTOR MORÁN GONZALÉZ_444196_assignsubmission_file_morangonzalez.hector.p1.docx\n1 de diciembre de 2026, 20:45\n\n- JEANKERLIS COROMOTO TOVAR ARCILA_444200_assignsubmission_file_Política de seguridad.pdf\n1 de diciembre de 2026, 20:45\n\n- JORGE DONATE DÍEZ_444205_assignsubmission_file_donate.jorge.p1.pdf\n1 de diciembre de 2026, 20:45\n\n- JOSEPH FRANCO VERA CABANA_444193_assignsubmission_file_vera.joseph.p1.docx\n1 de diciembre de 2026, 20:45\n\n- PAULA GONZÁLEZ MALDONADO_444194_assignsubmission_file_González.Paula.p1.pdf\n1 de diciembre de 2026, 20:45\n\n- PRACTICA 2 CS DAW 2026-2027.docx\n2 de diciembre de 2026, 09:53\n\n- ROBERTO BURGOS VIDAL_444201_assignsubmission_file_burgos.roberto.p1.docx\n1 de diciembre de 2026, 20:45\n\n- SANTIAGO REGUERO FERNANDEZ_444198_assignsubmission_file_reguero.santiago.p1.docx\n1 de diciembre de 2026, 20:45\n\n- SERGIO TARRAGA ACEVES_444206_assignsubmission_file_PRÁCTICA 1 CIBERSEGURIDAD.pdf\n1 de diciembre de 2026, 20:45\n\n- TATIANA GUSHCHINA GORBUNOVA_444197_assignsubmission_file_gushchina.tatiana.p1 (1).docx\n1 de diciembre de 2026, 20:45",
+   "adjuntos": [
+    {
+     "nombre": "ÁLVARO QUERO SANDOVAL_444202_assignsubmission_file_quero.alvaro.p1.pdf",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/%C3%81LVARO%20QUERO%20SANDOVAL_444202_assignsubmission_file_quero.alvaro.p1.pdf?forcedownload=1"
+    },
+    {
+     "nombre": "DIEGO RIOS ARROYO_444199_assignsubmission_file_rios.diego.p1.pdf",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/DIEGO%20RIOS%20ARROYO_444199_assignsubmission_file_rios.diego.p1.pdf?forcedownload=1"
+    },
+    {
+     "nombre": "ELÍAS JOSÉ NIETO URIETA_444195_assignsubmission_file_Nieto.Elias.p1.docx.pdf",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/EL%C3%8DAS%20JOS%C3%89%20NIETO%20URIETA_444195_assignsubmission_file_Nieto.Elias.p1.docx.pdf?forcedownload=1"
+    },
+    {
+     "nombre": "EMERSON GEOVANY RODRIGUEZ ESCOBAR_444204_assignsubmission_file_RODRIGUEZESCOBAR.EMERSONGEOVANY.P1.pdf",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/EMERSON%20GEOVANY%20RODRIGUEZ%20ESCOBAR_444204_assignsubmission_file_RODRIGUEZESCOBAR.EMERSONGEOVANY.P1.pdf?forcedownload=1"
+    },
+    {
+     "nombre": "FABRIZIO ALEJANDRO RIGA ROSA_444207_assignsubmission_file_riga.fabrizio.p1.docx",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/FABRIZIO%20ALEJANDRO%20RIGA%20ROSA_444207_assignsubmission_file_riga.fabrizio.p1.docx?forcedownload=1"
+    },
+    {
+     "nombre": "HÉCTOR MORÁN GONZALÉZ_444196_assignsubmission_file_morangonzalez.hector.p1.docx",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/H%C3%89CTOR%20MOR%C3%81N%20GONZAL%C3%89Z_444196_assignsubmission_file_morangonzalez.hector.p1.docx?forcedownload=1"
+    },
+    {
+     "nombre": "JEANKERLIS COROMOTO TOVAR ARCILA_444200_assignsubmission_file_Política de seguridad.pdf",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/JEANKERLIS%20COROMOTO%20TOVAR%20ARCILA_444200_assignsubmission_file_Pol%C3%ADtica%20de%20seguridad.pdf?forcedownload=1"
+    },
+    {
+     "nombre": "JORGE DONATE DÍEZ_444205_assignsubmission_file_donate.jorge.p1.pdf",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/JORGE%20DONATE%20D%C3%8DEZ_444205_assignsubmission_file_donate.jorge.p1.pdf?forcedownload=1"
+    },
+    {
+     "nombre": "JOSEPH FRANCO VERA CABANA_444193_assignsubmission_file_vera.joseph.p1.docx",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/JOSEPH%20FRANCO%20VERA%20CABANA_444193_assignsubmission_file_vera.joseph.p1.docx?forcedownload=1"
+    },
+    {
+     "nombre": "PAULA GONZÁLEZ MALDONADO_444194_assignsubmission_file_González.Paula.p1.pdf",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/PAULA%20GONZ%C3%81LEZ%20MALDONADO_444194_assignsubmission_file_Gonz%C3%A1lez.Paula.p1.pdf?forcedownload=1"
+    },
+    {
+     "nombre": "PRACTICA 2 CS DAW 2026-2027.docx",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/PRACTICA%202%20CS%20DAW%202026-2027.docx?forcedownload=1"
+    },
+    {
+     "nombre": "ROBERTO BURGOS VIDAL_444201_assignsubmission_file_burgos.roberto.p1.docx",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/ROBERTO%20BURGOS%20VIDAL_444201_assignsubmission_file_burgos.roberto.p1.docx?forcedownload=1"
+    },
+    {
+     "nombre": "SANTIAGO REGUERO FERNANDEZ_444198_assignsubmission_file_reguero.santiago.p1.docx",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/SANTIAGO%20REGUERO%20FERNANDEZ_444198_assignsubmission_file_reguero.santiago.p1.docx?forcedownload=1"
+    },
+    {
+     "nombre": "SERGIO TARRAGA ACEVES_444206_assignsubmission_file_PRÁCTICA 1 CIBERSEGURIDAD.pdf",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/SERGIO%20TARRAGA%20ACEVES_444206_assignsubmission_file_PR%C3%81CTICA%201%20CIBERSEGURIDAD.pdf?forcedownload=1"
+    },
+    {
+     "nombre": "TATIANA GUSHCHINA GORBUNOVA_444197_assignsubmission_file_gushchina.tatiana.p1 (1).docx",
+     "url": "https://campus.digitechfp.com/pluginfile.php/79599/mod_assign/introattachment/0/TATIANA%20GUSHCHINA%20GORBUNOVA_444197_assignsubmission_file_gushchina.tatiana.p1%20%281%29.docx?forcedownload=1"
     }
    ],
    "error": false
@@ -1555,7 +1738,7 @@
    "nombre": "Actividad 1 - Primeros pasos en la creación de nuestra empresa.",
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-18T11:40:00.000Z",
-   "cierre": "2026-11-25T13:25:00.000Z",
+   "cierre": "2026-12-09T13:30:00.000Z",
    "entrega": "Todavía no se han realizado envíos",
    "calif": "Sin calificar",
    "nota": null,
@@ -1564,6 +1747,27 @@
     {
      "nombre": "FICHA DE ANÁLISIS DE UN SECTOR PRODUCTIVO.docx",
      "url": "https://campus.digitechfp.com/pluginfile.php/77959/mod_assign/introattachment/0/FICHA%20DE%20AN%C3%81LISIS%20DE%20UN%20SECTOR%20PRODUCTIVO.docx?forcedownload=1"
+    }
+   ],
+   "error": false
+  },
+  {
+   "id": "70450",
+   "curso": "766",
+   "cursoNombre": "DAW/MKP - 1710. Itinerario para la empleabilidad II",
+   "mod": "assign",
+   "nombre": "Actividad 2 – Continuamos con nuestro proyecto de empresa…",
+   "seccion": "1ª Evaluación",
+   "apertura": "2026-11-25T10:45:00.000Z",
+   "cierre": "2026-12-09T13:30:00.000Z",
+   "entrega": "Todavía no se han realizado envíos",
+   "calif": "Sin calificar",
+   "nota": null,
+   "enunciado": "Actividad grupal, con los grupos ya hechos para la actividad 1.\n\nContinuando con nuestro proyecto empresarial , vamos a completar el archivo anexo “Ficha de generación de ideas”, se trata de poner sobre el papel ideas emprendedoras concretas que nos lleven a la generación de una idea de negocio. Esta ficha debe estar alineada con la que habéis realizado de “Análisis de un sector productivo”. Si por cualquier motivo en el grupo habéis decidido cambiar la idea inicial, también deberéis rehacer esa primera ficha.\n\nComo en la actividad anterior, la ficha final que hagáis debéis de subirla a la plataforma cada componente del grupo que habéis formado.\n\n- Ficha de generación de ideas.docx\n24 de noviembre de 2026, 18:25",
+   "adjuntos": [
+    {
+     "nombre": "Ficha de generación de ideas.docx",
+     "url": "https://campus.digitechfp.com/pluginfile.php/78794/mod_assign/introattachment/0/Ficha%20de%20generaci%C3%B3n%20de%20ideas.docx?forcedownload=1"
     }
    ],
    "error": false
@@ -1643,12 +1847,12 @@
    "url": "https://campus.digitechfp.com/mod/folder/view.php?id=69278"
   },
   {
-   "id": "69303",
+   "id": "71599",
    "curso": "768",
    "cursoNombre": "DAW - 0179. Inglés profesional",
    "tipo": "folder",
-   "nombre": "Unit 3. Passive Voice, Perfect Tenses and Modals - Exercises",
-   "url": "https://campus.digitechfp.com/mod/folder/view.php?id=69303"
+   "nombre": "Unit 3. Perfect Tenses, Passive Voice and Modals - Exercises",
+   "url": "https://campus.digitechfp.com/mod/folder/view.php?id=71599"
   },
   {
    "id": "69353",
@@ -1779,6 +1983,14 @@
    "url": "https://campus.digitechfp.com/mod/resource/view.php?id=69458"
   },
   {
+   "id": "71440",
+   "curso": "764",
+   "cursoNombre": "DAW - 0614. Despliegue de aplicaciones web",
+   "tipo": "resource",
+   "nombre": "Proyecto con Docker de Jakarta EE Crud Dao Service Dto Rest MySQL",
+   "url": "https://campus.digitechfp.com/mod/resource/view.php?id=71440"
+  },
+  {
    "id": "62408",
    "curso": "765",
    "cursoNombre": "DAW - 0615. Diseño de interfaces web",
@@ -1819,6 +2031,14 @@
    "url": "https://campus.digitechfp.com/mod/resource/view.php?id=68759"
   },
   {
+   "id": "71184",
+   "curso": "765",
+   "cursoNombre": "DAW - 0615. Diseño de interfaces web",
+   "tipo": "resource",
+   "nombre": "Práctica 04 - Diseño con FlexBox y Grid Layout - SOLUCIÓN",
+   "url": "https://campus.digitechfp.com/mod/resource/view.php?id=71184"
+  },
+  {
    "id": "61034",
    "curso": "767",
    "cursoNombre": "DAW - 1708. Sostenibilidad aplicada al sistema productivo",
@@ -1833,6 +2053,14 @@
    "tipo": "resource",
    "nombre": "Tema 1",
    "url": "https://campus.digitechfp.com/mod/resource/view.php?id=68571"
+  },
+  {
+   "id": "68570",
+   "curso": "767",
+   "cursoNombre": "DAW - 1708. Sostenibilidad aplicada al sistema productivo",
+   "tipo": "resource",
+   "nombre": "Tema 2 - Sostenibilidad",
+   "url": "https://campus.digitechfp.com/mod/resource/view.php?id=68570"
   },
   {
    "id": "64076",
@@ -1871,7 +2099,7 @@
    "curso": "762",
    "cursoNombre": "DAW - COM314. Ciberseguridad",
    "tipo": "resource",
-   "nombre": "TEMA 3 PARCIAL",
+   "nombre": "TEMA 3",
    "url": "https://campus.digitechfp.com/mod/resource/view.php?id=67410"
   },
   {
@@ -1987,12 +2215,12 @@
    "url": "https://campus.digitechfp.com/mod/resource/view.php?id=69618"
   },
   {
-   "id": "69619",
+   "id": "71236",
    "curso": "766",
    "cursoNombre": "DAW/MKP - 1710. Itinerario para la empleabilidad II",
    "tipo": "resource",
-   "nombre": "La factura",
-   "url": "https://campus.digitechfp.com/mod/resource/view.php?id=69619"
+   "nombre": "La Factura",
+   "url": "https://campus.digitechfp.com/mod/resource/view.php?id=71236"
   }
  ],
  "rutas": {
@@ -2078,8 +2306,15 @@
   "69989": "0179-Ingles-Profesional/Tareas/2026-11-20 - Task 3. Passive Voice, Perfect Tenses and Modal Verbs- Exercises on mo.md",
   "70313": "0613-DWES-Entorno-Servidor/Tareas/2026-12-03 - Proyecto Foro Fase V Diseño Perfil de usuario.md",
   "70359": "0615-DIW-Diseno-Interfaces/Tareas/2026-12-01 - Práctica 03.md",
+  "70450": "1710-IPE-II/Tareas/2026-12-09 - Actividad 2 – Continuamos con nuestro proyecto de empresa….md",
   "70721": "0612-DWEC-Entorno-Cliente/Tareas/2026-12-06 - Ejercicio Integrado HTML, CSS y JavaScript.md",
   "70749": "0179-Ingles-Profesional/Tareas/2026-12-02 - Unit 3. Passive Voice, Perfect Tenses and Modals - Exercises on gramma.md",
-  "70754": "0179-Ingles-Profesional/Tareas/2026-12-11 - Unit 1, 2 and 3. Speaking presentation on writing tasks.md"
+  "70754": "0179-Ingles-Profesional/Tareas/2026-12-11 - Unit 1, 2 and 3. Speaking presentation on writing tasks.md",
+  "70983": "0615-DIW-Diseno-Interfaces/Tareas/2026-12-01 - Práctica 04 - Diseño con FlexBox y Grid Layout.md",
+  "71204": "0615-DIW-Diseno-Interfaces/Tareas/2026-12-10 - Práctica 05 - Maquetación con FlexBox y con Grid Layout.md",
+  "71249": "COM314-Ciberseguridad/Tareas/2026-12-04 - PRACTICA 2.md",
+  "71588": "0612-DWEC-Entorno-Cliente/Tareas/2026-12-11 - Ejercicios de Import y Export 04122026.md",
+  "71604": "0179-Ingles-Profesional/Tareas/sin-fecha - Unit 3. Passive Voice, Perfect Tenses and Modals - Reading exercise.md",
+  "71605": "0179-Ingles-Profesional/Tareas/sin-fecha - Unit 3. Passive Voice, Perfect Tenses and Modals - Reading exercise (71605).md"
  }
 }

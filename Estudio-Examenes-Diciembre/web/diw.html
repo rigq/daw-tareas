@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interfaces · Estudio de diciembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="recursos/estudio.css">
+</head>
+<body data-materia="diw">
+<header class="banda">
+  <div class="fila">
+    <nav class="pestanas" aria-label="Asignaturas"><a href="index.html">Inicio</a><a href="dwec.html">JavaScript</a><a href="diw.html" aria-current="page">Interfaces</a><a href="despliegue.html">Despliegue</a><a href="ciber.html">Ciberseguridad</a></nav>
+    <div class="cabeza">
+      <div>
+        <h1>DIW · Diseño de interfaces web</h1>
+        <p>Color, tipografía, unidades, Flexbox y Grid, diseño responsive y accesibilidad. Con laboratorios para ver cada propiedad en acción.</p>
+      </div>
+      <div class="medidas" id="medidas" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+<div class="vistas">
+  <nav aria-label="Secciones"><a href="#aprende">Aprende</a><a href="#chuleta">Chuleta</a><a href="#tarjetas">Tarjetas</a><a href="#test">Test</a><a href="#ejercicios">Ejercicios</a><a href="#laboratorio">Laboratorio</a></nav>
+</div>
+<main>
+  <section class="vista" id="v-aprende"></section>
+  <section class="vista" id="v-chuleta" hidden></section>
+  <section class="vista" id="v-tarjetas" hidden></section>
+  <section class="vista" id="v-test" hidden></section>
+  <section class="vista" id="v-ejercicios" hidden></section>
+  <section class="vista" id="v-laboratorio" hidden></section>
+</main>
+<script src="datos/guias.js"></script>
+<script src="datos/diw.js"></script>
+<script src="recursos/estudio.js"></script>
+</body>
+</html>

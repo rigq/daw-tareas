@@ -1,0 +1,204 @@
+/* ---------- Examen: guía paso a paso y práctica ---------- */
+.examen {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem 3rem;
+}
+
+.examen-cabecera h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
+.examen-cabecera p { margin: 0.5rem 0 1.5rem; max-width: 62ch; color: var(--suave); }
+
+/* ----- Cómo se lee el wireframe ----- */
+.lectura {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    margin-bottom: 2rem;
+    padding: 1.1rem;
+    background: var(--blanco);
+    border: 2px solid var(--tinta);
+    border-radius: 14px;
+}
+
+.wireframe { margin: 0; }
+.wireframe img { display: block; width: 100%; height: auto; border: 2px solid var(--tinta); border-radius: 12px; background: #fff; }
+.wireframe figcaption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--suave); }
+
+.lectura-texto h2 { font-size: 1.4rem; }
+.lectura-texto p { margin: 0.4rem 0 0.9rem; max-width: 62ch; }
+
+.tabla-lectura { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.tabla-lectura th, .tabla-lectura td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+.tabla-lectura th { font-family: var(--fuente-titulo); font-size: 0.95rem; }
+.tabla-lectura code, .lineas code, .estructura code, .medidas code, .porque code, .paso-objetivo code {
+    font-family: var(--fuente-codigo);
+    font-size: 0.82rem;
+    color: var(--acento);
+}
+
+/* ----- Selector de modo ----- */
+.modos {
+    display: inline-flex;
+    margin-bottom: 1.25rem;
+    padding: 4px;
+    background: var(--blanco);
+    border: 2px solid var(--tinta);
+    border-radius: 999px;
+}
+
+.modos button {
+    padding: 0.45rem 1.4rem;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    font-family: var(--fuente-titulo);
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.modos button[aria-selected="true"] { background: var(--tinta); color: var(--blanco); }
+
+/* ----- Guía paso a paso ----- */
+.guia {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 530px;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.guia[hidden], .practica-examen[hidden] { display: none; }
+
+.progreso-pasos { margin: 0 0 0.2rem; font-size: 0.88rem; font-weight: 600; color: var(--suave); }
+
+.guia-texto h2 { font-size: clamp(1.4rem, 3.5vw, 1.9rem); font-weight: 800; }
+.guia-texto h2:focus { outline: none; }
+.guia-texto h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+
+.paso-objetivo { margin: 0.5rem 0 1rem; max-width: 62ch; }
+
+.paso-codigo { margin-bottom: 1.1rem; }
+.paso-codigo[hidden], #bloque-css[hidden], #paso-lineas-bloque[hidden], #paso-porque-bloque[hidden] { display: none; }
+
+.codigo-paso {
+    margin: 0 0 0.7rem;
+    padding: 0.8rem 0;
+    background: var(--tinta);
+    border-radius: 12px;
+    color: #e6ecff;
+    font-family: var(--fuente-codigo);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    overflow-x: auto;
+}
+
+.codigo-paso code { display: block; }
+.codigo-paso .l { display: block; padding: 0 1rem; white-space: pre; min-height: 1.6em; }
+.codigo-paso .l.nueva { background: rgba(255, 212, 121, 0.2); box-shadow: inset 3px 0 0 #ffd479; }
+
+.leyenda-codigo { margin: 0; font-size: 0.82rem; color: var(--suave); }
+
+.lineas { margin: 0 0 1.1rem; }
+.lineas dt { margin-top: 0.7rem; }
+.lineas dd { margin: 0.15rem 0 0; max-width: 62ch; }
+
+.porque {
+    margin-bottom: 1.25rem;
+    padding: 0.8rem 1rem;
+    background: var(--blanco);
+    border: 2px solid var(--linea);
+    border-left: 6px solid var(--acento);
+    border-radius: 12px;
+}
+
+.porque p { margin: 0; max-width: 62ch; }
+
+.paso-nav { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.paso-nav .boton:disabled { visibility: hidden; }
+
+.guia-vista { position: sticky; top: 0.75rem; display: grid; gap: 1rem; }
+
+/* Marco escalado: el iframe mide siempre 512px y se reduce si no cabe */
+.escala { width: 100%; overflow: hidden; }
+.escala iframe {
+    display: block;
+    width: 512px;
+    border: 2px solid var(--tinta);
+    border-radius: 12px;
+    background: #fbfcff;
+    transform-origin: top left;
+}
+
+.indice-pasos { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+
+.indice-pasos button {
+    min-width: 2.1rem;
+    padding: 0.25rem 0.5rem;
+    background: var(--blanco);
+    border: 2px solid var(--linea);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.indice-pasos button:hover { border-color: var(--tinta); }
+.indice-pasos button[aria-current="step"] { background: var(--tinta); border-color: var(--tinta); color: var(--blanco); }
+.indice-pasos .html button:not([aria-current]) { border-color: #9fb2ff; }
+.indice-pasos .css button:not([aria-current]) { border-color: #7fd6c6; }
+
+/* ----- Práctica ----- */
+.practica-examen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 530px;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.practica-editor h2 { font-size: 1.6rem; }
+.practica-editor > p { margin: 0.4rem 0 0.9rem; max-width: 62ch; }
+
+.practica-editor .estructura {
+    padding: 0.7rem 0.9rem;
+    background: var(--blanco);
+    border: 2px solid var(--linea);
+    border-left: 6px solid var(--acento);
+    border-radius: 10px;
+    font-size: 0.92rem;
+}
+
+.medidas { margin: 0 0 1rem; }
+.medidas summary { cursor: pointer; font-weight: 600; color: var(--suave); }
+.medidas ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.medidas li { margin-bottom: 0.25rem; }
+
+.area-codigo {
+    display: block;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    background: var(--tinta);
+    border: 2px solid var(--tinta);
+    border-radius: 12px;
+    color: #e6ecff;
+    caret-color: #ffd479;
+    font-family: var(--fuente-codigo);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    tab-size: 2;
+    resize: vertical;
+}
+
+.area-codigo:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.area-alta { min-height: 200px; }
+.practica-editor .etiqueta-css { margin-top: 0.9rem; }
+
+.practica-vista { display: grid; gap: 1rem; }
+.practica-vista .aviso-resuelto { margin-top: 0; }
+
+/* ----- Adaptación a pantallas pequeñas ----- */
+@media (max-width: 1000px) {
+    .guia, .practica-examen { grid-template-columns: minmax(0, 1fr); }
+    .guia-vista { position: sticky; top: 0; z-index: 2; background: var(--papel); padding: 0.4rem 0; order: -1; }
+    .guia-vista .indice-pasos { display: none; }
+    .lectura { grid-template-columns: minmax(0, 1fr); }
+    .wireframe { max-width: 380px; }
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio de diciembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="recursos/estudio.css">
+</head>
+<body class="portada">
+<header class="banda">
+  <div class="fila">
+    <nav class="pestanas" aria-label="Asignaturas"><a href="index.html" aria-current="page">Inicio</a><a href="dwec.html">JavaScript</a><a href="diw.html">Interfaces</a><a href="despliegue.html">Despliegue</a><a href="ciber.html">Ciberseguridad</a></nav>
+    <div class="cabeza">
+      <div>
+        <h1>Estudio de diciembre</h1>
+        <p>Plan del lunes 14 al jueves 17 para los exámenes en papel. Marca cada bloque al terminarlo: tu progreso se guarda en este navegador.</p>
+      </div>
+      <div class="medidas" id="cuenta" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+<main>
+  <section aria-labelledby="t-asig">
+    <h2 id="t-asig">Asignaturas</h2>
+    <div class="asignaturas" id="asignaturas"></div>
+  </section>
+
+  <section aria-labelledby="t-plan">
+    <div class="barra" style="align-items:end">
+      <h2 id="t-plan" style="margin-bottom:0">El plan</h2><span class="crece"></span>
+      <span class="nota" id="plan-r"></span>
+    </div>
+    <p class="nota">Cada bloque son unos 50 minutos con 10 de descanso. Pulsa el texto para ir directo a esa parte; marca la casilla cuando lo termines.</p>
+    <div class="semana" id="semana"></div>
+  </section>
+
+  <section aria-labelledby="t-repasa">
+    <h2 id="t-repasa">Repasa esto</h2>
+    <p class="nota">Aquí aparece lo que has fallado en los test, las tarjetas que marcaste como "No la sé" y los ejercicios que te salieron mal.</p>
+    <div class="repasa" id="repasa"></div>
+  </section>
+
+  <section class="hoja" aria-labelledby="t-metodo">
+    <h2 id="t-metodo" style="margin-top:0">Cómo usar cada parte</h2>
+    <ul>
+      <li><strong>Aprende</strong>: el tema explicado desde cero. Marca "Lo he entendido" al acabar cada apartado.</li>
+      <li><strong>Chuleta</strong>: el resumen del último día. Léela, tápala y repítela en voz alta.</li>
+      <li><strong>Tarjetas</strong>: pregunta por delante, respuesta por detrás. Las que no sabes vuelven a salir pronto.</li>
+      <li><strong>Test</strong>: preguntas de opción múltiple con la explicación de cada respuesta y tu nota sobre 10.</li>
+      <li><strong>Ejercicios</strong>: los del examen en papel. Escribe tu respuesta antes de ver la solución.</li>
+      <li><strong>Laboratorio</strong>: herramientas para practicar (consola de JavaScript, Flexbox y Grid, huecos para rellenar, clasificadores…).</li>
+    </ul>
+    <p>El papel manda: haz los ejercicios <strong>a mano</strong> y usa la web para corregirte.</p>
+  </section>
+</main>
+
+<script src="datos/guias.js"></script>
+<script src="datos/dwec.js"></script>
+<script src="datos/diw.js"></script>
+<script src="datos/despliegue.js"></script>
+<script src="datos/ciber.js"></script>
+<script src="recursos/estudio.js"></script>
+<script>
+{
+  const E = window.Estudio;
+  const NOMBRES = { dwec: 'JavaScript', diw: 'Interfaces', despliegue: 'Despliegue', ciber: 'Ciberseguridad' };
+  const B = (m, texto, vista = 'aprende') => ({ m, texto, vista });
+  const PLAN = [
+    ['Lunes 14', '2026-12-14', [
+      B('dwec', 'Aprende 1 y 2: variables, tipos y operadores'),
+      B('dwec', 'Aprende 3 y 4: condicionales y bucles'),
+      B('dwec', 'Ejercicio A en papel', 'ejercicios'),
+      B('ciber', 'Aprende 1 a 3: pilares, activos, vulnerabilidad y amenaza'),
+      B('ciber', 'Aprende 4 y 5 + ejercicios 1 a 12'),
+      B('ciber', 'Laboratorio: pilares y calculadora de riesgo', 'laboratorio'),
+      B(null, 'Repaso del día: tarjetas de lo de hoy'),
+    ]],
+    ['Martes 15', '2026-12-15', [
+      B('dwec', 'Aprende 5 y 6: funciones y arrays'),
+      B('dwec', 'Aprende 7 y 8 + ejercicios B y C'),
+      B('diw', 'Aprende 1 a 3 + laboratorio de color y clamp()'),
+      B('diw', 'Aprende 4 y 5 + laboratorio Flexbox + ejercicios 11 a 14'),
+      B('despliegue', 'Aprende 1 a 3 + laboratorio de puertos y códigos HTTP'),
+      B(null, 'Repaso del día: tarjetas de lo de hoy'),
+    ]],
+    ['Miércoles 16', '2026-12-16', [
+      B('dwec', 'Aprende 9 a 11: objetos, Map, Set y consola'),
+      B('dwec', 'Ejercicios D y E en papel', 'ejercicios'),
+      B('diw', 'Aprende 6 y 7 + laboratorio Grid + ejercicios 15 a 17'),
+      B('diw', 'Ejercicio M y repaso de la Práctica 04', 'ejercicios'),
+      B('despliegue', 'Aprende 4 a 6 + rellena el httpd.conf'),
+      B('despliegue', 'Aprende 7 (Docker) + rellena el docker-compose.yml'),
+    ]],
+    ['Jueves 17', '2026-12-17', [
+      B('ciber', 'Aprende 6 a 9 + clasificadores y cifras de Unit42'),
+      B('ciber', 'Test + ejercicios 13 a 18 + entrenador de tildes', 'test'),
+      B('dwec', 'Simulacro: test de 20 + ejercicio F', 'test'),
+      B('despliegue', 'Test y tarjetas', 'test'),
+      B('diw', 'Test y tarjetas', 'test'),
+      B(null, 'Repaso general: "Repasa esto" de esta página'),
+    ]],
+  ];
+
+  const datos = E.datos();
+  const plan = (datos.plan ??= {});
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  // Cuenta atrás
+  const inicio = new Date(2026, 11, 14), fin = new Date(2026, 11, 17);
+  const dias = Math.round((inicio - hoy) / 864e5);
+  const total = PLAN.reduce((n, d) => n + d[2].length, 0);
+  const pintaCuenta = () => {
+    const hechos = Object.values(plan).filter(Boolean).length;
+    document.getElementById('cuenta').innerHTML =
+      `<div class="medida"><b>${dias > 0 ? dias : hoy <= fin ? 'Hoy' : '✓'}</b><span>${dias > 1 ? 'días para empezar' : dias === 1 ? 'día para empezar' : hoy <= fin ? 'toca estudiar' : 'semana terminada'}</span></div>
+       <div class="medida"><b>${hechos}/${total}</b><span>bloques hechos</span></div>`;
+    document.getElementById('plan-r').textContent = `${Math.round(hechos / total * 100)} % del plan`;
+  };
+
+  // Plan
+  const semana = document.getElementById('semana');
+  semana.innerHTML = PLAN.map(([dia, fecha, bloques], d) => `
+    <div class="dia${fecha === iso(hoy) ? ' hoy' : ''}">
+      <h3>${dia}${fecha === iso(hoy) ? ' <span class="etiqueta">hoy</span>' : ''}</h3>
+      <ol>${bloques.map((b, i) => {
+        const id = `${d}-${i}`;
+        const txt = E.esc(b.texto);
+        return `<li class="bloque" data-materia="${b.m || 'repaso'}">
+          <input type="checkbox" id="b-${id}" data-b="${id}"${plan[id] ? ' checked' : ''} aria-label="Hecho: ${txt}">
+          <div><span class="mat">${b.m ? NOMBRES[b.m] : 'Repaso'}</span>${b.m ? `<a href="${b.m}.html#${b.vista}">${txt}</a>` : `<label for="b-${id}">${txt}</label>`}</div>
+        </li>`;
+      }).join('')}</ol>
+    </div>`).join('');
+  semana.addEventListener('change', e => {
+    const b = e.target.dataset.b; if (!b) return;
+    plan[b] = e.target.checked; E.guardar(); pintaCuenta();
+  });
+
+  // Asignaturas
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  document.getElementById('asignaturas').innerHTML = Object.keys(NOMBRES).map(m => {
+    const r = E.resumen(m);
+    const fila = (t, a, b) => `<div class="linea"><span>${t}</span><span class="progreso" role="img" aria-label="${pct(a, b)} %"><i style="width:${pct(a, b)}%"></i></span><b>${a}/${b}</b></div>`;
+    return `<a class="asig" data-materia="${m}" href="${m}.html">
+      <h3>${NOMBRES[m]}</h3>
+      ${fila('Temas', r.temasOk, r.temas)}
+      ${fila('Tarjetas', r.cartasOk, r.cartas)}
+      <div class="linea"><span>Mejor test</span><span></span><b>${r.mejor == null ? '—' : String(r.mejor).replace('.', ',')}</b></div>
+    </a>`;
+  }).join('');
+
+  // Repasa esto
+  const listas = Object.keys(NOMBRES).map(m => {
+    const r = E.resumen(m);
+    const items = [
+      ...r.fallos.map(q => `<li><a href="${m}.html#test">Test</a> ${E.mi(q.q)}${q.c ? ' <span class="nota">(con código)</span>' : ''}</li>`),
+      ...r.cartasMal.map(c => `<li><a href="${m}.html#tarjetas">Tarjeta</a> ${E.mi(c.a)}</li>`),
+      ...r.ejMal.map(e => `<li><a href="${m}.html#ejercicios">Ejercicio</a> ${E.esc(e.titulo)}</li>`),
+    ];
+    return items.length ? `<div class="hoja" data-materia="${m}"><h3 style="margin-top:0">${NOMBRES[m]} <span class="nota">(${items.length})</span></h3><ul>${items.slice(0, 15).join('')}</ul>${items.length > 15 ? `<p class="nota">Y ${items.length - 15} más.</p>` : ''}</div>` : '';
+  }).join('');
+  document.getElementById('repasa').innerHTML = listas || '<p class="hoja">Todavía no hay nada que repasar. Haz algún test o pasa las tarjetas y vuelve aquí.</p>';
+
+  pintaCuenta();
+}
+</script>
+</body>
+</html>

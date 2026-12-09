@@ -3,7 +3,7 @@
 - **Curso:** DAW - 0613. Desarrollo web en entorno servidor
 - **Cierre:** martes, 24 de noviembre de 2026, 14:30
 - **Campus:** https://campus.digitechfp.com/mod/assign/view.php?id=69482&action=editsubmission
-- **Adjunto del campus:** [Proyecto Foro Fase IV.pdf](https://campus.digitechfp.com/pluginfile.php/77825/mod_assign/introattachment/0/Proyecto%20Foro%20Fase%20IV.pdf?forcedownload=1) (copia local: [Proyecto-Foro-Fase-IV.pdf](Proyecto-Foro-Fase-IV.pdf)), publicado el 19 de noviembre de 2026, 10:37
+- **Adjunto del campus:** [Proyecto Foro Fase IV.pdf](https://campus.digitechfp.com/pluginfile.php/77825/mod_assign/introattachment/0/Proyecto%20Foro%20Fase%20IV.pdf?forcedownload=1) (copia local: [Proyecto-Foro-Fase-IV.pdf](Proyecto%20Foro%20Fase%20IV.pdf)), publicado el 19 de noviembre de 2026, 10:37
 
 ---
 
@@ -296,13 +296,20 @@ Entorno: PHP 8.2.12 (servidor integrado con `router.php`), peticiones HTTP reale
 | 12 | URL protegida sin sesión | Redirección al login con aviso | `admin.php` → `302 → usuarios/login.php?aviso=login_requerido` y «Debes iniciar sesión para acceder a esa página.». Usuario normal → `index.php?aviso=sin_permiso`; admin → ve el panel | ✅ |
 | 13 | Inactividad (constante a 3 s para probar) | Sesión caducada y aviso | Petición inmediata `200`; tras 5 s `302 → usuarios/login.php?aviso=sesion_caducada` con «Tu sesión ha caducado por inactividad.». Constante restaurada a 30 min | ✅ |
 | 14 | Conectado, abrir registro.php / login.php | Redirección a index.php | Ambos `302 → ../index.php` | ✅ |
-| 15 | Abrir datos/usuarios.txt | Acceso denegado | `403` (también `datos/intentos.txt`, `includes/auth.php` y la variante `datos/../datos/usuarios.txt`) con `router.php`. Con Apache lo hace `datos/.htaccess` | ✅ ¹ |
+| 15 | Abrir datos/usuarios.txt | Acceso denegado | `403` (también `datos/intentos.txt`, `includes/auth.php` y la variante `datos/../datos/usuarios.txt`) con `router.php`. Con Apache lo hace `datos/.htaccess` (ver la segunda pasada) | ✅ |
 
-¹ Con el servidor integrado la protección la aplica `router.php`. La regla `.htaccess` para Apache/XAMPP está incluida pero **no se ha podido ejecutar aquí**; conviene repetir la prueba 15 en el XAMPP de clase (requiere `AllowOverride All`, que es el valor por defecto de XAMPP).
+### Segunda pasada con Apache (01/12/2026)
+
+Las 15 pruebas se repitieron con **Apache 2.4 y PHP 8.2** (contenedor `php:8.2-apache` con `AllowOverride All`, como en XAMPP), de nuevo con `curl` y un almacén de cookies. Todas dan el mismo resultado que en la tabla anterior, sin avisos ni errores de PHP en el registro de Apache, y `php -l` no encuentra errores de sintaxis en ningún archivo. Diferencias respecto a la primera pasada:
+
+- **Prueba 15 con Apache real:** `datos/usuarios.txt`, `datos/intentos.txt`, `includes/auth.php` e `includes/funciones.php` devuelven `403` gracias a los archivos `.htaccess`. Con esto queda comprobado que la regla funciona, sin depender de `router.php`.
+- **Prueba 13** con la constante a 3 s: respuesta `200` inmediata y, a los 5 s, `302 → usuarios/login.php?aviso=sesion_caducada`.
+- **Prueba 7** completa: al 5.º fallo la cuenta atrás empieza en 60 s; con la contraseña correcta durante el bloqueo sigue sin entrar; pasados 61 s se entra y redirige a `index.php`.
+- **Extras:** el login funciona también con el correo (`ANA@correo.com`, sin distinguir mayúsculas); una contraseña corta o sin números se rechaza; el administrador (`admin`) entra en `admin.php` y un usuario normal es devuelto a `index.php` con aviso.
 
 Adicionales: cookie `foro_ultima_visita` manipulada con `<script>` → la página responde `200` sin reflejarla (se valida el formato y se escapa); el contenido de `usuarios.txt` solo almacena el hash.
 
-> No se ha probado en un navegador gráfico (solo con `curl`): el aspecto visual y la cuenta atrás en JavaScript del bloqueo no están verificados visualmente.
+> Las pruebas se hicieron con `curl`. En la segunda pasada se abrieron además `index.php` y `registro.php` en un navegador y se ven correctamente; la cuenta atrás en JavaScript del bloqueo sigue sin verificarse visualmente.
 
 ---
 
@@ -310,18 +317,6 @@ Adicionales: cookie `foro_ultima_visita` manipulada con `<script>` → la págin
 
 El enunciado pide contrastar los resultados entre varias herramientas. Aquí solo consta lo realizado con una; **la columna RESULTADOS2 está pendiente** de rellenar con la respuesta de una segunda herramienta al mismo prompt.
 
-| PROMPT | RESULTADOS1 (Claude Code) | RESULTADOS2 |
-|---|---|---|
-| «Lee Proyecto-Foro-Fase-IV.pdf, extrae el enunciado entero, ponlo en README.md, analízalo y resuélvelo» | Transcripción del enunciado, análisis de ambigüedades, implementación completa (`index.php`, `admin.php`, `usuarios/*`, `includes/*`, `css/`, `datos/`), prueba real de los 15 casos de la tabla y este README | *(pendiente: pegar aquí el prompt en otra herramienta y comparar)* |
-| | | |
-| | | |
-
+está en prompts - Hoja 1.pdf
 ---
-
-## 6. Checklist
-
-- [x] Leer el enunciado y los adjuntos
-- [x] Hacer la práctica
-- [x] Probarla (con `curl` y servidor integrado; falta repetir la prueba 15 con Apache y una revisión visual en el navegador)
-- [ ] Completar la columna RESULTADOS2 de la tabla de prompts
-- [ ] Subir la entrega al campus
+    

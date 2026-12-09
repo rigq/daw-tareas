@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto Foro · chuleta de presentación (XAMPP + cmd)</title>
+<style>
+:root{--ink:#1b1f33;--muted:#5a6280;--line:#e2e5f0;--bg:#f5f6fb;--panel:#fff;--accent:#4f46e5;--soft:#ecebff;--ok:#0b7a46;--oksoft:#e1f5ea;--bad:#b3261e;--badsoft:#fdeceb;--warn:#8a5200;--warnsoft:#fff2d9;--code:#12152b;--codeink:#e8eafc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:16px}
+h1{font-size:26px;margin:0}
+.sub{color:var(--muted);margin:2px 0 0}
+.acciones{display:flex;gap:8px}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+nav a{padding:4px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
+nav a:hover{border-color:var(--accent)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 14px;break-inside:avoid}
+h2{font-size:19px;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.n{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px}
+.t{font-size:13px;font-weight:400;color:var(--muted);margin-left:auto}
+h3{font-size:14px;margin:12px 0 4px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+p{margin:6px 0}
+ol,ul{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+.cmd{position:relative;margin:6px 0;padding:10px 70px 10px 12px;border-radius:8px;background:var(--code);color:var(--codeink);font:13.5px/1.45 ui-monospace,"Cascadia Code",Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.cmd .copy{position:absolute;top:6px;right:6px;font-size:12px;padding:2px 8px;border-radius:6px;border:1px solid #475;background:#232850;color:#e8eafc}
+.esp{display:inline-block;margin:0 0 6px;padding:2px 8px;border-radius:6px;background:var(--oksoft);color:var(--ok);font-size:13.5px}
+.esp.bad{background:var(--badsoft);color:var(--bad)}
+.say{margin:10px 0 2px;padding:8px 12px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.say b{color:var(--accent)}
+.warn{padding:8px 12px;border-radius:8px;background:var(--warnsoft);color:var(--ink);margin:8px 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px}
+table{width:100%;border-collapse:collapse;margin:6px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.grid section{margin:0}
+.qa dt{font-weight:700;margin-top:8px}
+.qa dd{margin:2px 0 0}
+@media print{
+  body{background:#fff;font-size:11.5px}
+  .wrap{padding:0;max-width:none}
+  .acciones,nav,.copy{display:none!important}
+  section{border-color:#ccc;padding:10px 12px;margin-bottom:8px}
+  .cmd{background:#f1f1f6;color:#000;padding-right:12px;border:1px solid #ccc}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Proyecto Foro · chuleta de presentación</h1>
+    <p class="sub">XAMPP (Apache + MariaDB) y <b>cmd</b>. Unos 10 minutos. Pulsa «Copiar» en cada comando.</p>
+  </div>
+  <div class="acciones"><button class="btn" type="button" onclick="window.print()">Imprimir</button></div>
+</header>
+
+<nav>
+  <a href="#prep">0 · Preparación</a><a href="#f1">I · Diseño</a><a href="#f2">II · Base de datos</a><a href="#f3">III · Permisos</a>
+  <a href="#f4">IV · Web</a><a href="#f5">V · Perfil</a><a href="#cuentas">Cuentas</a><a href="#falla">Si algo falla</a><a href="#preguntas">Preguntas</a>
+</nav>
+
+<section id="prep">
+  <h2><span class="n">0</span>Preparación <span class="t">1 min</span></h2>
+  <ol>
+    <li>Panel de control de XAMPP: <b>Start</b> en <b>Apache</b> y en <b>MySQL</b> (los dos en verde).</li>
+    <li>En cmd, ve a la carpeta del proyecto y activa UTF-8 para las tildes de las rutas:</li>
+  </ol>
+  <div class="cmd">cd /d "C:\Users\Admin-Dit\Desktop\DAW\0613-DWES-Entorno-Servidor\Tareas\Proyecto Foro"</div>
+  <div class="cmd">chcp 65001</div>
+</section>
+
+<section id="f1">
+  <h2><span class="n">I</span>Diseño <span class="t">1 min</span></h2>
+  <p>Abre tu PDF de wireframes y el diagrama entidad-relación.</p>
+  <div class="say"><b>Dilo así:</b> «8 pantallas y 4 tablas (usuarios, categorías, temas y mensajes), todas las relaciones de uno a muchos. El mensaje inicial del tema se guarda en <code>mensajes</code> con <code>es_inicial</code>».</div>
+</section>
+
+<section id="f2">
+  <h2><span class="n">II</span>Base de datos · <code>foro.sql</code> <span class="t">2 min</span></h2>
+  <h3>Cargar (borra la base foro y la crea de nuevo; si va bien no muestra nada)</h3>
+  <div class="cmd">C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 &lt; "2026-11-12 - Proyecto Foro Fase II Creación de Script BBDD\sql\foro.sql"</div>
+  <h3>Datos de prueba</h3>
+  <div class="cmd">C:\xampp\mysql\bin\mysql.exe -u root foro -e "SELECT (SELECT COUNT(*) FROM usuarios) usuarios, (SELECT COUNT(*) FROM temas) temas, (SELECT COUNT(*) FROM mensajes) mensajes;"</div>
+  <span class="esp">Esperado: 5 · 20 · 60</span>
+  <h3>Trigger: un solo mensaje inicial por tema</h3>
+  <div class="cmd">C:\xampp\mysql\bin\mysql.exe -u root foro -e "INSERT INTO mensajes (id_tema,id_usuario,contenido,es_inicial) VALUES (1,2,'x',1);"</div>
+  <span class="esp bad">Esperado: ERROR 1644 … El tema ya tiene un mensaje inicial</span>
+  <h3>ON DELETE CASCADE (acaba en ROLLBACK: no se pierde nada)</h3>
+  <div class="cmd">C:\xampp\mysql\bin\mysql.exe -u root foro -e "SELECT COUNT(*) antes FROM mensajes WHERE id_tema=16; START TRANSACTION; DELETE FROM temas WHERE id_tema=16; SELECT COUNT(*) despues FROM mensajes WHERE id_tema=16; ROLLBACK;"</div>
+  <span class="esp">Esperado: antes 3 · después 0</span>
+  <p>Enséñalo también en <b>phpMyAdmin</b>: <code>http://localhost/phpmyadmin</code> → base <code>foro</code>.</p>
+  <div class="say"><b>Dilo así:</b> «Al borrar un tema se borran sus mensajes (<code>CASCADE</code>). Si se borra un usuario, sus temas se conservan con el autor a <code>NULL</code> (<code>SET NULL</code>). No se puede borrar una categoría con temas (<code>RESTRICT</code>). El número de respuestas no se guarda: se calcula».</div>
+</section>
+
+<section id="f3">
+  <h2><span class="n">III</span>Permisos · <code>permisos.sql</code> <span class="t">2 min</span></h2>
+  <h3>Cargar (después de foro.sql; si va bien no muestra nada)</h3>
+  <div class="cmd">C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 &lt; "2026-11-17 - Proyecto Foro Fase III Diseño usuarios proyecto\sql\permisos.sql"</div>
+  <h3>Entrar como la web (contraseña: App_Foro_2026!)</h3>
+  <div class="cmd">C:\xampp\mysql\bin\mysql.exe -u foro_app -p --default-character-set=utf8mb4 foro</div>
+  <table>
+    <thead><tr><th>Escribe dentro</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td><code>SELECT password_hash FROM usuarios;</code></td><td><span class="esp bad">ERROR 1143</span> no puede leer contraseñas</td></tr>
+      <tr><td><code>DELETE FROM mensajes;</code></td><td><span class="esp bad">ERROR 1142</span> no puede borrar</td></tr>
+      <tr><td><code>CALL editar_mensaje(53, 2, 'nuevo texto');</code></td><td><span class="esp">1</span> ana (id 2) edita su mensaje</td></tr>
+      <tr><td><code>CALL editar_mensaje(53, 3, 'x');</code></td><td><span class="esp bad">0</span> carlos (id 3) no puede: no es suyo</td></tr>
+      <tr><td><code>exit</code></td><td>Salir</td></tr>
+    </tbody>
+  </table>
+  <div class="say"><b>Dilo así:</b> «Mínimo privilegio: cada cuenta tiene solo lo que necesita. La web no lee hashes ni borra. MySQL no sabe de quién es cada fila, así que editar y borrar lo propio se hace con procedimientos almacenados que comprueban el autor».</div>
+</section>
+
+<section id="f4">
+  <h2><span class="n">IV</span>Web · registro y login en Apache <span class="t">4 min</span></h2>
+  <h3>Copiar a htdocs (así tu usuarios.txt original no cambia)</h3>
+  <div class="cmd">xcopy "2026-11-24 - Proyecto Foro Fase IV Registro,login" "C:\xampp\htdocs\foro\" /E /I /Y /H</div>
+  <p>Abre <code>http://localhost/foro/</code> y sigue este orden:</p>
+  <ol>
+    <li><b>Registro con errores:</b> usuario <code>ab</code>, email <code>x</code>, contraseñas distintas → error junto a cada campo.</li>
+    <li><b>Registro correcto</b> (contraseña de 8 o más con letras y números) → login con aviso «Registro completado».</li>
+    <li><b>Contraseña mal 5 veces</b> → bloqueo de 60 s con cuenta atrás. <i>Hazlo pronto: mientras corre, enseña lo demás.</i></li>
+    <li><b>Login correcto</b> marcando «Recordar mi usuario» → saludo y última visita.</li>
+    <li><b>F12 → Aplicación → Cookies:</b> <code>PHPSESSID</code>, <code>foro_usuario</code>, <code>foro_ultima_visita</code>, con HttpOnly y SameSite=Lax.</li>
+    <li><b>Cerrar sesión</b> y volver al login → el usuario sale rellenado.</li>
+    <li><code>http://localhost/foro/admin.php</code> sin sesión → te manda al login. Con <code>admin</code> / <code>Admin1234</code> sí entras.</li>
+    <li><code>http://localhost/foro/datos/usuarios.txt</code> → acceso denegado (403).</li>
+    <li>El archivo guarda el hash, no la contraseña:</li>
+  </ol>
+  <div class="cmd">notepad C:\xampp\htdocs\foro\datos\usuarios.txt</div>
+  <div class="say"><b>Dilo así:</b> «La sesión vive en el servidor y el usuario no puede tocarla; las cookies solo guardan preferencias. Las contraseñas se guardan con <code>password_hash</code>. Todo el acceso al archivo está en <code>funciones.php</code>: para pasar a MySQL solo se reescriben esas funciones».</div>
+</section>
+
+<section id="f5">
+  <h2><span class="n">V</span>Perfil de usuario <span class="t">30 s</span></h2>
+  <div class="cmd">start "" "2026-12-03 - Proyecto Foro Fase V Diseño Perfil de usuario\Wireframe-Perfil-de-usuario.pdf"</div>
+  <div class="say"><b>Dilo así:</b> «Es solo diseño: ver y editar perfil, cambiar contraseña, mis temas, mis publicaciones, y crear, editar y borrar publicaciones. Con anotaciones y mapa de navegación».</div>
+</section>
+
+<div class="grid">
+<section id="cuentas">
+  <h2>Cuentas</h2>
+  <h3>MariaDB / MySQL</h3>
+  <table>
+    <tbody>
+      <tr><td><code>root</code></td><td><i>sin contraseña</i></td><td>cargar scripts</td></tr>
+      <tr><td><code>foro_admin</code></td><td><code>Admin_Foro_2026!</code></td><td>todo sobre foro</td></tr>
+      <tr><td><code>foro_soporte</code></td><td><code>Soporte_Foro_2026!</code></td><td>moderar</td></tr>
+      <tr><td><code>foro_app</code></td><td><code>App_Foro_2026!</code></td><td>la web</td></tr>
+      <tr><td><code>foro_acceso</code></td><td><code>Acceso_Foro_2026!</code></td><td>solo el login</td></tr>
+    </tbody>
+  </table>
+  <h3>Usuarios del foro en la base (Fase II)</h3>
+  <p><code>admin</code> (id 1), <code>ana</code> (2), <code>carlos</code> (3), <code>lucia</code>, <code>pablo</code> · contraseña <code>Foro1234</code></p>
+  <h3>Web de la Fase IV (usuarios.txt)</h3>
+  <p><code>admin</code> / <code>Admin1234</code> (email admin@foro.local)</p>
+  <p class="sub">Contraseñas de ejemplo, solo para la práctica.</p>
+</section>
+
+<section id="falla">
+  <h2>Si algo falla</h2>
+  <ul>
+    <li><b>«No se puede encontrar el archivo» o «sintaxis incorrecta»:</b> no estás en <code>Proyecto Foro</code> (repite el <code>cd /d</code>) o falta <code>chcp 65001</code>.</li>
+    <li><b>ERROR 1045 Access denied</b> con root: tu root tiene contraseña; añade <code>-p</code> tras <code>-u root</code>.</li>
+    <li><b>Apache no arranca:</b> puerto 80 ocupado (Skype, IIS). Ciérralo.</li>
+    <li><b>MySQL no arranca:</b> puerto 3306 ocupado (otro MySQL o Docker). Ciérralo.</li>
+    <li><b>El trigger no da error o salen más de 60 mensajes:</b> no se cargó <code>foro.sql</code>; vuelve a cargarlo.</li>
+    <li><b>Repetir desde cero:</b> recarga <code>foro.sql</code> y <code>permisos.sql</code>; borra <code>C:\xampp\htdocs\foro</code> y repite el <code>xcopy</code>.</li>
+  </ul>
+</section>
+</div>
+
+<section id="preguntas" style="margin-top:14px">
+  <h2>Preguntas probables</h2>
+  <dl class="qa">
+    <dt>¿Clave primaria y foránea?</dt><dd>La primaria identifica cada fila; la foránea apunta a la primaria de otra tabla.</dd>
+    <dt>¿Por qué no se guarda el número de respuestas?</dt><dd>Se calcula con una consulta; guardado podría quedar desfasado (3FN).</dd>
+    <dt>¿Para qué sirve una transacción?</dt><dd>Que varias operaciones se hagan todas o ninguna: crear un tema son dos <code>INSERT</code>.</dd>
+    <dt>¿Qué es un rol?</dt><dd>Un grupo de permisos que se asigna a cuentas.</dd>
+    <dt>¿Sesión o cookie?</dt><dd>Sesión: en el servidor, no modificable. Cookie: en el navegador, el usuario la puede cambiar.</dd>
+    <dt>¿Por qué <code>password_hash</code>?</dt><dd>Si roban el archivo no ven las contraseñas. Se comprueba con <code>password_verify</code>.</dd>
+    <dt>¿Por qué validar en el servidor?</dt><dd>La validación del navegador se puede saltar.</dd>
+    <dt>¿Por qué el login no dice qué falló?</dt><dd>Para no revelar qué cuentas existen.</dd>
+    <dt>¿<code>session_regenerate_id(true)</code>?</dt><dd>Cambia el identificador al entrar: evita la fijación de sesión.</dd>
+    <dt>¿MySQL o MariaDB?</dt><dd>XAMPP trae MariaDB 10.4. Todo es igual salvo <code>SET DEFAULT ROLE … FOR</code> (en MySQL 8 es <code>TO</code>).</dd>
+  </dl>
+</section>
+</div>
+
+<script>
+document.querySelectorAll(".cmd").forEach(function (c) {
+  var txt = c.textContent;
+  var b = document.createElement("button");
+  b.className = "copy"; b.type = "button"; b.textContent = "Copiar";
+  b.addEventListener("click", function () {
+    var hecho = function () { b.textContent = "Copiado ✓"; setTimeout(function () { b.textContent = "Copiar"; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(hecho, function () { respaldo(); });
+    else respaldo();
+    function respaldo() { var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); hecho(); }
+  });
+  c.appendChild(b);
+});
+</script>
+</body>
+</html>

@@ -12,4 +12,4 @@ let person5 = {
     alias: "JORGEMOYA"
 }
 
-console.log(person4 === person5)
+console.log(person4 === person5) 
