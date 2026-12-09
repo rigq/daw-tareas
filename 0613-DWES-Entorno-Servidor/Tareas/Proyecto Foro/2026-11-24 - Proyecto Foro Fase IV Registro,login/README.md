@@ -317,18 +317,6 @@ Adicionales: cookie `foro_ultima_visita` manipulada con `<script>` → la págin
 
 El enunciado pide contrastar los resultados entre varias herramientas. Aquí solo consta lo realizado con una; **la columna RESULTADOS2 está pendiente** de rellenar con la respuesta de una segunda herramienta al mismo prompt.
 
-| PROMPT | RESULTADOS1 (Claude Code) | RESULTADOS2 |
-|---|---|---|
-| «Lee Proyecto-Foro-Fase-IV.pdf, extrae el enunciado entero, ponlo en README.md, analízalo y resuélvelo» | Transcripción del enunciado, análisis de ambigüedades, implementación completa (`index.php`, `admin.php`, `usuarios/*`, `includes/*`, `css/`, `datos/`), prueba real de los 15 casos de la tabla y este README | *(pendiente: pegar aquí el prompt en otra herramienta y comparar)* |
-| | | |
-| | | |
-
+está en prompts - Hoja 1.pdf
 ---
-
-## 6. Checklist
-
-- [x] Leer el enunciado y los adjuntos
-- [x] Hacer la práctica
-- [x] Probarla (con `curl`, en el servidor integrado y en Apache; revisión visual hecha en inicio y registro)
-- [ ] Completar la columna RESULTADOS2 de la tabla de prompts
-- [ ] Subir la entrega al campus
+    

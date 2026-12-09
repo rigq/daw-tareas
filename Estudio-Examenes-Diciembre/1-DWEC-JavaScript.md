@@ -14,7 +14,7 @@ Los exámenes 1B y 1C fueron así, y el profesor ya pedía los ejercicios **en p
 - **2 ejercicios prácticos** escritos a mano (validar con `typeof`, `switch`, `if / else if`, ternario).
 
 Lo nuevo desde entonces (objetos, clases, `try/catch` y DOM) seguramente entre ahora.
-
+  
 ---
 
 ## Explicado desde cero

@@ -5,7 +5,7 @@
 // Los import se ponen arriba del todo. "./" significa "en esta misma carpeta"
 
 // con nombre: entre llaves y con el mismo nombre que en el export
-import { PI, add, Person, product } from "./21.export-modules.js"
+import { PI, add, Circle, product } from "./21.export-modules.js"
 
 // default: sin llaves y con el nombre que queramos
 import greet from "./21.export-modules.js"
@@ -23,8 +23,33 @@ console.log(product(4, 5))     // 20
 console.log(minus(10, 4))      // 6
 console.log(greet("Jorge"))    // Hola Jorge
 
-let person = new Person("Ana")
-console.log(person.name)       // Ana
+let circle = new Circle(5)
+console.log(circle.area())      // 78.53981633974483
+console.log(circle.perimeter()) // 31.41592653589793
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 console.log(tools.city)            // Madrid
 console.log(tools.default("Luis")) // el default se llama "default"
@@ -49,5 +74,5 @@ import { platform } from "node:os"
 console.log(platform()) // sistema operativo, en Windows: win32
 
 // En el navegador, el HTML necesita type="module" (y abrirlo con Live Server)
-// <script type="module" src="main.js"></script>
-// Ojo: los módulos "node:" solo funcionan en Node. En el navegador, esa línea daría error
+// <script type="module" src="22-import-modules.js"></script>
+// Los módulos "node:" solo funcionan en Node, no en el navegador

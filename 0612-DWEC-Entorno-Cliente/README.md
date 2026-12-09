@@ -30,7 +30,8 @@
 | ❌ | 19/11/2026 14:00 | [Simulador JavaScript](Tareas/2026-11-19%20-%20Simulador%20JavaScript.md) | Todavía no se han realizado envíos | Sin calificar |
 | ❌ | 20/11/2026 00:00 | [Ejercicios combinados de Array, Sets, Loops, Map, y Function](Tareas/2026-11-20%20-%20Ejercicios%20combinados%20de%20Array%2C%20Sets%2C%20Loops%2C%20Map%2C%20y%20Function.md) | Todavía no se han realizado envíos | Sin calificar |
 | ❌ | 26/11/2026 00:00 | [Clases de JavaScript desde 0 hasta Objetos](Tareas/2026-11-26%20-%20Clases%20de%20JavaScript%20desde%200%20hasta%20Objetos.md) | Todavía no se han realizado envíos | Sin calificar |
-| ⏳ | 06/12/2026 00:00 | [Ejercicio Integrado HTML, CSS y JavaScript](Tareas/2026-12-06%20-%20Ejercicio%20Integrado%20HTML%2C%20CSS%20y%20JavaScript.md) | Todavía no se han realizado envíos | Sin calificar |
+| ❌ | 06/12/2026 00:00 | [Ejercicio Integrado HTML, CSS y JavaScript](Tareas/2026-12-06%20-%20Ejercicio%20Integrado%20HTML%2C%20CSS%20y%20JavaScript.md) | Todavía no se han realizado envíos | Sin calificar |
+| ⏳ | 11/12/2026 00:00 | [Ejercicios de Import y Export 04/12/2026](Tareas/2026-12-11%20-%20Ejercicios%20de%20Import%20y%20Export%2004122026.md) | Todavía no se han realizado envíos | Sin calificar |
 
 ## Apuntes
 

@@ -1,15 +1,16 @@
 # Pendientes
 
-_Generado por el dashboard el 30/11/2026 09:08._
+_Generado por el dashboard el 09/12/2026 09:30._
 
 ## Próximas entregas (sin entregar)
 
 | Cierre | Módulo | Tarea |
 |---|---|---|
-| 01/12/2026 14:30 | Diseño de interfaces web | [Práctica 03](0615-DIW-Diseno-Interfaces/Tareas/2026-12-01%20-%20Pr%C3%A1ctica%2003.md) |
-| 02/12/2026 10:00 | Inglés profesional | [Unit 3. Passive Voice, Perfect Tenses and Modals - Exercises on grammar and new vocabulary, exercises on listening, exercises on new grammar 2/12/2026](0179-Ingles-Profesional/Tareas/2026-12-02%20-%20Unit%203.%20Passive%20Voice%2C%20Perfect%20Tenses%20and%20Modals%20-%20Exercises%20on%20gramma.md) |
-| 03/12/2026 14:30 | Desarrollo web en entorno servidor | [Proyecto Foro Fase V Diseño Perfil de usuario](0613-DWES-Entorno-Servidor/Tareas/2026-12-03%20-%20Proyecto%20Foro%20Fase%20V%20Dise%C3%B1o%20Perfil%20de%20usuario.md) |
-| 06/12/2026 00:00 | Desarrollo web en entorno cliente | [Ejercicio Integrado HTML, CSS y JavaScript](0612-DWEC-Entorno-Cliente/Tareas/2026-12-06%20-%20Ejercicio%20Integrado%20HTML%2C%20CSS%20y%20JavaScript.md) |
+| 09/12/2026 11:30 | Desarrollo web en entorno servidor | [Proyecto Foro Fase V Diseño Perfil de usuario](0613-DWES-Entorno-Servidor/Tareas/2026-12-03%20-%20Proyecto%20Foro%20Fase%20V%20Dise%C3%B1o%20Perfil%20de%20usuario.md) |
+| 09/12/2026 14:30 | Itinerario para la empleabilidad II | [Actividad 1 - Primeros pasos en la creación de nuestra empresa.](1710-IPE-II/Tareas/2026-11-25%20-%20Actividad%201%20-%20Primeros%20pasos%20en%20la%20creaci%C3%B3n%20de%20nuestra%20empresa.md) |
+| 09/12/2026 14:30 | Itinerario para la empleabilidad II | [Actividad 2 – Continuamos con nuestro proyecto de empresa…](1710-IPE-II/Tareas/2026-12-09%20-%20Actividad%202%20%E2%80%93%20Continuamos%20con%20nuestro%20proyecto%20de%20empresa%E2%80%A6.md) |
+| 10/12/2026 14:30 | Diseño de interfaces web | [Práctica 05 - Maquetación con FlexBox y con Grid Layout](0615-DIW-Diseno-Interfaces/Tareas/2026-12-10%20-%20Pr%C3%A1ctica%2005%20-%20Maquetaci%C3%B3n%20con%20FlexBox%20y%20con%20Grid%20Layout.md) |
+| 11/12/2026 00:00 | Desarrollo web en entorno cliente | [Ejercicios de Import y Export 04/12/2026](0612-DWEC-Entorno-Cliente/Tareas/2026-12-11%20-%20Ejercicios%20de%20Import%20y%20Export%2004122026.md) |
 | 11/12/2026 10:00 | Inglés profesional | [Unit 1, 2 and 3. Speaking presentation on writing tasks](0179-Ingles-Profesional/Tareas/2026-12-11%20-%20Unit%201%2C%202%20and%203.%20Speaking%20presentation%20on%20writing%20tasks.md) |
 
 ## Sin fecha o abiertas todo el curso
@@ -20,6 +21,8 @@ _Generado por el dashboard el 30/11/2026 09:08._
 | 24/10/2032 00:00 | Inglés profesional | [Unit 1. Present Tenses Review and Past Tenses Simple and Continuous - Folder](0179-Ingles-Profesional/Tareas/2032-10-24%20-%20Unit%201.%20Present%20Tenses%20Review%20and%20Past%20Tenses%20Simple%20and%20Continuous.md) |
 | — | Inglés profesional | [V&G Review](0179-Ingles-Profesional/Examenes/sin-fecha%20-%20V%26G%20Review.md) |
 | — | Inglés profesional | [How to write a professional profile](0179-Ingles-Profesional/Tareas/sin-fecha%20-%20How%20to%20write%20a%20professional%20profile.md) |
+| — | Inglés profesional | [Unit 3. Passive Voice, Perfect Tenses and Modals - Reading exercise](0179-Ingles-Profesional/Tareas/sin-fecha%20-%20Unit%203.%20Passive%20Voice%2C%20Perfect%20Tenses%20and%20Modals%20-%20Reading%20exercise.md) |
+| — | Inglés profesional | [Unit 3. Passive Voice, Perfect Tenses and Modals - Reading exercise - adapted](0179-Ingles-Profesional/Tareas/sin-fecha%20-%20Unit%203.%20Passive%20Voice%2C%20Perfect%20Tenses%20and%20Modals%20-%20Reading%20exercise%20(71605).md) |
 
 ## Vencidas sin entrega
 
@@ -27,10 +30,12 @@ Si la entregaste en papel o en clase, márcala como hecha (✓) en el dashboard.
 
 | Cierre | Módulo | Tarea |
 |---|---|---|
+| 06/12/2026 00:00 | Desarrollo web en entorno cliente | [Ejercicio Integrado HTML, CSS y JavaScript](0612-DWEC-Entorno-Cliente/Tareas/2026-12-06%20-%20Ejercicio%20Integrado%20HTML%2C%20CSS%20y%20JavaScript.md) |
+| 04/12/2026 23:59 | Inglés profesional | [Unit 3. Passive Voice, Perfect Tenses and Modals - Exercises on grammar and new vocabulary, exercises on listening, exercises on new grammar 2/12/2026](0179-Ingles-Profesional/Tareas/2026-12-02%20-%20Unit%203.%20Passive%20Voice%2C%20Perfect%20Tenses%20and%20Modals%20-%20Exercises%20on%20gramma.md) |
+| 04/12/2026 23:59 | Inglés profesional | [Task 3. Passive Voice, Perfect Tenses and Modal Verbs- Exercises on modals](0179-Ingles-Profesional/Tareas/2026-11-20%20-%20Task%203.%20Passive%20Voice%2C%20Perfect%20Tenses%20and%20Modal%20Verbs-%20Exercises%20on%20mo.md) |
+| 01/12/2026 00:00 | Diseño de interfaces web | [Práctica 04 - Diseño con FlexBox y Grid Layout](0615-DIW-Diseno-Interfaces/Tareas/2026-12-01%20-%20Pr%C3%A1ctica%2004%20-%20Dise%C3%B1o%20con%20FlexBox%20y%20Grid%20Layout.md) |
 | 26/11/2026 00:00 | Desarrollo web en entorno cliente | [Clases de JavaScript desde 0 hasta Objetos](0612-DWEC-Entorno-Cliente/Tareas/2026-11-26%20-%20Clases%20de%20JavaScript%20desde%200%20hasta%20Objetos.md) |
-| 25/11/2026 14:25 | Itinerario para la empleabilidad II | [Actividad 1 - Primeros pasos en la creación de nuestra empresa.](1710-IPE-II/Tareas/2026-11-25%20-%20Actividad%201%20-%20Primeros%20pasos%20en%20la%20creaci%C3%B3n%20de%20nuestra%20empresa.md) |
 | 24/11/2026 14:30 | Desarrollo web en entorno servidor | [Proyecto Foro Fase IV Registro,login](0613-DWES-Entorno-Servidor/Tareas/2026-11-24%20-%20Proyecto%20Foro%20Fase%20IV%20Registro%2Clogin.md) |
-| 20/11/2026 17:00 | Inglés profesional | [Task 3. Passive Voice, Perfect Tenses and Modal Verbs- Exercises on modals](0179-Ingles-Profesional/Tareas/2026-11-20%20-%20Task%203.%20Passive%20Voice%2C%20Perfect%20Tenses%20and%20Modal%20Verbs-%20Exercises%20on%20mo.md) |
 | 20/11/2026 00:00 | Desarrollo web en entorno cliente | [Ejercicios combinados de Array, Sets, Loops, Map, y Function](0612-DWEC-Entorno-Cliente/Tareas/2026-11-20%20-%20Ejercicios%20combinados%20de%20Array%2C%20Sets%2C%20Loops%2C%20Map%2C%20y%20Function.md) |
 | 19/11/2026 23:59 | Desarrollo web en entorno cliente | [Actividad de Práctica en preparación para el examen del Viernes 20/11](0612-DWEC-Entorno-Cliente/Examenes/2026-11-19%20-%20Actividad%20de%20Pr%C3%A1ctica%20en%20preparaci%C3%B3n%20para%20el%20examen%20del%20Viernes%202011.md) |
 | 19/11/2026 14:00 | Desarrollo web en entorno cliente | [Simulador JavaScript](0612-DWEC-Entorno-Cliente/Tareas/2026-11-19%20-%20Simulador%20JavaScript.md) |

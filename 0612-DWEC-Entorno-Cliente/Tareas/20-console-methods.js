@@ -32,6 +32,7 @@ let users = [
 console.table(users)
 console.table(users, ["name"]) // solo la columna name
 
+
 // group y groupEnd: agrupan mensajes con sangría
 // groupCollapsed hace lo mismo, pero aparece cerrado en el navegador
 console.group("Usuario")
