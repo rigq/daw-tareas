@@ -1,4 +1,43 @@
-# Plan de entregas — 30/11/2026
+# Plan de entregas
+
+## Estado a 09/12/2026 (leer primero)
+
+El campus **no se ha refrescado desde el 01/12** (`PENDIENTES.md`). Esto cruza esa lista con lo que hay en el repo. Para que sea exacto: dashboard → **Actualizar** (`R`).
+
+### Esta semana
+
+| Cierre | Asignatura | Tarea | En el repo | Acción |
+|---|---|---|---|---|
+| **10/12 14:30 (mañana)** | DWES | Foro Fase V: perfil de usuario | Wireframes hechos: `Proyecto Foro/2026-12-03 .../` (PDF + HTML) | 🟢 Subir |
+| **11/12 10:00 (viernes)** | Inglés | Speaking presentation | Nada, solo la ficha | 🟡 Hacer: presentación + declaración de uso de IA (individual) |
+| 14–17/12 | Exámenes en papel: DWEC, DIW, Despliegue, Ciberseguridad | | Plan y web en `Estudio-Examenes-Diciembre/` | Estudiar |
+
+### Cerradas desde el 30/11 (no sé si las entregaste)
+
+| Tarea | Cierre | En el repo | Acción |
+|---|---|---|---|
+| DIW Práctica 03 (café, Grid) | 01/12 | Web hecha + `Practica_03.zip`; ya no sale en el listado del 01/12 | ✅ Probablemente entregada |
+| DIW Práctica 04 (Flexbox y Grid desde boceto) | 01/12 00:00 | Solo `boceto.png` | ❓ Hacer |
+| Inglés Unit 3 (ejercicios) | 02/12 10:00 | Nada | ❓ Hacer |
+| DWEC Ejercicio Integrado (Expedición) | 06/12 | Código en `Tareas/EjercicioExcepciones/`; la carpeta de la tarea solo tiene el `.docx` | 🔵 Copiar y subir |
+| Foro Fases II, III, IV | 12/11, 17/11, 24/11 | Hechas en `Proyecto Foro/` (commits del 01/12 y 03/12). El campus las marcaba sin entregar el 01/12 | 🟢 Subir si no lo hiciste |
+
+### Vencidas con trabajo hecho en local
+
+DWEC: `ejercicio3.js` y `ejercicio4.js` (13/11) y `ejercicio1-5.js` (20/11). Subir.
+
+### Vencidas sin nada en el repo
+
+- **DWES:** bloques A–C (arrays, archivos/cookies/sesión/Logging, SELECT/INSERT).
+- **DWEC:** Ejercicios integrales, Funciones 6–10, Tarea 2 (PowerPoint), Clases JS, Simulador y Actividad de práctica.
+- **Inglés:** Task 3 (modales), Exercises Unit 1 (listening), Task 1.
+- **Otras:** IPE-II, Digitalización P1 y Sostenibilidad.
+
+Nuevo en el campus: *Unit 2 Past Tenses – Folder* (cierre 14/12/**2029**). Es una carpeta, no hay que entregar nada.
+
+---
+
+# Plan original del 30/11/2026
 
 Resumen: **38 vencidas + 9 pendientes = 47 fichas**. De esas 47, el trabajo real es bastante menos:
 muchas son exámenes presenciales ya cerrados, entregas en papel, carpetas de subida o enlaces sin nada que entregar.
