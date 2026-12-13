@@ -26,8 +26,6 @@ Mejora elegida: **estadísticas de cursos** (alumnos y % por curso, edad media/m
 | [formulario.html](2026-10-13%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20con%20IA/formulario.html) | formulario |
 | [inscripcion.php](2026-10-13%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20con%20IA/inscripcion.php) | inscripción + estadísticas |
 | [estilos.css](2026-10-13%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20con%20IA/estilos.css) | estilos |
-| [IA.md](2026-10-13%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20con%20IA/IA.md) | prompts, análisis crítico y respuestas a las preguntas |
+| [IA.md](2026-10-13%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20con%20IA/IA.md) | prompts, contraste Claude / Gemini y respuestas a las preguntas |
 
 **Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/formulario.html`.
-
-> Falta: rellenar en `IA.md` la columna de la segunda IA.
