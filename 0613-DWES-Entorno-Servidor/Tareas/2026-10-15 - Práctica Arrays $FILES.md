@@ -84,8 +84,6 @@ Formulario que sube la imagen de cabecera con todas las validaciones de `$_FILES
 | [plantilla.php](2026-10-15%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES/plantilla.php) | maquetación final |
 | [lorem.txt](2026-10-15%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES/lorem.txt) | texto del cuerpo |
 | [uploads/](2026-10-15%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES/uploads/) | imágenes subidas |
-| [IA.md](2026-10-15%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES/IA.md) | puntos 3 y 4: prompts, tabla comparativa y juicio crítico |
+| [IA.md](2026-10-15%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES/IA.md) | puntos 3 y 4: prompts, comparativa Claude / Gemini y juicio crítico |
 
 **Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/index.php`.
-
-> Falta: rellenar en `IA.md` la columna de la segunda IA.

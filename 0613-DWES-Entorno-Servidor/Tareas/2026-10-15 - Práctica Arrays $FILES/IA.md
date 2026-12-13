@@ -25,18 +25,30 @@ comparar punto por punto) y los otros dos preguntan por los puntos que más fall
 
 ## Tabla comparativa
 
-| Criterio | IA 1 · Claude | IA 2 · Copilot / Gemini |
+| Criterio | IA 1 · Claude | IA 2 · Gemini |
 |---|---|---|
-| Archivo seleccionado | `$_FILES['foto']['error'] == UPLOAD_ERR_NO_FILE` (código 4) | _rellenar_ |
-| Error en la subida | `error != UPLOAD_ERR_OK` (0 = sin error); explica los códigos 1 y 2 (tamaño) | _rellenar_ |
-| Extensión | `strtolower(pathinfo(..., PATHINFO_EXTENSION))` + `in_array` | _rellenar_ |
-| Tamaño | `$_FILES['foto']['size'] > 2 * 1024 * 1024` | _rellenar_ |
-| Carpeta uploads | `is_dir()` y, si no existe, `mkdir()` | _rellenar_ |
-| Guardar | `move_uploaded_file()` (en vez de `copy`) | _rellenar_ |
-| Seguridad extra | `getimagesize()` para comprobar que es una imagen real; limpiar el nombre | _rellenar_ |
-| ¿Usa cosas no vistas? | `pathinfo`, `define` (fáciles de entender) | _rellenar_ |
+| Archivo seleccionado | `$_FILES['foto']['error'] == UPLOAD_ERR_NO_FILE` (código 4) | Lo mismo, y además `!isset($_FILES['foto'])` por si el campo no llega |
+| Error en la subida | `error != UPLOAD_ERR_OK` (0 = sin error); explica los códigos 1 y 2 (tamaño) | `error !== UPLOAD_ERR_OK`. En el prompt 2 da la tabla completa de códigos (0, 1, 2, 3, 4, 6, 7 y 8; el 5 no existe) y explica que el `name` puede llegar aunque el archivo no haya llegado |
+| Extensión | `strtolower(pathinfo(..., PATHINFO_EXTENSION))` + `in_array` | Igual: `pathinfo` + `strtolower` + `in_array` con una lista blanca |
+| Tamaño | `$_FILES['foto']['size'] > 2 * 1024 * 1024` | Igual (2 097 152 bytes), pero lo comprueba antes que la extensión |
+| Carpeta uploads | `is_dir()` y, si no existe, `mkdir()` | `is_dir()` + `mkdir($carpeta, 0755, true)`, explicando los permisos |
+| Guardar | `move_uploaded_file()` (en vez de `copy`) | `move_uploaded_file()` con un nombre único (`uniqid` o `random_bytes`) para no sobrescribir |
+| Seguridad extra | `getimagesize()` para comprobar que es una imagen real; limpiar el nombre | `finfo_file()` (tipo MIME real por los primeros bytes), `getimagesize()`, no fiarse de `['type']` y elegir la extensión según el MIME real |
+| Mensajes de error | La función devuelve `ok` + `mensaje` y el formulario lo muestra | `die()` en cada paso (corta la página). En el prompt 2, `match` para traducir los códigos a mensajes claros |
+| ¿Usa cosas no vistas? | `pathinfo`, `define` (fáciles de entender) | Sí: `match`, `finfo_open`/`finfo_file`, `random_bytes`/`bin2hex`, `uniqid`, `$_SERVER['REQUEST_METHOD']`, comparación estricta `!==` |
 
-> La segunda columna se rellena lanzando los mismos tres prompts en Copilot o Gemini.
+**Valoración.** Las dos IA siguen el mismo procedimiento y coinciden en lo básico (`UPLOAD_ERR_NO_FILE`,
+`UPLOAD_ERR_OK`, `pathinfo` + `in_array`, `2 * 1024 * 1024`, `is_dir`/`mkdir`, `move_uploaded_file`). Gemini
+explica mejor los códigos de error y va más lejos en seguridad (`finfo_file`, nombre aleatorio), pero:
+
+- usa `die()`, que deja al usuario en una página en blanco con el error en vez de volver al formulario;
+- mete funciones que no hemos visto (`match`, `finfo`, `random_bytes`);
+- con el nombre aleatorio se pierde el nombre original del archivo, que en esta práctica no importa pero
+  en otras sí.
+
+De Gemini me quedo con una idea que mi código no tenía: si dos imágenes se llaman igual, la segunda
+**sobrescribe** a la primera. Se podría evitar con un nombre único, por ejemplo añadiendo la fecha con
+`date("YmdHis")`, que sí hemos visto.
 
 ## 4. Procedimiento del punto 2 y juicio crítico
 
