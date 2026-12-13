@@ -51,10 +51,18 @@ function validarImagen($archivo)
     }
 
     /* 6. Guardar la imagen en uploads.
-       Limpiamos el nombre (solo letras, números, guion, punto) para evitar rutas raras. */
+       Limpiamos el nombre (solo letras, números, guion y guion bajo) para evitar rutas raras. */
     $base = pathinfo($archivo["name"], PATHINFO_FILENAME);
     $base = preg_replace("/[^a-zA-Z0-9_-]/", "_", $base);
-    $nombreFinal = $base . "." . $extension;
+    /* Añadimos la fecha y la hora (año, mes, día, hora, minuto, segundo) para que dos
+       imágenes con el mismo nombre no se sobrescriban: foto_20261214103015.jpg
+       Si en el mismo segundo ya existe, añadimos un contador: foto_20261214103015_2.jpg */
+    $nombreFinal = $base . "_" . date("YmdHis") . "." . $extension;
+    $contador = 2;
+    while (file_exists(CARPETA_SUBIDAS . $nombreFinal)) {
+        $nombreFinal = $base . "_" . date("YmdHis") . "_" . $contador . "." . $extension;
+        $contador = $contador + 1;
+    }
 
     if (move_uploaded_file($archivo["tmp_name"], CARPETA_SUBIDAS . $nombreFinal)) {
         return array("ok" => true, "mensaje" => "La imagen se ha subido con éxito.", "nombre" => $nombreFinal);

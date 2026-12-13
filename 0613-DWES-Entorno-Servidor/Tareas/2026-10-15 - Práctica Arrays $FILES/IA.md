@@ -47,8 +47,10 @@ explica mejor los códigos de error y va más lejos en seguridad (`finfo_file`, 
   en otras sí.
 
 De Gemini me quedo con una idea que mi código no tenía: si dos imágenes se llaman igual, la segunda
-**sobrescribe** a la primera. Se podría evitar con un nombre único, por ejemplo añadiendo la fecha con
-`date("YmdHis")`, que sí hemos visto.
+**sobrescribe** a la primera. Lo he corregido en `validar.php` con algo que sí hemos visto: al nombre se le
+añade la fecha y la hora con `date("YmdHis")` (`foto_20261214103015.jpg`) y, si aun así ya existe un archivo
+con ese nombre (dos subidas en el mismo segundo), un contador (`_2`, `_3`…) con `file_exists()` y un `while`.
+Así se conserva el nombre original y nunca se pisa una imagen anterior.
 
 ## 4. Procedimiento del punto 2 y juicio crítico
 
