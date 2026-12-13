@@ -23,4 +23,13 @@ Para posteriormente mostrar los datos en el php de su perfil de usuario:
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-10-26 - Práctica $_SESION/`, junto a los adjuntos._
+`sesion.php` crea la sesión con `session_start()` y guarda los datos del formulario en `$_SESSION`; `perfil.php` recupera la sesión y muestra los datos del usuario (y un contador de visitas guardado en la propia sesión); `cerrar.php` la destruye.
+
+| Archivo | Qué es |
+|---|---|
+| [sesion.php](2026-10-26%20-%20Pr%C3%A1ctica%20%24_SESION/sesion.php) | crea la sesión |
+| [perfil.php](2026-10-26%20-%20Pr%C3%A1ctica%20%24_SESION/perfil.php) | perfil de usuario |
+| [cerrar.php](2026-10-26%20-%20Pr%C3%A1ctica%20%24_SESION/cerrar.php) | cierra la sesión |
+| [estilos.css](2026-10-26%20-%20Pr%C3%A1ctica%20%24_SESION/estilos.css) | estilos |
+
+**Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/sesion.php`.

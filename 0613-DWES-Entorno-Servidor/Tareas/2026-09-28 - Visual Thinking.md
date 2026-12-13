@@ -19,4 +19,9 @@
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-09-28 - Visual Thinking/`, junto a los adjuntos._
+Lámina de Visual Thinking del tema 1: qué es un servidor web, cómo atiende una petición (red → resolución de direcciones → estático/dinámico → respuesta) y los tipos de servidores. Usa los elementos del manual: personaje, bocadillo, conectores, marcos, sombras, viñetas con iconos y espacio en blanco.
+
+| Archivo | Qué es |
+|---|---|
+| [visual_thinking.pdf](2026-09-28%20-%20Visual%20Thinking/visual_thinking.pdf) | lámina lista para entregar |
+| [visual_thinking.html](2026-09-28%20-%20Visual%20Thinking/visual_thinking.html) | fuente editable |

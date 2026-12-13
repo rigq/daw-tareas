@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Inscripción en cursos</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<form method="post" action="inscripcion.php">
+    <h1>Academia · Inscripción</h1>
+
+    <fieldset>
+        <legend>Datos personales</legend>
+        <label>Nombre <input type="text" name="nombre"></label>
+        <label>Apellidos <input type="text" name="apellidos"></label>
+        <label>Edad <input type="number" name="edad"></label>
+        <label>Email <input type="text" name="email"></label>
+    </fieldset>
+
+    <fieldset>
+        <legend>Curso (solo uno)</legend>
+        <label><input type="radio" name="curso" value="PHP"> PHP</label>
+        <label><input type="radio" name="curso" value="Java"> Java</label>
+        <label><input type="radio" name="curso" value="Python"> Python</label>
+        <label><input type="radio" name="curso" value="JavaScript"> JavaScript</label>
+    </fieldset>
+
+    <fieldset>
+        <legend>Modalidad</legend>
+        <label><input type="radio" name="modalidad" value="Presencial"> Presencial</label>
+        <label><input type="radio" name="modalidad" value="Online"> Online</label>
+    </fieldset>
+
+    <fieldset>
+        <legend>Conocimientos previos (al menos dos)</legend>
+        <!-- los corchetes [] hacen que PHP reciba un array en $_POST['conocimientos'] -->
+        <label><input type="checkbox" name="conocimientos[]" value="Programación"> Programación</label>
+        <label><input type="checkbox" name="conocimientos[]" value="HTML/CSS"> HTML/CSS</label>
+        <label><input type="checkbox" name="conocimientos[]" value="Bases de datos"> Bases de datos</label>
+        <label><input type="checkbox" name="conocimientos[]" value="Git"> Git</label>
+        <label><input type="checkbox" name="conocimientos[]" value="Linux"> Linux</label>
+    </fieldset>
+
+    <fieldset>
+        <legend>Horarios disponibles (al menos uno)</legend>
+        <label><input type="checkbox" name="horarios[]" value="Mañana"> Mañana</label>
+        <label><input type="checkbox" name="horarios[]" value="Tarde"> Tarde</label>
+        <label><input type="checkbox" name="horarios[]" value="Noche"> Noche</label>
+    </fieldset>
+
+    <input type="submit" value="Inscribirme">
+    <input type="reset" value="Borrar">
+</form>
+</body>
+</html>

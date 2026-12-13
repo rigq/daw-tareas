@@ -19,4 +19,10 @@
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-10-05 - Práctica Arrays II/`, junto a los adjuntos._
+Gestión de pedidos con un array multidimensional y funciones propias. Cada operación explica qué función se usa y por qué (`count`, `array_sum`, `array_search`, `in_array`, `array_push`, `array_unshift`, `array_pop`, `array_shift`, `sort`/`rsort`/`asort`, `implode`, `explode`).
+
+| Archivo | Qué es |
+|---|---|
+| [pedidos.php](2026-10-05%20-%20Pr%C3%A1ctica%20Arrays%20II/pedidos.php) | todo el programa |
+
+**Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/pedidos.php`.

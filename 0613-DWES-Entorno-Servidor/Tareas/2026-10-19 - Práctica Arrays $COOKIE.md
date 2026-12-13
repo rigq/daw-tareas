@@ -14,4 +14,10 @@ El objetivo del ejercicio, es que cuando la cookie se ha creado, aparece directa
 
 ## Mi solución
 
-_Guarda aquí (en esta misma carpeta o en una subcarpeta) tu código y notas._
+Al pulsar el botón se crea la cookie `email` (7 días) y se recarga la página; al volver, el email aparece directamente en la caja porque se lee `$_COOKIE['email']`. Incluye botón para borrar la cookie.
+
+| Archivo | Qué es |
+|---|---|
+| [cookie.php](2026-10-19%20-%20Pr%C3%A1ctica%20Arrays%20%24COOKIE/cookie.php) | formulario, creación y lectura de la cookie |
+
+**Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/cookie.php`.

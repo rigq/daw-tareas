@@ -19,4 +19,13 @@
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-11-05 - Práctica Trabajo con archivos/`, junto a los adjuntos._
+Formulario con lista desplegable de `septiembre.txt`, `octubre.txt` y `noviembre.txt` (en `C:\balance`, se crean solos si no existen), caja para el usuario y textarea. **Guardar** abre `guardar.php`, que escribe en el archivo (añadir o sobrescribir) con `fopen`/`fwrite` y muestra el contenido ya modificado leyéndolo con `fgets`.
+
+| Archivo | Qué es |
+|---|---|
+| [formulario.php](2026-11-05%20-%20Pr%C3%A1ctica%20Trabajo%20con%20archivos/formulario.php) | formulario |
+| [guardar.php](2026-11-05%20-%20Pr%C3%A1ctica%20Trabajo%20con%20archivos/guardar.php) | escribe y muestra el archivo |
+| [config.php](2026-11-05%20-%20Pr%C3%A1ctica%20Trabajo%20con%20archivos/config.php) | carpeta y archivos |
+| [estilos.css](2026-11-05%20-%20Pr%C3%A1ctica%20Trabajo%20con%20archivos/estilos.css) | estilos |
+
+**Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/formulario.php`.

@@ -19,4 +19,13 @@
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-10-27 - Práctica Select buscador/`, junto a los adjuntos._
+Tabla `profesores` (nombre, apellidos, DNI, teléfono, codprofesor) con 10 registros y buscador: eliges el campo, escribes parte del texto y al pulsar **Buscar** aparece la tabla con los registros que cumplen la condición (`LIKE`).
+
+| Archivo | Qué es |
+|---|---|
+| [profesores.sql](2026-10-27%20-%20Pr%C3%A1ctica%20Select%20buscador/profesores.sql) | tabla y 10 registros en `lunes26` |
+| [conexion.php](2026-10-27%20-%20Pr%C3%A1ctica%20Select%20buscador/conexion.php) | cadena de conexión |
+| [buscador.php](2026-10-27%20-%20Pr%C3%A1ctica%20Select%20buscador/buscador.php) | buscador |
+| [estilos.css](2026-10-27%20-%20Pr%C3%A1ctica%20Select%20buscador/estilos.css) | estilos |
+
+**Cómo probarlo:** Arranca también MySQL y carga el script SQL en phpMyAdmin (pestaña *Importar*) antes de probar. Después abre `http://localhost/<carpeta>/buscador.php`.

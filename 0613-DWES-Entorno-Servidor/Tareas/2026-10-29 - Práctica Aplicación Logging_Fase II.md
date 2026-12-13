@@ -21,4 +21,19 @@ Entregar el resto del proyecto.
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-10-29 - Práctica Aplicación Logging_Fase II/`, junto a los adjuntos._
+Proyecto completo: login con cookie «Recordar mi nombre» (7 días), sesión para proteger las páginas, bienvenida con contador de visitas, subida de prácticas con cookie del último archivo entregado (7 días; si no existe: «No has realizado entregas todavía») y `consultar.php`, que lista los archivos de `practicas/<usuario>/` con buscador por `$_GET`. Usuarios: `ana`/`1234`, `luis`/`abcd`, `sara`/`sara`.
+
+| Archivo | Qué es |
+|---|---|
+| [login.php](2026-10-29%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20II/login.php) | 1. acceso |
+| [validar.php](2026-10-29%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20II/validar.php) | 2. validación |
+| [bienvenida.php](2026-10-29%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20II/bienvenida.php) | 3. menú + contador |
+| [subirPractica.php](2026-10-29%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20II/subirPractica.php) | 4. formulario de entrega |
+| [guardarPractica.php](2026-10-29%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20II/guardarPractica.php) | 5. procesa la subida |
+| [consultar.php](2026-10-29%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20II/consultar.php) | 6. listado y buscador |
+| [perfil.php](2026-10-29%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20II/perfil.php) | datos de la sesión |
+| [logout.php](2026-10-29%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20II/logout.php) | cerrar sesión |
+| usuarios.php / seguridad.php / cabecera.php | comunes |
+| [practicas/](2026-10-29%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20II/practicas/) | carpeta de entregas |
+
+**Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/login.php`.

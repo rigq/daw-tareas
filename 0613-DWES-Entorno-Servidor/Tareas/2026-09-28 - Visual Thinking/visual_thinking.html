@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Visual Thinking · El servidor web</title>
+<style>
+    @page { size: A4 landscape; margin: 6mm; }
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { margin: 0; background: #fffdf6; }
+    svg { display: block; width: 100%; height: 196mm; }
+    text { font-family: "Segoe Print", "Comic Sans MS", cursive; fill: #222; }
+    .t { font-size: 15px; }
+    .p { font-size: 12.5px; }
+    .gr { font-size: 30px; font-weight: bold; }
+    .lin { fill: none; stroke: #222; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .fina { fill: none; stroke: #222; stroke-width: 1.6; stroke-linecap: round; }
+    .som { fill: #00000022; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1120 780" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="f" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+            <path d="M1,1 L10,6 L1,11" fill="none" stroke="#222" stroke-width="2"/>
+        </marker>
+    </defs>
+
+    <!-- TÍTULO con marco y sombra -->
+    <rect x="336" y="22" width="460" height="64" rx="14" class="som" transform="translate(6,6)"/>
+    <rect x="336" y="22" width="460" height="64" rx="14" style="fill:#ffd54a" class="lin"/>
+    <text x="566" y="66" text-anchor="middle" class="gr">¿Qué es un SERVIDOR web?</text>
+
+    <!-- definición -->
+    <text x="566" y="112" text-anchor="middle" class="t">Un conjunto de documentos y recursos expuestos en la red como un ÁRBOL…</text>
+    <text x="566" y="132" text-anchor="middle" class="t">…y, además, aplicaciones que GENERAN contenido dinámico (PHP, JSP, ASP…)</text>
+
+    <!-- ========== CLIENTE (personaje) ========== -->
+    <g transform="translate(70,190)">
+        <circle cx="60" cy="30" r="22" style="fill:#fff" class="lin"/>
+        <circle cx="52" cy="26" r="2.5" style="fill:#222"/><circle cx="68" cy="26" r="2.5" style="fill:#222"/>
+        <path d="M50,38 Q60,46 70,38" class="fina"/>
+        <path d="M60,52 L60,110 M60,70 L30,92 M60,70 L95,80 M60,110 L38,150 M60,110 L82,150" class="lin"/>
+        <!-- portátil -->
+        <rect x="92" y="62" width="62" height="40" rx="4" style="fill:#bfe3ff" class="lin"/>
+        <path d="M84,104 L162,104" class="lin"/>
+        <text x="123" y="88" text-anchor="middle" class="p">www</text>
+        <text x="80" y="185" text-anchor="middle" class="t">CLIENTE</text>
+        <text x="80" y="204" text-anchor="middle" class="p">(navegador)</text>
+    </g>
+
+    <!-- bocadillo -->
+    <path d="M110,150 C110,120 260,120 260,150 C260,178 160,180 150,178 L128,196 L134,176 C118,172 110,164 110,150 Z" style="fill:#fff" class="lin"/>
+    <text x="185" y="156" text-anchor="middle" class="p">¡Quiero la página!</text>
+
+    <!-- ========== PETICIÓN / RESPUESTA ========== -->
+    <path d="M250,265 C330,235 400,235 470,262" class="lin" marker-end="url(#f)"/>
+    <text x="360" y="212" text-anchor="middle" class="t">1. PETICIÓN (HTTP)</text>
+    <text x="360" y="230" text-anchor="middle" class="p">GET /index.php</text>
+
+    <path d="M470,340 C400,372 330,372 250,342" class="lin" marker-end="url(#f)"/>
+    <text x="360" y="392" text-anchor="middle" class="t">5. RESPUESTA</text>
+    <text x="360" y="410" text-anchor="middle" class="p">HTML listo para pintar</text>
+
+    <!-- ========== SERVIDOR (caja con módulos) ========== -->
+    <rect x="486" y="176" width="350" height="300" rx="16" class="som" transform="translate(7,7)"/>
+    <rect x="486" y="176" width="350" height="300" rx="16" style="fill:#e8f5e9" class="lin"/>
+    <text x="661" y="204" text-anchor="middle" class="t" font-weight="bold">SERVIDOR (Apache)</text>
+
+    <!-- módulos -->
+    <rect x="506" y="218" width="150" height="40" rx="8" style="fill:#fff" class="fina"/>
+    <text x="581" y="243" text-anchor="middle" class="p">Módulo de RED</text>
+
+    <rect x="506" y="280" width="310" height="70" rx="8" style="fill:#fff" class="fina"/>
+    <text x="661" y="300" text-anchor="middle" class="p">2. Resolución de direcciones</text>
+    <text x="520" y="320" class="p">① Hosting virtual (¿qué dominio?)</text>
+    <text x="520" y="338" class="p">② Direccionamiento · ③ Autenticación</text>
+
+    <rect x="506" y="372" width="150" height="44" rx="8" style="fill:#fff" class="fina"/>
+    <text x="581" y="392" text-anchor="middle" class="p">3a. ESTÁTICO</text>
+    <text x="581" y="408" text-anchor="middle" class="p">.html .jpg .css</text>
+
+    <rect x="666" y="372" width="150" height="44" rx="8" style="fill:#fff3e0" class="fina"/>
+    <text x="741" y="392" text-anchor="middle" class="p">3b. DINÁMICO</text>
+    <text x="741" y="408" text-anchor="middle" class="p">PHP ejecuta código</text>
+
+    <rect x="566" y="428" width="190" height="36" rx="8" style="fill:#fff" class="fina"/>
+    <text x="661" y="451" text-anchor="middle" class="p">4. Generación de respuesta</text>
+
+    <path d="M581,258 L581,280" class="fina" marker-end="url(#f)"/>
+    <path d="M600,350 L581,372" class="fina" marker-end="url(#f)"/>
+    <path d="M720,350 L741,372" class="fina" marker-end="url(#f)"/>
+    <path d="M581,416 L630,428" class="fina" marker-end="url(#f)"/>
+    <path d="M741,416 L700,428" class="fina" marker-end="url(#f)"/>
+
+    <!-- ========== BASE DE DATOS (cilindro) ========== -->
+    <g transform="translate(900,330)">
+        <ellipse cx="60" cy="14" rx="56" ry="14" style="fill:#fff" class="lin"/>
+        <path d="M4,14 L4,96 A56,14 0 0 0 116,96 L116,14" style="fill:#fff" class="lin"/>
+        <path d="M4,44 A56,14 0 0 0 116,44 M4,70 A56,14 0 0 0 116,70" class="fina"/>
+        <text x="60" y="128" text-anchor="middle" class="t">BASE DE DATOS</text>
+        <text x="60" y="146" text-anchor="middle" class="p">MySQL · SQL</text>
+    </g>
+    <path d="M816,395 C850,395 870,400 900,400" class="lin" marker-end="url(#f)"/>
+    <text x="858" y="384" text-anchor="middle" class="p">consulta</text>
+
+    <!-- engranaje PHP -->
+    <g transform="translate(960,215)">
+        <circle cx="0" cy="0" r="30" style="fill:#c5cae9" class="lin"/>
+        <circle cx="0" cy="0" r="10" style="fill:#fffdf6" class="fina"/>
+        <path d="M0,-42 L0,-30 M0,30 L0,42 M-42,0 L-30,0 M30,0 L42,0 M-30,-30 L-21,-21 M21,21 L30,30 M30,-30 L21,-21 M-21,21 L-30,30" class="lin"/>
+        <text x="0" y="68" text-anchor="middle" class="t">PHP</text>
+        <text x="0" y="86" text-anchor="middle" class="p">se ejecuta en el</text>
+        <text x="0" y="102" text-anchor="middle" class="p">SERVIDOR, no en el navegador</text>
+    </g>
+    <path d="M860,330 C880,300 905,285 925,270" class="fina" marker-end="url(#f)" stroke-dasharray="5 5"/>
+
+    <!-- ========== TIPOS DE SERVIDORES (viñetas con iconos) ========== -->
+    <rect x="40" y="520" width="1040" height="230" rx="18" style="fill:#fff" class="lin" stroke-dasharray="10 6"/>
+    <text x="70" y="552" class="t" font-weight="bold">TIPOS DE SERVIDORES</text>
+
+    <g class="p">
+        <!-- fila 1 -->
+        <rect x="70" y="572" width="30" height="24" rx="3" style="fill:#ffe0b2" class="fina"/><text x="110" y="590">Archivos (FTP, HTTP)</text>
+        <rect x="300" y="574" width="30" height="20" rx="3" style="fill:#e1bee7" class="fina"/><path d="M305,574 L305,566 L325,566 L325,574" class="fina"/><text x="340" y="590">Impresión (cola)</text>
+        <path d="M520,574 L550,574 L550,594 L520,594 Z M520,574 L535,586 L550,574" style="fill:#bbdefb" class="fina"/><text x="560" y="590">Correo (e-mail)</text>
+        <circle cx="775" cy="584" r="12" style="fill:#c8e6c9" class="fina"/><path d="M763,584 L787,584 M775,572 Q768,584 775,596 Q782,584 775,572" class="fina"/><text x="800" y="590">WEB (HTML, imágenes…)</text>
+
+        <!-- fila 2 -->
+        <path d="M72,624 L100,636 L72,648 Z" style="fill:#ffcdd2" class="fina"/><text x="110" y="642">Streaming (radio, vídeo)</text>
+        <rect x="300" y="624" width="30" height="24" rx="3" style="fill:#fff9c4" class="fina"/><path d="M300,636 L330,636" class="fina"/><text x="340" y="642">Proxy (cortafuegos)</text>
+        <circle cx="530" cy="630" r="7" style="fill:#d7ccc8" class="fina"/><path d="M526,636 L522,650 L538,650 L534,636" class="fina"/><text x="560" y="642">Autenticación (RADIUS)</text>
+        <ellipse cx="775" cy="628" rx="13" ry="5" style="fill:#b2dfdb" class="fina"/><path d="M762,628 L762,644 A13,5 0 0 0 788,644 L788,628" class="fina"/><text x="800" y="642">Base de datos (SQL)</text>
+
+        <!-- fila 3 -->
+        <path d="M70,690 L100,690 M85,675 L85,705" class="lin"/><text x="110" y="694">Reserva (standby)</text>
+        <path d="M300,700 L310,680 L320,692 L332,676" class="fina"/><text x="340" y="694">Monitorización (SNMP)</text>
+        <rect x="522" y="678" width="26" height="26" rx="13" style="fill:#f0f4c3" class="fina"/><text x="527" y="696" class="p">IP</text><text x="560" y="694">Red: DHCP, DNS</text>
+        <rect x="762" y="678" width="26" height="26" rx="4" style="fill:#ffccbc" class="fina"/><text x="768" y="697">{ }</text><text x="800" y="694">Aplicaciones (lógica)</text>
+    </g>
+
+    <!-- nota final -->
+    <text x="560" y="738" text-anchor="middle" class="p">Estático = el archivo tal cual · Dinámico = el servidor lo FABRICA en cada petición (CGI → PHP, JSP, ASP)</text>
+</svg>
+</body>
+</html>

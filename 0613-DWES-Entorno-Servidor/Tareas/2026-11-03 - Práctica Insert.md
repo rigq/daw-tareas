@@ -19,4 +19,13 @@
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-11-03 - Práctica Insert/`, junto a los adjuntos._
+Formulario «Nuevo contacto» (nombre, email, teléfono) que inserta en la tabla `contactos` de `lunes26`, muestra «Registro insertado correctamente.» y debajo la tabla con todos los registros.
+
+| Archivo | Qué es |
+|---|---|
+| [contactos.sql](2026-11-03%20-%20Pr%C3%A1ctica%20Insert/contactos.sql) | tabla contactos |
+| [conexion.php](2026-11-03%20-%20Pr%C3%A1ctica%20Insert/conexion.php) | cadena de conexión |
+| [insertar.php](2026-11-03%20-%20Pr%C3%A1ctica%20Insert/insertar.php) | formulario + INSERT + SELECT |
+| [estilos.css](2026-11-03%20-%20Pr%C3%A1ctica%20Insert/estilos.css) | estilos |
+
+**Cómo probarlo:** Arranca también MySQL y carga el script SQL en phpMyAdmin (pestaña *Importar*) antes de probar. Después abre `http://localhost/<carpeta>/insertar.php`.

@@ -75,4 +75,17 @@ echo("<br>".$archivo);
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-10-15 - Práctica Arrays $FILES/`, junto a los adjuntos._
+Formulario que sube la imagen de cabecera con todas las validaciones de `$_FILES` (archivo elegido, sin error, jpg/jpeg/png/gif, ≤ 2 MB, carpeta uploads) y, tras **Enviar**, activa **Ver plantilla**, que recibe la imagen y los textos de los botones por `$_GET`. El Lorem está en `lorem.txt` y se carga con `include`; la validación con `require`.
+
+| Archivo | Qué es |
+|---|---|
+| [index.php](2026-10-15%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES/index.php) | formulario |
+| [validar.php](2026-10-15%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES/validar.php) | función `validarImagen()` |
+| [plantilla.php](2026-10-15%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES/plantilla.php) | maquetación final |
+| [lorem.txt](2026-10-15%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES/lorem.txt) | texto del cuerpo |
+| [uploads/](2026-10-15%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES/uploads/) | imágenes subidas |
+| [IA.md](2026-10-15%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES/IA.md) | puntos 3 y 4: prompts, tabla comparativa y juicio crítico |
+
+**Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/index.php`.
+
+> Falta: rellenar en `IA.md` la columna de la segunda IA.

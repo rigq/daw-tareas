@@ -1,0 +1,12 @@
+body { font-family: Arial, sans-serif; background: #f2f4f7; margin: 0; padding: 30px; }
+form, .ficha { max-width: 620px; margin: auto; background: #fff; padding: 20px 28px; border-radius: 8px; box-shadow: 0 2px 8px #0002; }
+h1 { font-size: 22px; }
+fieldset { border: 1px solid #ccd; border-radius: 6px; margin-bottom: 14px; }
+legend { font-weight: bold; color: #345; }
+fieldset label { display: inline-block; margin: 4px 14px 4px 0; }
+input[type=submit], input[type=reset] { padding: 8px 18px; margin-right: 8px; }
+pre { background: #222; color: #9f9; padding: 12px; border-radius: 6px; }
+.error { color: #b00; }
+.ok { color: #070; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border: 1px solid #bbb; padding: 4px 8px; text-align: left; }

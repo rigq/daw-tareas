@@ -19,4 +19,15 @@
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-10-19 - Práctica Arrays $FILES II/`, junto a los adjuntos._
+La imagen se copia con `copy()` en la carpeta `img` de la raíz del servidor (`C:\xampp\htdocs\img`, se crea si no existe). Dos plantillas distintas que montan la página con `include`/`require` de `cabecera.html`, `menu.html` y `cuerpo.html`, y que se adaptan a móvil y a PC con media queries.
+
+| Archivo | Qué es |
+|---|---|
+| [index.php](2026-10-19%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES%20II/index.php) | formulario y copia a img |
+| [plantilla1.php](2026-10-19%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES%20II/plantilla1.php) | plantilla clásica (gris) |
+| [plantilla2.php](2026-10-19%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES%20II/plantilla2.php) | plantilla oscura con menú lateral |
+| [cabecera.html](2026-10-19%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES%20II/cabecera.html) | bloque de cabecera |
+| [menu.html](2026-10-19%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES%20II/menu.html) | bloque de menú |
+| [cuerpo.html](2026-10-19%20-%20Pr%C3%A1ctica%20Arrays%20%24FILES%20II/cuerpo.html) | bloque de contenido |
+
+**Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/index.php`. Para ver la versión móvil, estrecha la ventana o usa F12 → modo dispositivo.

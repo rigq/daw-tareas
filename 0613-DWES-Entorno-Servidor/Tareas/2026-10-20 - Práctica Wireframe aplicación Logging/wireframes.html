@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Wireframes · Aplicación de entrega de prácticas</title>
+<style>
+    @page { size: A4 landscape; margin: 12mm; }
+    * { box-sizing: border-box; }
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-family: Arial, sans-serif; color: #333; margin: 0; }
+    .hoja { page-break-after: always; padding: 6px 4px; }
+    .hoja:last-child { page-break-after: auto; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    h2 { font-size: 18px; margin: 0 0 2px; }
+    .sub { color: #777; margin: 0 0 12px; font-size: 13px; }
+    .fila { display: flex; gap: 22px; align-items: flex-start; }
+    .nota { flex: 0 0 300px; font-size: 12.5px; line-height: 1.45; }
+    .nota ol, .nota ul { padding-left: 18px; margin: 6px 0; }
+    .num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #333; color: #fff;
+           font-size: 11px; text-align: center; line-height: 18px; margin-right: 4px; }
+
+    /* navegador */
+    .nav { flex: 1; border: 2px solid #555; border-radius: 6px; overflow: hidden; background: #fff; }
+    .nav .top { background: #e4e4e4; padding: 6px 10px; display: flex; gap: 6px; align-items: center; border-bottom: 1px solid #999; }
+    .nav .top i { width: 10px; height: 10px; border-radius: 50%; background: #aaa; display: inline-block; }
+    .nav .url { flex: 1; background: #fff; border: 1px solid #aaa; border-radius: 3px; font-size: 11px; padding: 2px 8px; color: #666; }
+    .lienzo { height: 330px; background: #fafafa; position: relative; }
+
+    /* piezas del wireframe */
+    .barra { background: #bbb; height: 34px; display: flex; justify-content: space-between; align-items: center; padding: 0 14px; font-size: 12px; font-weight: bold; }
+    .caja { border: 2px solid #888; background: #fff; border-radius: 4px; padding: 14px; }
+    .centro { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 300px; }
+    .t { font-weight: bold; text-align: center; margin-bottom: 4px; }
+    .g { color: #888; font-size: 11px; text-align: center; margin-bottom: 10px; }
+    .input { border: 1.5px solid #999; height: 24px; margin: 6px 0; font-size: 11px; color: #999; padding: 4px 6px; background: #fff; }
+    .area { height: 50px; }
+    .btn { background: #666; color: #fff; text-align: center; font-size: 12px; padding: 6px; margin-top: 8px; border-radius: 3px; }
+    .btn.peq { display: inline-block; padding: 3px 10px; margin: 0; font-size: 10px; }
+    .chk { font-size: 11px; margin: 8px 0; }
+    .chk:before { content: ""; display: inline-block; width: 10px; height: 10px; border: 1.5px solid #666; margin-right: 6px; vertical-align: -1px; }
+    .aviso { background: #ddd; font-size: 11px; padding: 5px 8px; margin-bottom: 8px; border-left: 4px solid #666; }
+    .tarjetas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .tarjetas div { border: 2px solid #888; height: 60px; padding: 8px; font-size: 12px; font-weight: bold; background: #fff; }
+    .tarjetas span { display: block; font-weight: normal; color: #888; font-size: 11px; }
+    .pad { padding: 16px 26px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; background: #fff; }
+    th, td { border: 1px solid #aaa; padding: 5px; text-align: left; }
+    th { background: #ddd; }
+    .flujo { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 30px; }
+    .flujo div.p { border: 2px solid #555; padding: 12px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; text-align: center; min-width: 120px; }
+    .flujo div.p small { display: block; font-weight: normal; color: #777; font-size: 11px; margin-top: 3px; }
+    .flujo .f { font-size: 22px; color: #555; }
+    .leyenda { margin-top: 26px; font-size: 13px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA / MAPA -->
+<section class="hoja">
+    <h1>Wireframes · Aplicación de entrega de prácticas</h1>
+    <p class="sub">Práctica $_COOKIE · Desarrollo web en entorno servidor · Mapa de navegación</p>
+    <div class="flujo">
+        <div class="p">login.php<small>formulario de acceso</small></div><span class="f">→</span>
+        <div class="p">validar.php<small>comprueba y redirige</small></div><span class="f">→</span>
+        <div class="p">bienvenida.php<small>menú + contador</small></div><span class="f">→</span>
+        <div class="p">subirPractica.php<small>datos + archivo</small></div><span class="f">→</span>
+        <div class="p">guardarPractica.php<small>procesa y muestra</small></div>
+    </div>
+    <div class="flujo">
+        <div class="p">bienvenida.php</div><span class="f">→</span>
+        <div class="p">consultar.php<small>listado y buscador ($_GET)</small></div>
+    </div>
+    <div class="leyenda">
+        <b>Arrays del sistema que intervienen</b>
+        <ul>
+            <li><b>$_POST</b>: usuario y contraseña (login → validar) y datos de la práctica (subir → guardar).</li>
+            <li><b>$_FILES</b>: archivo de la práctica en guardarPractica.php.</li>
+            <li><b>$_COOKIE</b>: «Recordar mi nombre» (7 días, se crea en validar.php), contador de visitas en bienvenida.php y último archivo entregado (7 días).</li>
+            <li><b>$_GET</b>: mensajes de error en la URL de login.php y texto del buscador en consultar.php.</li>
+            <li><b>$_SESSION</b>: usuario conectado, para proteger las páginas privadas.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 1 LOGIN -->
+<section class="hoja">
+    <h2>1. login.php</h2>
+    <p class="sub">Formulario de acceso</p>
+    <div class="fila">
+        <div class="nav">
+            <div class="top"><i></i><i></i><i></i><span class="url">proyecto/login.php</span></div>
+            <div class="lienzo">
+                <div class="caja centro">
+                    <div class="t">Acceso al sistema <span class="num">1</span></div>
+                    <div class="g">Introduce tus credenciales para continuar</div>
+                    <div class="aviso">Usuario o contraseña incorrectos <span class="num">2</span></div>
+                    <div class="input">Usuario: ana <span class="num">3</span></div>
+                    <div class="input">Contraseña: ••••••</div>
+                    <div class="chk">Recordar mi nombre durante 7 días <span class="num">4</span></div>
+                    <div class="btn">Iniciar sesión</div>
+                </div>
+            </div>
+        </div>
+        <div class="nota">
+            <ol>
+                <li>Tarjeta centrada con título y subtítulo.</li>
+                <li>Mensaje de error: solo aparece si validar.php redirige con <code>?error=…</code> ($_GET).</li>
+                <li>Si existe la cookie <code>recordarNombre</code>, la caja «Usuario» aparece ya rellena.</li>
+                <li>Casilla «Recordar mi nombre». El formulario se envía por <b>POST</b> a validar.php.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- 2 VALIDAR -->
+<section class="hoja">
+    <h2>2. validar.php</h2>
+    <p class="sub">Comprueba las credenciales y gestiona la redirección (no tiene interfaz propia)</p>
+    <div class="fila">
+        <div class="nav">
+            <div class="top"><i></i><i></i><i></i><span class="url">proyecto/validar.php</span></div>
+            <div class="lienzo pad">
+                <div class="flujo" style="margin-top:10px">
+                    <div class="p">$_POST<small>usuario + contraseña</small></div><span class="f">→</span>
+                    <div class="p">¿Vacíos?<small>sí → login.php?error=vacio</small></div><span class="f">→</span>
+                    <div class="p">¿Correctos?<small>no → login.php?error=datos</small></div>
+                </div>
+                <div class="flujo">
+                    <span class="f">↓ sí</span>
+                </div>
+                <div class="flujo" style="margin-top:6px">
+                    <div class="p">¿Recordar marcado?<small>sí → setcookie 7 días<br>no → borrar cookie</small></div><span class="f">→</span>
+                    <div class="p">Crear $_SESSION<small>usuario, nombre…</small></div><span class="f">→</span>
+                    <div class="p">header(Location)<small>bienvenida.php</small></div>
+                </div>
+            </div>
+        </div>
+        <div class="nota">
+            <ul>
+                <li>Página «invisible»: solo procesa y redirige con <code>header("Location: …")</code>.</li>
+                <li>Aquí se crea la cookie <b>recordarNombre</b> con <code>time() + 7*24*60*60</code>.</li>
+                <li><code>setcookie()</code> y <code>header()</code> deben ir antes de cualquier HTML.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- 3 BIENVENIDA -->
+<section class="hoja">
+    <h2>3. bienvenida.php</h2>
+    <p class="sub">Menú principal de la aplicación</p>
+    <div class="fila">
+        <div class="nav">
+            <div class="top"><i></i><i></i><i></i><span class="url">proyecto/bienvenida.php</span></div>
+            <div class="lienzo">
+                <div class="barra"><span>Mi Proyecto <span class="num">1</span></span><span>Hola, Ana · Cerrar sesión</span></div>
+                <div class="pad">
+                    <div class="t" style="text-align:left">Bienvenida, Ana</div>
+                    <div class="aviso">Has visitado esta página 5 veces <span class="num">2</span></div>
+                    <div class="tarjetas">
+                        <div>Subir práctica <span class="num">3</span><span>Entrega un archivo nuevo</span></div>
+                        <div>Mis prácticas<span>Consulta lo que has entregado</span></div>
+                        <div>Mi perfil<span>Datos de tu sesión</span></div>
+                        <div>Cerrar sesión<span>Salir de la aplicación</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nota">
+            <ol>
+                <li>Barra superior común (se incluye en todas las páginas privadas): nombre del usuario y «Cerrar sesión».</li>
+                <li><b>Contador de visitas</b>: cookie <code>visitas_usuario</code> que se incrementa en cada carga.</li>
+                <li>Menú en tarjetas: enlaces a subirPractica.php, consultar.php, perfil y logout.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- 4 SUBIR -->
+<section class="hoja">
+    <h2>4. subirPractica.php</h2>
+    <p class="sub">Formulario para introducir los datos y seleccionar un archivo</p>
+    <div class="fila">
+        <div class="nav">
+            <div class="top"><i></i><i></i><i></i><span class="url">proyecto/subirPractica.php</span></div>
+            <div class="lienzo">
+                <div class="barra"><span>Mi Proyecto</span><span>Hola, Ana · Cerrar sesión</span></div>
+                <div class="pad">
+                    <div class="t" style="text-align:left">Subir práctica</div>
+                    <div class="aviso">Último archivo entregado: proyecto_web.zip <span class="num">1</span></div>
+                    <div class="input">Título de la práctica</div>
+                    <div class="input">Módulo ▾</div>
+                    <div class="input area">Comentario</div>
+                    <div class="input">[Seleccionar archivo] Ningún archivo seleccionado <span class="num">2</span></div>
+                    <div class="btn" style="width:120px">Entregar</div>
+                </div>
+            </div>
+        </div>
+        <div class="nota">
+            <ol>
+                <li>Mensaje leído de la cookie <code>ultimaPractica_usuario</code>. Si no existe:
+                    «No has realizado entregas todavía».</li>
+                <li>Campo de archivo. El formulario usa <code>method="post"</code> y
+                    <code>enctype="multipart/form-data"</code> para que llegue <b>$_FILES</b>.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- 5 GUARDAR -->
+<section class="hoja">
+    <h2>5. guardarPractica.php</h2>
+    <p class="sub">Procesa la subida y muestra el resultado</p>
+    <div class="fila">
+        <div class="nav">
+            <div class="top"><i></i><i></i><i></i><span class="url">proyecto/guardarPractica.php</span></div>
+            <div class="lienzo">
+                <div class="barra"><span>Mi Proyecto</span><span>Hola, Ana · Cerrar sesión</span></div>
+                <div class="pad">
+                    <div class="t" style="text-align:left">✔ Práctica entregada correctamente <span class="num">1</span></div>
+                    <table>
+                        <tr><th>Título</th><td>Proyecto Web</td></tr>
+                        <tr><th>Módulo</th><td>Desarrollo web en entorno servidor</td></tr>
+                        <tr><th>Archivo guardado</th><td>Proyecto_Web.zip</td></tr>
+                        <tr><th>Tamaño</th><td>245 KB</td></tr>
+                        <tr><th>Fecha</th><td>15/10/2026 10:24</td></tr>
+                    </table>
+                    <p style="font-size:11px">Subir otra práctica · Ver mis prácticas · Menú <span class="num">2</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="nota">
+            <ol>
+                <li>Si hay errores (sin archivo, tipo no permitido, más de 5 MB) se muestra la lista de errores en su lugar.</li>
+                <li>Enlaces de vuelta. Al guardar correctamente se crea la cookie del último archivo (7 días).</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- 6 CONSULTAR -->
+<section class="hoja">
+    <h2>6. consultar.php</h2>
+    <p class="sub">Listado de prácticas del usuario</p>
+    <div class="fila">
+        <div class="nav">
+            <div class="top"><i></i><i></i><i></i><span class="url">proyecto/consultar.php?buscar=web</span></div>
+            <div class="lienzo">
+                <div class="barra"><span>Mi Proyecto</span><span>Hola, Ana · Cerrar sesión</span></div>
+                <div class="pad">
+                    <div class="t" style="text-align:left">Mis prácticas</div>
+                    <div style="display:flex;gap:8px"><div class="input" style="flex:1;margin:0">Buscar por título... <span class="num">1</span></div><div class="btn" style="margin:0;width:80px">Buscar</div></div>
+                    <br>
+                    <table>
+                        <tr><th>Título</th><th>Fecha subida</th><th>Archivo</th><th>Acciones <span class="num">2</span></th></tr>
+                        <tr><td>Proyecto Web</td><td>15/10/2026</td><td>Proyecto_Web.zip</td><td><span class="btn peq">Ver</span></td></tr>
+                        <tr><td>Aplicación Móvil</td><td>05/10/2026</td><td>Aplicacion_Movil.zip</td><td><span class="btn peq">Ver</span></td></tr>
+                        <tr><td>Base de Datos</td><td>28/09/2026</td><td>Base_de_Datos.zip</td><td><span class="btn peq">Ver</span></td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="nota">
+            <ol>
+                <li>Buscador con <code>method="get"</code>: el texto viaja en la URL y se lee con <b>$_GET['buscar']</b>.</li>
+                <li>La tabla se genera leyendo la carpeta <code>practicas/usuario/</code> (creada previamente) con <code>scandir()</code>. «Ver» abre el archivo.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

@@ -16,4 +16,12 @@ Bienvenido root, y si la conexión se ha establecido o no
 
 ## Mi solución
 
-_Guarda aquí (en esta misma carpeta o en una subcarpeta) tu código y notas._
+Formulario de login a MySQL (servidor, usuario `root`, contraseña y base de datos). `conectar.php` muestra «Bienvenido root» y si la conexión se ha establecido o no (con el motivo del error).
+
+| Archivo | Qué es |
+|---|---|
+| [login.php](2026-10-26%20-%20Dise%C3%B1o%20formulario%20conexi%C3%B3n/login.php) | formulario |
+| [conectar.php](2026-10-26%20-%20Dise%C3%B1o%20formulario%20conexi%C3%B3n/conectar.php) | conexión y resultado |
+| [estilos.css](2026-10-26%20-%20Dise%C3%B1o%20formulario%20conexi%C3%B3n/estilos.css) | estilos |
+
+**Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/login.php` (con MySQL arrancado).

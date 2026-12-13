@@ -21,4 +21,9 @@ Se debe crear la cookie al pulsar el botón, y cuando se recarga la página que 
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-10-20 - Práctica Wireframe aplicación Logging/`, junto a los adjuntos._
+Wireframe en PDF de la aplicación: mapa de navegación y una página por pantalla (login, validar, bienvenida, subirPractica, guardarPractica y consultar), con anotaciones numeradas de qué array del sistema interviene en cada una.
+
+| Archivo | Qué es |
+|---|---|
+| [wireframes.pdf](2026-10-20%20-%20Pr%C3%A1ctica%20Wireframe%20aplicaci%C3%B3n%20Logging/wireframes.pdf) | wireframe para entregar |
+| [wireframes.html](2026-10-20%20-%20Pr%C3%A1ctica%20Wireframe%20aplicaci%C3%B3n%20Logging/wireframes.html) | fuente editable |

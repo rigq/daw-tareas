@@ -19,4 +19,13 @@
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-10-29 - Práctica Select buscador II/`, junto a los adjuntos._
+Tabla `curso` (codigocurso, nombre, horas, codigoprofesor) con 5 cursos, relacionada 1:1 con `profesores`: `codigoprofesor` es clave ajena y `UNIQUE` (un curso → un profesor y un profesor → un curso). `buscarcurso.php` reproduce el formulario del enunciado: búsqueda por curso y profesor y las tres opciones (todos los cursos, cursos con profesores con `INNER JOIN`, buscar un curso y su profesor).
+
+| Archivo | Qué es |
+|---|---|
+| [cursos.sql](2026-10-29%20-%20Pr%C3%A1ctica%20Select%20buscador%20II/cursos.sql) | crea profesores si no existe y la tabla curso |
+| [conexion.php](2026-10-29%20-%20Pr%C3%A1ctica%20Select%20buscador%20II/conexion.php) | cadena de conexión |
+| [buscarcurso.php](2026-10-29%20-%20Pr%C3%A1ctica%20Select%20buscador%20II/buscarcurso.php) | buscador |
+| [estilos.css](2026-10-29%20-%20Pr%C3%A1ctica%20Select%20buscador%20II/estilos.css) | estilos |
+
+**Cómo probarlo:** Arranca también MySQL y carga el script SQL en phpMyAdmin (pestaña *Importar*) antes de probar. Después abre `http://localhost/<carpeta>/buscarcurso.php`.

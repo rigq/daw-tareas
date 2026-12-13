@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; background: #eef1f6; padding: 50px; margin: 0; }
+.tarjeta { max-width: 380px; margin: auto; background: #fff; padding: 24px 30px; border-radius: 10px; box-shadow: 0 2px 10px #0002; }
+h1 { font-size: 22px; }
+label { display: block; margin-bottom: 12px; }
+input[type=text], input[type=password] { display: block; width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+input[type=submit] { width: 100%; padding: 10px; background: #2463c7; color: #fff; border: 0; border-radius: 6px; }
+.ok { color: #157a2c; font-weight: bold; } .error { color: #b00020; font-weight: bold; }

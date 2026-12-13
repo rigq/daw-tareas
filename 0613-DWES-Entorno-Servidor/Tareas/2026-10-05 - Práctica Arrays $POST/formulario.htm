@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Minicurriculum</title>
+    <style>
+        body { font-family: "Times New Roman", serif; font-size: 18px; margin: 30px; }
+        label { margin-right: 6px; }
+        textarea { vertical-align: bottom; }
+    </style>
+</head>
+<body>
+<form method="post" action="resultado.php">
+    <h2>Minicurriculum</h2>
+
+    <label>Nombres:</label><input type="text" name="nombre" size="15" required>
+    <label>Apellidos:</label><input type="text" name="apellidos" size="15" required>
+    <label>Edad:</label><input type="text" name="edad" size="3" required>
+    <br><br>
+
+    <label>Domicilio:</label>
+    <textarea name="domicilio" rows="4" cols="40"></textarea>
+    <br><br>
+
+    <label>Que salario deseas ganar?</label>
+    <select name="salario">
+        <option value="muybajo">Menos de $500</option>
+        <option value="menos1000" selected>Menos de $1000</option>
+        <option value="mas1000">Entre $1000 y $3000</option>
+        <option value="extremo">Más de $3000</option>
+    </select>
+    <br><br>
+
+    <label>Como consideras tu desempeño?</label><br><br>
+    <input type="radio" name="desempeno" value="pesimo" id="d1"><label for="d1">Pésimo</label><br>
+    <input type="radio" name="desempeno" value="regular" id="d2"><label for="d2">Regular</label><br>
+    <input type="radio" name="desempeno" value="excelente" id="d3"><label for="d3">Excelente</label><br>
+    <br>
+
+    <input type="submit" value="Presione cuando este listo(a)">
+    <input type="reset" value="Borra todo">
+</form>
+</body>
+</html>

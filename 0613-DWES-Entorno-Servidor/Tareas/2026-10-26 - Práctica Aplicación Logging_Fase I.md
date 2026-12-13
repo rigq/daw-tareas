@@ -21,4 +21,17 @@ Se debe crear la cookie al pulsar el botón, y cuando se recarga la página que 
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-10-26 - Práctica Aplicación Logging_Fase I/`, junto a los adjuntos._
+Los tres primeros archivos: `login.php` (formulario; rellena el usuario si existe la cookie), `validar.php` (comprueba credenciales, crea la cookie «Recordar mi nombre» de 7 días y la sesión, y redirige) y `bienvenida.php` (menú principal con contador de visitas en cookie). Usuarios de prueba: `ana`/`1234`, `luis`/`abcd`, `sara`/`sara`.
+
+| Archivo | Qué es |
+|---|---|
+| [login.php](2026-10-26%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20I/login.php) | 1. acceso |
+| [validar.php](2026-10-26%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20I/validar.php) | 2. validación y redirección |
+| [bienvenida.php](2026-10-26%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20I/bienvenida.php) | 3. menú + contador |
+| [usuarios.php](2026-10-26%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20I/usuarios.php) | array de usuarios |
+| [seguridad.php](2026-10-26%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20I/seguridad.php) | protege las páginas privadas |
+| [cabecera.php](2026-10-26%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20I/cabecera.php) | barra superior |
+| [logout.php](2026-10-26%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20I/logout.php) | cerrar sesión |
+| [estilos.css](2026-10-26%20-%20Pr%C3%A1ctica%20Aplicaci%C3%B3n%20Logging_Fase%20I/estilos.css) | estilos |
+
+**Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/login.php`.

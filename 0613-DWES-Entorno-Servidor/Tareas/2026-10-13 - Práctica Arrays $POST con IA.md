@@ -19,4 +19,15 @@
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-10-13 - Práctica Arrays $POST con IA/`, junto a los adjuntos._
+Mejora elegida: **estadísticas de cursos** (alumnos y % por curso, edad media/mín./máx., curso más demandado con empates, modalidad y conocimientos más frecuentes) + fecha de inscripción.
+
+| Archivo | Qué es |
+|---|---|
+| [formulario.html](2026-10-13%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20con%20IA/formulario.html) | formulario |
+| [inscripcion.php](2026-10-13%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20con%20IA/inscripcion.php) | inscripción + estadísticas |
+| [estilos.css](2026-10-13%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20con%20IA/estilos.css) | estilos |
+| [IA.md](2026-10-13%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20con%20IA/IA.md) | prompts, análisis crítico y respuestas a las preguntas |
+
+**Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/formulario.html`.
+
+> Falta: rellenar en `IA.md` la columna de la segunda IA.

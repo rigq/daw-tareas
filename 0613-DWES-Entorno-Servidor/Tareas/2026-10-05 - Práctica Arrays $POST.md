@@ -19,4 +19,11 @@
 
 ## Mi solución
 
-_Guarda tu código y notas en la carpeta `2026-10-05 - Práctica Arrays $POST/`, junto a los adjuntos._
+Minicurriculum: formulario con textbox, textarea, listbox y radio buttons. `resultado.php` acepta *menos de 1000 + regular* y *más de 1000 + excelente*; rechaza sueldo muy bajo, sueldo extremo, desempeño pésimo y el resto de combinaciones.
+
+| Archivo | Qué es |
+|---|---|
+| [formulario.htm](2026-10-05%20-%20Pr%C3%A1ctica%20Arrays%20%24POST/formulario.htm) | formulario |
+| [resultado.php](2026-10-05%20-%20Pr%C3%A1ctica%20Arrays%20%24POST/resultado.php) | recibe `$_POST` y decide |
+
+**Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/formulario.htm`.
