@@ -26,8 +26,6 @@ Inscripción de alumnos: checkboxes que llegan como array (`conocimientos[]`, `h
 | [formulario.html](2026-10-06%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20II/formulario.html) | formulario |
 | [inscripcion.php](2026-10-06%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20II/inscripcion.php) | procesa y muestra la ficha |
 | [estilos.css](2026-10-06%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20II/estilos.css) | estilos |
-| [IA.md](2026-10-06%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20II/IA.md) | punto 10: prompts y comparativa de IA |
+| [IA.md](2026-10-06%20-%20Pr%C3%A1ctica%20Arrays%20%24POST%20II/IA.md) | punto 10: prompts y comparativa Claude / Gemini |
 
 **Cómo probarlo:** Copia la carpeta en `C:\xampp\htdocs\`, arranca Apache desde el panel de XAMPP y abre `http://localhost/<carpeta>/formulario.html`.
-
-> Falta: rellenar en `IA.md` la columna de la segunda IA (Copilot o Gemini) lanzando los mismos prompts.
