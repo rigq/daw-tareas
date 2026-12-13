@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP para el test</title>
+<meta name="claude:search" content="Apuntes visuales de PHP para un examen tipo test de desarrollo web en entorno servidor, organizados por RA1, RA2 y RA3. Incluye el recorrido de una petición al servidor, tipos de servidores, sintaxis de PHP con trampas de qué muestra el código, bucles, arrays y tarjetas de repaso que se destapan al pulsar. Estilo chuleta de estudio en morado PHP.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5fb,#13142a);--ink:light-dark(#17182b,#ecedf8);--mut:light-dark(#555875,#a9abc9);--card:light-dark(#ffffff,#1d1f3a);--line:light-dark(#dcdcef,#2f3257);--php:#4f5b93;--php2:#777bb4;--acc:light-dark(#d9480f,#ff8a4c);--ok:light-dark(#1e7a4c,#5fd39b);--bad:light-dark(#c0262d,#ff7b7f);--code:light-dark(#eeeef9,#10112a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:18px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px 14px;border-radius:10px;overflow-x:auto;margin:.4em 0;line-height:1.45}
+.hero{background:var(--php);color:#fff}
+.hero p{color:#e4e6fb;max-width:62ch}
+.hero code{background:#3b4675;color:#fff}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+nav a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px;counter-reset:f}
+.flow div{background:#fff;color:#1c2150;border-radius:12px;padding:14px;position:relative}
+.flow b{display:block;font-family:"Space Grotesk";font-size:19px}
+.flow small{color:#4a5185;font-size:14px}
+.flow .php{background:#c9ccf2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card p{margin:.3em 0}
+.mut{color:var(--mut);font-size:15px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:.4em 0}
+.steps span{background:var(--php);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}
+.steps i{font-style:normal;color:var(--mut)}
+.bar{display:grid;grid-template-columns:5.5em 1fr;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bar div{height:26px;border-radius:6px;display:flex;overflow:hidden}
+.bar .you{background:var(--php2)}.bar .them{background:var(--line)}
+.bar .you,.bar .them{display:flex;align-items:center;padding-left:6px;color:#fff;font-size:13px;white-space:nowrap}
+.bar .them{color:var(--mut)}
+.out{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.out:first-of-type{border-top:0}
+.out code{background:none;padding:0}
+.out b{font-family:"JetBrains Mono";color:var(--acc);font-size:15px;text-align:right}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:.6em 0}
+.vs div{padding:10px 12px;font-size:15px}
+.vs div:first-child{border-right:1px solid var(--line)}
+.vs b{display:block;font-family:"Space Grotesk"}
+.ra{display:inline-block;background:var(--acc);color:#fff;font:700 13px Inter;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+summary{cursor:pointer;padding:12px 14px;min-height:44px;font-weight:600}
+details>div{padding:0 14px 12px}
+details[open] summary{color:var(--acc)}
+.trap li{margin:.45em 0}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.dia{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px}
+.dia span{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-align:center;width:100%}
+.dia .q{background:var(--php);color:#fff;border-radius:999px}
+.dia i{font-style:normal;color:var(--mut)}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="in">
+<h1>PHP para el test de las 9:00</h1>
+<p>Tres cuestionarios del campus: <b>RA1</b> (servidores), <b>RA2</b> (sintaxis) y <b>RA3</b> (estructuras y arrays). Una hora para los tres, unos 20 minutos por RA. Si dudas en una de código, busca la trampa: casi siempre es <code>==</code>, unas comillas o un <code>break</code> que falta.</p>
+<div class="flow">
+<div><b>1 · Navegador</b><small>pide <code>index.php</code> por HTTP</small></div>
+<div><b>2 · Apache</b><small>ve la extensión <code>.php</code></small></div>
+<div class="php"><b>3 · Intérprete PHP</b><small>ejecuta el código en el servidor</small></div>
+<div><b>4 · MySQL</b><small>si el código consulta datos</small></div>
+<div><b>5 · HTML</b><small>vuelve al navegador. El código PHP nunca sale</small></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+<a href="#ra1">RA1 servidores</a><a href="#ra2">RA2 sintaxis</a><a href="#ra3">RA3 estructuras</a><a href="#pares">Pares que se confunden</a><a href="#repaso">Repaso rápido</a>
+</nav>
+
+<section class="band" id="ra1">
+<div class="in">
+<span class="ra">RA1</span>
+<h2>Servidores: la teoría que más cae</h2>
+<div class="grid">
+
+<div class="card">
+<h3>Fases dentro de un servidor web</h3>
+<div class="steps"><span>Módulo de red</span><i>→</i><span>Resolución de direcciones</span><i>→</i><span>Procesamiento</span><i>→</i><span>Generación de respuesta</span></div>
+<p class="mut">La resolución hace tres cosas: <b>hosting virtual</b> (a qué dominio va), <b>direccionamiento</b> (¿estático o dinámico?) y <b>autenticación</b> (¿tiene permiso?).</p>
+</div>
+
+<div class="card">
+<h3>Estática frente a dinámica</h3>
+<div class="vs"><div><b>Estática</b>El HTML se envía tal cual está en el disco</div><div><b>Dinámica</b>Se genera en cada petición ejecutando PHP (y a menudo la base de datos)</div></div>
+</div>
+
+<div class="card">
+<h3>Los tres servidores web</h3>
+<table>
+<tr><td><b>Apache</b></td><td>Libre, modular, multiplataforma, el de XAMPP</td></tr>
+<tr><td><b>IIS</b></td><td>Microsoft, Windows, ASP.NET</td></tr>
+<tr><td><b>NGINX</b></td><td>Libre, alto rendimiento, también proxy</td></tr>
+</table>
+<p class="mut"><b>XAMPP</b> = X (multiplataforma) · Apache · MySQL/MariaDB · PHP · Perl.</p>
+</div>
+
+<div class="card">
+<h3>Tipos de servidores</h3>
+<table>
+<tr><td><b>Proxy</b></td><td>Intermediario con Internet: cachea y filtra</td></tr>
+<tr><td><b>DNS</b></td><td>Nombre de dominio → IP</td></tr>
+<tr><td><b>DHCP</b></td><td>Da IP automáticamente</td></tr>
+<tr><td><b>Aplicaciones</b></td><td>Lógica de negocio: Tomcat, JBoss, GlassFish, WebLogic</td></tr>
+<tr><td><b>Base de datos</b></td><td>SGBD con SQL</td></tr>
+<tr><td><b>Host virtual</b></td><td>Varios dominios en una máquina: barato, pero comparten recursos</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>Correo: quién hace qué</h3>
+<div class="steps"><span>SMTP</span><i>envía</i></div>
+<div class="steps"><span>POP3</span><i>descarga al equipo</i></div>
+<div class="steps"><span>IMAP</span><i>gestiona en el servidor, sin descargar</i></div>
+</div>
+
+<div class="card">
+<h3>HTTPS en dos fases</h3>
+<div class="steps"><span>1 · Asimétrico</span><i>preclave cifrada con la clave pública del servidor, que la abre con su privada</i></div>
+<div class="steps"><span>2 · Simétrico</span><i>con esa clave, porque es mucho más rápido</i></div>
+</div>
+
+<div class="card">
+<h3>La nube: lo que gestionas tú</h3>
+<div class="bar"><span>SaaS</span><div><span class="them" style="width:100%">el proveedor lo hace todo (Gmail)</span></div></div>
+<div class="bar"><span>PaaS</span><div><span class="you" style="width:45%">tu aplicación</span><span class="them" style="width:55%">plataforma</span></div></div>
+<div class="bar"><span>IaaS</span><div><span class="you" style="width:80%">tú: la máquina virtual</span><span class="them" style="width:20%"></span></div></div>
+<p class="mut">Pros: pago por uso, sin inversión, acceso desde cualquier sitio. Contras: privacidad, depender de Internet, temas legales.</p>
+</div>
+
+<div class="card">
+<h3>Puertos y seguridad</h3>
+<table>
+<tr><td>HTTP <b>80</b></td><td>HTTPS <b>443</b></td><td>MySQL <b>3306</b></td></tr>
+<tr><td>FTP <b>21</b></td><td>SSH <b>22</b></td><td>DNS <b>53</b></td></tr>
+</table>
+<p class="mut"><b>Firewall</b>: abre solo los puertos necesarios. Valida <b>siempre en el servidor</b>: la validación JS del cliente se puede saltar.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="band" id="ra2" style="background:var(--card)">
+<div class="in">
+<span class="ra">RA2</span>
+<h2>Sintaxis: ¿qué muestra?</h2>
+<p class="mut">Todas comprobadas con el PHP de XAMPP. Tapa la columna naranja y responde.</p>
+<div class="grid">
+<div class="card">
+<h3>Tipos y operadores</h3>
+<div class="out"><code>$a = "5"; $b = 3; echo $a + $b;</code><b>8</b></div>
+<div class="out"><code>echo $a . $b;</code><b>53</b></div>
+<div class="out"><code>var_dump(5 == "5");</code><b>true</b></div>
+<div class="out"><code>var_dump(5 === "5");</code><b>false</b></div>
+<div class="out"><code>$i = 5; echo $i++ + ++$i;</code><b>12</b></div>
+<div class="out"><code>echo 7 % 3, " ", 7 / 2;</code><b>1 3.5</b></div>
+<div class="out"><code>$x = 10; $x += 5; $x .= "!";</code><b>15!</b></div>
+<div class="out"><code>echo gettype(3.5);</code><b>double</b></div>
+</div>
+<div class="card">
+<h3>Textos y atajos</h3>
+<div class="out"><code>$n = "Ana"; echo 'Hola $n';</code><b>Hola $n</b></div>
+<div class="out"><code>echo "Hola $n";</code><b>Hola Ana</b></div>
+<div class="out"><code>echo strlen("Hola");</code><b>4</b></div>
+<div class="out"><code>echo str_replace("a","o","casa");</code><b>coso</b></div>
+<div class="out"><code>echo substr("Desarrollo", 0, 3);</code><b>Des</b></div>
+<div class="out"><code>$u = null; echo $u ?? "invitado";</code><b>invitado</b></div>
+<div class="out"><code>echo (17 >= 18) ? "mayor" : "menor";</code><b>menor</b></div>
+<div class="out"><code>define("IVA", 0.21); echo 100 * IVA;</code><b>21</b></div>
+</div>
+<div class="card">
+<h3>Lo que tienes que saber decir</h3>
+<pre>&lt;?php
+$nombre = "Ana";        // variable: siempre con $
+define("IVA", 0.21);    // constante: SIN $
+echo "Hola " . $nombre; // se concatena con PUNTO
+?&gt;
+&lt;p&gt;HTML normal&lt;/p&gt;   // PHP y HTML conviven
+&lt;?= $nombre ?&gt;          // atajo de echo</pre>
+<p class="mut">Comentarios: <code>//</code> o <code>#</code> una línea, <code>/* */</code> varias. Cada instrucción acaba en <code>;</code>.</p>
+<p class="mut"><code>isset($noexiste)</code> → false. <code>empty("0")</code> → <b>true</b> (también <code>0</code>, <code>""</code>, <code>null</code>, <code>[]</code>).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="ra3">
+<div class="in">
+<span class="ra">RA3</span>
+<h2>Estructuras, bucles y arrays</h2>
+
+<div class="loop">
+<div class="card">
+<h3>while: pregunta primero</h3>
+<div class="dia"><span class="q">¿condición?</span><i>sí ↓ · no → sale</i><span>cuerpo</span><i>↺ vuelve a preguntar</i></div>
+<div class="out"><code>$c=0; while($c&lt;0){$c++;} echo $c;</code><b>0</b></div>
+</div>
+<div class="card">
+<h3>do...while: hace primero</h3>
+<div class="dia"><span>cuerpo</span><i>↓</i><span class="q">¿condición?</span><i>sí ↺ · no → sale</i></div>
+<div class="out"><code>$c=0; do{$c++;}while($c&lt;0); echo $c;</code><b>1</b></div>
+</div>
+<div class="card">
+<h3>break y continue</h3>
+<pre>for ($i=0; $i&lt;10; $i++) {
+  if ($i == 3) continue; // salta
+  if ($i == 6) break;    // sale
+  echo $i;
+}</pre>
+<div class="out"><code>resultado</code><b>01245</b></div>
+</div>
+<div class="card">
+<h3>switch sin break: se cuela</h3>
+<pre>$d = 2;
+switch ($d) {
+  case 1: echo "uno";
+  case 2: echo "dos";
+  case 3: echo "tres"; break;
+  default: echo "otro";
+}</pre>
+<div class="out"><code>resultado</code><b>dostres</b></div>
+</div>
+</div>
+
+<div class="grid" style="margin-top:14px">
+<div class="card">
+<h3>Tres tipos de array</h3>
+<pre>$t = [3, 45, 23];                 // numérico
+echo $t[1];                       // 45
+$p = ["nombre"=>"Ana","edad"=>20];// asociativo
+foreach ($p as $k => $v) echo "$k=$v;";
+$m = [["Ana",7],["Luis",4]];      // multidimensional
+echo $m[1][0];                    // Luis</pre>
+</div>
+<div class="card">
+<h3>Funciones de arrays</h3>
+<table>
+<tr><td><code>count</code></td><td>cuántos hay</td></tr>
+<tr><td><code>array_push</code> / <code>array_pop</code></td><td>añade / quita al final</td></tr>
+<tr><td><code>array_unshift</code> / <code>array_shift</code></td><td>añade / quita al principio</td></tr>
+<tr><td><code>in_array</code></td><td>¿está? → true/false</td></tr>
+<tr><td><code>array_search</code></td><td>devuelve la <b>clave</b> (o false)</td></tr>
+<tr><td><code>implode(",", $a)</code></td><td>array → texto</td></tr>
+<tr><td><code>explode(",", $s)</code></td><td>texto → array</td></tr>
+<tr><td><code>array_sum</code> · <code>array_unique</code></td><td>suma · quita repetidos</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>La familia sort</h3>
+<table>
+<tr><td><code>sort</code></td><td>por valor, renumera</td></tr>
+<tr><td><code>rsort</code></td><td>igual, al revés</td></tr>
+<tr><td><code>asort</code></td><td>por valor, <b>mantiene claves</b></td></tr>
+<tr><td><code>ksort</code></td><td>por <b>clave</b></td></tr>
+</table>
+<div class="out"><code>$a=[5,1,4]; sort($a); echo implode("-",$a);</code><b>1-4-5</b></div>
+<div class="out"><code>var_dump(array_search(9,[1,4,9]));</code><b>int(2)</b></div>
+</div>
+<div class="card">
+<h3>Funciones propias</h3>
+<pre>function doble($n = 2) { return $n * 2; }
+echo doble(), doble(5);      // 410
+
+$z = 10;
+function f() { global $z; return $z; }
+echo f();                    // 10</pre>
+<p class="mut">Una función <b>no ve</b> las variables de fuera: pásalas como parámetro o usa <code>global</code>.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="pares" style="background:var(--card)">
+<div class="in">
+<h2>Pares que se confunden</h2>
+<div class="grid">
+<div><div class="vs"><div><b>include</b>Si falla: aviso y sigue</div><div><b>require</b>Si falla: error fatal, se para</div></div></div>
+<div><div class="vs"><div><b>GET</b>Datos en la URL, visibles. Buscadores, enlaces</div><div><b>POST</b>Datos en el cuerpo. Contraseñas, formularios</div></div></div>
+<div><div class="vs"><div><b>Cookie</b>En el navegador. Caduca cuando digas</div><div><b>Sesión</b>En el servidor. Hasta cerrar o <code>session_destroy()</code></div></div></div>
+<div><div class="vs"><div><b>==</b>Mismo valor (convierte tipos)</div><div><b>===</b>Mismo valor y mismo tipo</div></div></div>
+<div><div class="vs"><div><b>'simples'</b>Todo literal: <code>'$n'</code> sale <code>$n</code></div><div><b>"dobles"</b>Sustituyen variables y <code>\n</code></div></div></div>
+<div><div class="vs"><div><b>fetch_row</b><code>$fila[0]</code></div><div><b>fetch_assoc</b><code>$fila['nombre']</code></div></div></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="repaso">
+<div class="in">
+<h2>Repaso rápido: pulsa para ver la respuesta</h2>
+<div class="grid" id="q"></div>
+<h3 style="margin-top:1.4em">Trampas típicas del test</h3>
+<ul class="trap">
+<li><span class="bad">✘</span> <code>$_post</code>, <code>$POST</code> → <span class="ok">✔</span> <code>$_POST</code> (mayúsculas y guion bajo)</li>
+<li><span class="bad">✘</span> <code>"Hola" + $n</code> → <span class="ok">✔</span> <code>"Hola" . $n</code></li>
+<li><span class="bad">✘</span> <code>$lista[i]</code> → <span class="ok">✔</span> <code>$lista[$i]</code></li>
+<li><span class="bad">✘</span> <code>required("x.php")</code> → <span class="ok">✔</span> <code>require("x.php")</code></li>
+<li><span class="bad">✘</span> <code>$i &lt;= count($a)</code> → <span class="ok">✔</span> <code>$i &lt; count($a)</code></li>
+<li><span class="bad">✘</span> <code>setcookie()</code> o <code>header()</code> después de un <code>echo</code> → "headers already sent"</li>
+<li><span class="bad">✘</span> <code>DELETE FROM alumnos</code> sin <code>WHERE</code> → borra la tabla entera</li>
+</ul>
+<footer>Sale de tus apuntes del campus (UD1-UD4) y del banco de 66 preguntas de <code>test-php.md</code>.</footer>
+</div>
+</section>
+
+<script>
+{
+const qs=[
+["¿Dónde se ejecuta PHP?","En el servidor. El navegador solo recibe HTML."],
+["¿Qué protocolo envía correo?","SMTP. POP3 descarga e IMAP gestiona en el servidor."],
+["¿Por qué HTTPS pasa a simétrico?","Porque es mucho más rápido. El asimétrico solo sirve para acordar la clave."],
+["¿Qué es un proxy?","Un intermediario entre la red interna e Internet que cachea y filtra."],
+["¿Constante en PHP?","define(\"NOMBRE\", valor); sin $."],
+["¿Qué se ejecuta al menos una vez?","do...while."],
+["¿Qué devuelve array_search?","La clave (posición) del valor, o false."],
+["¿asort o sort para mantener las claves?","asort."],
+["¿Cómo llegan varios checkbox?","Con name=\"x[]\": en PHP $_POST['x'] es un array."],
+["¿Qué falla si un formulario de subida no lleva enctype?","$_FILES llega vacío: hace falta multipart/form-data."],
+["¿Qué es DHCP?","El servicio que asigna IP automáticamente."],
+["En SaaS, ¿qué gestionas tú?","Nada: solo usas la aplicación."]
+];
+const box=document.getElementById("q");
+box.innerHTML=qs.map(([p,r])=>"<details><summary>"+p+"</summary><div>"+r.replace(/</g,"&lt;")+"</div></details>").join("");
+}
+</script>
+</body>
+</html>

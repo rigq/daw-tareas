@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript a fondo</title>
+<meta name="claude:search" content="Apuntes visuales de JavaScript para un examen en papel de programación y depuración, organizados por resultados de aprendizaje. Explica con diagramas la copia superficial y las referencias, la desestructuración con alias, clases con campos privados, errores personalizados y try catch finally, bucles con break y continue, Set, Map, truthy y falsy, métodos de consola, módulos y almacenamiento del navegador, con un test de qué muestra la consola. Estilo chuleta amarilla y negra como el logo de JavaScript.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#f1f1ec);--mut:light-dark(#575757,#b0b0a8);--card:light-dark(#fafaf5,#1c1c1a);--line:light-dark(#e3e3da,#33332f);--y:#f7df1e;--yd:light-dark(#8a7a00,#f7df1e);--code:light-dark(#f3f2e8,#0c0c0b);--ok:light-dark(#18794e,#5ed39a);--bad:light-dark(#c4262e,#ff7b80);--blue:light-dark(#1f5fd6,#7fa8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:18px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--card)}
+.in{max-width:1180px;margin:auto}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px 14px;border-radius:10px;overflow-x:auto;margin:.4em 0;line-height:1.45;border:1px solid var(--line)}
+pre .c{color:var(--mut)}pre .k{color:var(--blue);font-weight:600}pre .o{color:var(--ok)}pre .x{color:var(--bad)}
+.hero{background:var(--y);color:#151515}
+.hero p{max-width:64ch;margin:.2em 0 1em}
+.hero code{background:#151515;color:var(--y)}
+.tl{display:flex;flex-direction:column;gap:6px}
+.tl div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:center}
+.tl b{font-family:"JetBrains Mono";font-size:14px}
+.tl span{display:block;background:#151515;color:#fff;border-radius:8px;padding:9px 12px;font-size:15px}
+.tl span.rest{background:transparent;border:2px dashed #151515;color:#151515}
+.tl small{color:var(--y);font-family:"JetBrains Mono"}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+nav a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ra{display:inline-block;background:#151515;color:var(--y);font:700 13px Inter;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+:root[data-theme=dark] .ra{background:var(--y);color:#151515}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ra{background:var(--y);color:#151515}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.alt .card{background:var(--bg)}
+.card p{margin:.35em 0}
+.mut{color:var(--mut);font-size:15px}
+.big{font-size:18px;max-width:70ch}
+.key{border-left:5px solid var(--y);padding:4px 0 4px 14px;margin:1em 0;font-size:17px}
+svg text{font-family:"JetBrains Mono",monospace;font-size:14px}
+.trace{display:flex;flex-direction:column;gap:6px}
+.trace div{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;border-radius:8px;padding:8px 10px;background:var(--code);font-size:15px}
+.trace .s{border:1px dashed var(--line);background:transparent;color:var(--mut)}
+.trace .e{background:light-dark(#fde7e8,#3a1517)}
+.trace .g{background:light-dark(#e3f6ec,#12301f)}
+.trace .n{opacity:.45}
+.trace b{font-family:"JetBrains Mono";font-size:13px}
+.flowtc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.flowtc div{border-radius:12px;padding:12px;border:2px solid var(--line)}
+.flowtc .t{border-color:var(--blue)}.flowtc .c2{border-color:var(--bad)}.flowtc .f{border-color:var(--ok)}
+.flowtc b{display:block;font-family:"Space Grotesk";font-size:18px}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+.cmp th{font-family:"Space Grotesk"}
+.scroll{overflow-x:auto}
+.tf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.tf div{border-radius:10px;padding:10px;font-size:14px;border:2px solid transparent}
+.tf code{background:none;padding:0;font-size:16px;font-weight:600;display:block}
+.tf .fa{background:var(--code);color:var(--mut)}
+.tf .tr{background:var(--y);color:#151515}
+.tf .trap{border-color:var(--bad)}
+.cons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.cons div{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cons code{display:block;background:var(--code);padding:8px 10px;border-radius:0}
+.cons p{margin:0;padding:8px 10px;font-size:14px}
+.cons samp{font-family:"JetBrains Mono";font-size:13px;color:var(--yd);display:block;padding:0 10px 10px}
+.fix li{margin:.55em 0}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+details{background:var(--bg);border:1px solid var(--line);border-radius:12px}
+summary{cursor:pointer;padding:12px 14px;min-height:44px;font-family:"JetBrains Mono";font-size:14px}
+details>div{padding:0 14px 12px;font-size:15px}
+details>div b{font-family:"JetBrains Mono";color:var(--yd);font-size:16px}
+details[open]{border-color:var(--yd)}
+.mods{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.mods .arrow{font-size:28px;color:var(--yd);text-align:center}
+@media(max-width:700px){.mods{grid-template-columns:minmax(0,1fr)}.mods .arrow{transform:rotate(90deg)}}
+footer{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="in">
+<h1>JavaScript a fondo, de 10:00 a 11:30</h1>
+<p>El examen es en papel: programar y depurar, aprobando RA1, RA2, RA3 y RA4 por separado. Lo que más se repite en los papelitos del profesor: <code>...</code> y copias, clases con <code>#privado</code>, errores con <code>try/catch/finally</code>, bucles con <code>break</code>/<code>continue</code>, Set y Map, y <code>console.*</code>.</p>
+<div class="tl">
+<div><b>10:00</b><span>Ej. 7 y Ej. 9 de memoria, en papel <small>· clases y errores</small></span></div>
+<div><b>10:20</b><span>Copias, referencias y desestructurar <small>· Ej. 3 y 5</small></span></div>
+<div><b>10:45</b><span>Bucles, Set, Map y consola <small>· Ej. 4, 11, 15</small></span></div>
+<div><b>11:05</b><span>Lista de fallos + test de qué muestra</span></div>
+<div><b>11:15</b><span class="rest">Agua, baño y a despejarte. No estudies más</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+<a href="#copias">Copias</a><a href="#destruct">Desestructurar</a><a href="#clases">Clases</a><a href="#errores">Errores</a><a href="#bucles">Bucles</a><a href="#colecciones">Set y Map</a><a href="#truthy">Truthy</a><a href="#consola">Consola</a><a href="#modulos">Módulos</a><a href="#navegador">Navegador</a><a href="#fallos">Fallos</a><a href="#test">Test</a>
+</nav>
+
+<section class="band" id="copias">
+<div class="in">
+<span class="ra">RA4 · Ej. 3 y Ej. 5</span>
+<h2>Las copias con ... solo copian el primer nivel</h2>
+<p class="big">Una variable de objeto no guarda el objeto: guarda una <b>flecha</b> (referencia) hacia él. <code>{...a}</code> crea un objeto nuevo, pero los objetos de dentro se copian como flecha, así que el original y la copia <b>comparten</b> el objeto interno.</p>
+<div class="grid">
+<div class="card">
+<svg viewBox="0 0 420 250" width="100%" role="img" aria-label="fichaOriginal y clonDeFicha son dos objetos distintos que apuntan al mismo objeto direccion">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--bad)"/></marker></defs>
+<rect x="6" y="10" width="170" height="104" rx="10" fill="var(--code)" stroke="var(--ink)"/>
+<text x="16" y="32" fill="var(--ink)" font-weight="600">fichaOriginal</text>
+<text x="16" y="58" fill="var(--mut)">nombre: "Lucía"</text>
+<text x="16" y="80" fill="var(--mut)">curso: 1</text>
+<text x="16" y="102" fill="var(--bad)">direccion: ●</text>
+<rect x="6" y="136" width="170" height="104" rx="10" fill="var(--code)" stroke="var(--ink)"/>
+<text x="16" y="158" fill="var(--ink)" font-weight="600">clonDeFicha</text>
+<text x="16" y="184" fill="var(--mut)">nombre: "Lucía"</text>
+<text x="16" y="206" fill="var(--ok)">curso: 2</text>
+<text x="16" y="228" fill="var(--bad)">direccion: ●</text>
+<rect x="250" y="82" width="164" height="84" rx="10" fill="var(--y)" stroke="#151515"/>
+<text x="262" y="106" fill="#151515" font-weight="600">{ direccion }</text>
+<text x="262" y="130" fill="#151515">ciudad: "Sevilla"</text>
+<text x="262" y="152" fill="#151515">cp: 28001</text>
+<path d="M120 98 C190 98 200 118 246 118" fill="none" stroke="var(--bad)" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M120 224 C200 224 200 140 246 140" fill="none" stroke="var(--bad)" stroke-width="2.5" marker-end="url(#ar)"/>
+</svg>
+<p class="mut">Cambiar <code>curso</code> en el clon no toca el original (es un número, se copió). Cambiar <code>direccion.ciudad</code> sí, porque las dos flechas llegan al mismo objeto amarillo.</p>
+</div>
+<div class="card">
+<pre><span class="k">const</span> fichaOriginal = { nombre: "Lucía", curso: 1,
+  direccion: { ciudad: "Madrid", cp: 28001 } };
+<span class="k">const</span> clonDeFicha = { ...fichaOriginal };
+clonDeFicha.curso = 2;
+clonDeFicha.direccion.ciudad = "Sevilla";
+
+fichaOriginal === clonDeFicha    <span class="o">// false</span>
+fichaOriginal.curso              <span class="o">// 1</span>
+clonDeFicha.curso                <span class="o">// 2</span>
+fichaOriginal.direccion.ciudad   <span class="x">// "Sevilla" ← ¡también!</span>
+clonDeFicha.direccion.ciudad     <span class="o">// "Sevilla"</span></pre>
+<p><b>¿Por qué <code>===</code> da false?</b> Con objetos, <code>===</code> compara si son <b>el mismo objeto</b>, no si tienen lo mismo dentro. <code>{...}</code> crea uno nuevo.</p>
+<p><b>Arreglo:</b> <code>{ ...ficha, direccion: { ...ficha.direccion } }</code> o <code>structuredClone(ficha)</code>.</p>
+</div>
+</div>
+
+<div class="grid" style="margin-top:14px">
+<div class="card">
+<h3>Regla de mezcla: gana la derecha</h3>
+<pre>{ ...{ a: 1, b: 2 }, ...{ b: 3 } }   <span class="o">// { a: 1, b: 3 }</span></pre>
+<p class="mut">Se vuelca de izquierda a derecha; lo repetido se pisa.</p>
+</div>
+<div class="card">
+<h3>Ej. 3: mezclar también lo de dentro</h3>
+<pre><span class="k">const</span> combinarConfig = (configExtra = {}) => <span class="x">(</span>{
+  ...configBase,
+  ...configExtra,
+  opciones: { ...configBase.opciones, ...configExtra.opciones },
+}<span class="x">)</span>;</pre>
+<p class="mut">Los paréntesis rojos son obligatorios para devolver un objeto desde una flecha. <code>...undefined</code> no da error.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="destruct">
+<div class="in">
+<span class="ra">RA4 · Ej. 3</span>
+<h2>Desestructurar: sacar propiedades a variables</h2>
+<div class="grid">
+<div class="card">
+<pre><span class="k">const</span> { servidor, ssl, opciones: { tiempoEspera: limiteTiempo } } = configFinal;</pre>
+<table class="cmp">
+<tr><td><code>servidor</code></td><td>crea la variable <code>servidor</code></td></tr>
+<tr><td><code>opciones: { … }</code></td><td>entra dentro de <code>opciones</code> (no crea variable)</td></tr>
+<tr><td><code>tiempoEspera: limiteTiempo</code></td><td><b>original: nuevo</b> → crea <code>limiteTiempo</code></td></tr>
+</table>
+</div>
+<div class="card">
+<h3>Arrays y valores por defecto</h3>
+<pre><span class="k">const</span> [primero, , tercero] = ["a", "b", "c"]; <span class="o">// "a", "c"</span>
+<span class="k">const</span> { puerto = 80 } = {};                  <span class="o">// 80</span>
+<span class="k">const</span> [x, ...resto] = [1, 2, 3];            <span class="o">// 1, [2, 3]</span></pre>
+<p class="mut"><code>console.assert(cond, "msg")</code> solo escribe <code>Assertion failed: msg</code> si la condición es <b>false</b>, y no para el programa.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="clases">
+<div class="in">
+<span class="ra">RA4 · Ej. 7</span>
+<h2>Clases con privado, getter y setter</h2>
+<div class="grid">
+<div class="card">
+<pre><span class="k">class</span> CuentaBancaria {
+  #pin;                          <span class="c">// 1. declarar el privado arriba</span>
+  <span class="k">constructor</span>(titular, pin) {
+    this.titular = titular;      <span class="c">// pública</span>
+    this.#pin = pin;             <span class="c">// privada</span>
+  }
+  <span class="k">get</span> pin() {                    <span class="c">// se usa SIN paréntesis: cuenta.pin</span>
+    return "**" + this.#pin.slice(-2);
+  }
+  <span class="k">set</span> pin(nuevoPin) {            <span class="c">// se usa con =: cuenta.pin = "1234"</span>
+    if (typeof nuevoPin === "string" &amp;&amp; nuevoPin.length === 4
+        &amp;&amp; !nuevoPin.includes(" ")) {
+      this.#pin = nuevoPin;      <span class="c">// ¡#pin, no pin!</span>
+    } else {
+      console.warn("PIN no válido");
+    }
+  }
+}</pre>
+</div>
+<div class="card">
+<h3>Qué pasa con cada asignación</h3>
+<div class="trace">
+<div class="e"><b>"12 4"</b><span>tiene espacio → warn, no cambia</span><b>**29</b></div>
+<div class="e"><b>"99"</b><span>solo 2 caracteres → warn</span><b>**29</b></div>
+<div class="g"><b>"7351"</b><span>válido → cambia</span><b>**51</b></div>
+</div>
+<h3 style="margin-top:1em">Errores que te pondrán</h3>
+<ul class="fix">
+<li><span class="bad">✘</span> <code>set pin(v){ this.pin = v }</code> → llama al setter otra vez: <b>bucle infinito</b> (RangeError)</li>
+<li><span class="bad">✘</span> <code>miCuenta.#pin</code> fuera de la clase → <b>SyntaxError</b></li>
+<li><span class="bad">✘</span> En una clase hija, <code>this</code> antes de <code>super()</code> → ReferenceError</li>
+<li><span class="bad">✘</span> <code>miCuenta.pin()</code> → TypeError: el getter no se llama con paréntesis</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="errores">
+<div class="in">
+<span class="ra">RA4 · Ej. 9 y Ej. 10</span>
+<h2>Errores: throw, try, catch y finally</h2>
+<div class="flowtc">
+<div class="t"><b>try</b>Se ejecuta hasta que algo hace <code>throw</code>. Desde esa línea, el resto del try se salta.</div>
+<div class="c2"><b>catch (err)</b>Solo si hubo error. <code>err.message</code>, <code>err.name</code>, <code>instanceof</code>.</div>
+<div class="f"><b>finally</b>Siempre. Haya error o no, incluso si hubo <code>return</code>.</div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card">
+<h3>Error propio</h3>
+<pre><span class="k">class</span> EdadFueraDeRangoError <span class="k">extends</span> Error {
+  <span class="k">constructor</span>(mensaje, campo) {
+    <span class="k">super</span>(mensaje);       <span class="c">// SIEMPRE lo primero</span>
+    this.campo = campo;
+  }
+}
+<span class="k">function</span> validarEdad(edad) {
+  if (!Number.isInteger(edad))
+    <span class="k">throw new</span> TypeError("La edad debe ser un número entero");
+  if (edad &lt;= 0)
+    <span class="k">throw new</span> EdadFueraDeRangoError("La edad debe ser mayor que 0", "edad");
+  return true;
+}</pre>
+</div>
+<div class="card">
+<h3>Distinguir con instanceof</h3>
+<pre><span class="k">try</span> { validarEdad(-5); }
+<span class="k">catch</span> (err) {
+  if (err <span class="k">instanceof</span> TypeError) console.log("Tipo:", err.message);
+  else if (err <span class="k">instanceof</span> EdadFueraDeRangoError)
+    console.log("Rango:", err.message, err.campo);
+}
+<span class="k">finally</span> { console.log("Comprobación terminada"); }</pre>
+<div class="trace">
+<div class="e"><b>-5</b><span>entero pero ≤ 0</span><b>Rango · edad</b></div>
+<div class="e"><b>"veinte"</b><span>no es entero</span><b>TypeError</b></div>
+<div class="g"><b>25</b><span>válida</span><b>true</b></div>
+</div>
+</div>
+<div class="card">
+<h3>Ej. 10: reintentar y relanzar</h3>
+<pre><span class="k">function</span> ejecutarConReintentos(tarea, maxIntentos) {
+  let intento = 0, ultimoError;
+  <span class="k">while</span> (intento &lt; maxIntentos) {
+    intento++;
+    <span class="k">try</span> { return tarea(); }        <span class="c">// funciona: sale YA</span>
+    <span class="k">catch</span> (err) { ultimoError = err; }
+  }
+  <span class="k">throw</span> ultimoError;                <span class="c">// fuera del while</span>
+}
+ejecutarConReintentos(conectarServidor, 5); <span class="c">// SIN () en conectarServidor</span></pre>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="bucles">
+<div class="in">
+<span class="ra">RA2-RA3 · Ej. 4 (2 puntos)</span>
+<h2>Bucles: sigue la cola paso a paso</h2>
+<div class="grid">
+<div class="card">
+<pre><span class="k">let</span> colaTareas = ["INICIO","LIMPIEZA","SINCRONIZAR",
+  "PARADA_CRITICA","INFORME","VERIFICAR"];
+colaTareas.shift();              <span class="c">// fuera "INICIO"</span>
+colaTareas.push("ARCHIVAR");     <span class="c">// al final</span>
+<span class="k">const</span> loteActual = colaTareas.slice(0, 4); <span class="c">// 0,1,2,3</span>
+
+<span class="k">for</span> (let i = 0; i &lt; loteActual.length; i++) {
+  if (loteActual[i] === "LIMPIEZA") <span class="k">continue</span>;
+  if (loteActual[i] === "PARADA_CRITICA") {
+    console.warn("Proceso detenido por PARADA_CRITICA");
+    <span class="k">break</span>;
+  }
+  tareasEjecutadas++;
+}</pre>
+</div>
+<div class="card">
+<h3>La traza</h3>
+<div class="trace">
+<div class="s"><b>0</b><span>LIMPIEZA → <b>continue</b>, salta</span><b>0</b></div>
+<div class="g"><b>1</b><span>SINCRONIZAR → se ejecuta</span><b>1</b></div>
+<div class="e"><b>2</b><span>PARADA_CRITICA → warn y <b>break</b></span><b>1</b></div>
+<div class="n"><b>3</b><span>INFORME → nunca llega</span><b>—</b></div>
+</div>
+<p class="key">Resultado: <b>tareasEjecutadas = 1</b>. ARCHIVAR ni siquiera entra en el lote.</p>
+<table class="cmp">
+<tr><th>Método</th><th>Qué hace</th><th>¿Cambia el array?</th></tr>
+<tr><td><code>push</code> / <code>pop</code></td><td>pone / quita al final</td><td>sí</td></tr>
+<tr><td><code>unshift</code> / <code>shift</code></td><td>pone / quita al principio</td><td>sí</td></tr>
+<tr><td><code>slice(i, f)</code></td><td>copia de i a f (f no entra)</td><td><b>no</b></td></tr>
+<tr><td><code>splice(i, n, ...x)</code></td><td>borra n desde i y mete x</td><td><b>sí</b></td></tr>
+</table>
+</div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>for...of → valores</h3><pre>for (const x of ["a","b"]) <span class="o">// "a", "b"</span></pre></div>
+<div class="card"><h3>for...in → claves</h3><pre>for (const k in ["a","b"]) <span class="o">// "0", "1"</span></pre></div>
+<div class="card"><h3>forEach → no admite break</h3><pre>arr.forEach((x, i) => …) <span class="c">// usa for si necesitas break</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="colecciones">
+<div class="in">
+<span class="ra">RA3 · Ej. 11 y Ej. 15</span>
+<h2>Array, Set y Map: no mezcles sus métodos</h2>
+<div class="scroll card">
+<table class="cmp">
+<tr><th></th><th>Array</th><th>Set</th><th>Map</th></tr>
+<tr><td>Crear</td><td><code>[1, 2]</code></td><td><code>new Set([1, 2])</code></td><td><code>new Map([["k", 1]])</code></td></tr>
+<tr><td>Añadir</td><td><code>push(x)</code></td><td><code>add(x)</code></td><td><code>set(k, v)</code></td></tr>
+<tr><td>¿Está?</td><td><code>includes(x)</code></td><td><code>has(x)</code></td><td><code>has(k)</code></td></tr>
+<tr><td>Leer</td><td><code>arr[0]</code></td><td>—</td><td><code>get(k)</code></td></tr>
+<tr><td>Tamaño</td><td><code>length</code></td><td><code>size</code></td><td><code>size</code></td></tr>
+<tr><td>Borrar</td><td><code>splice</code></td><td><code>delete(x)</code></td><td><code>delete(k)</code></td></tr>
+<tr><td>Repetidos</td><td>sí</td><td><b>no</b></td><td>claves únicas</td></tr>
+</table>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card">
+<h3>Ej. 15: sin if, con &amp;&amp;</h3>
+<pre>permisosNecesarios.forEach((permiso) => {
+  !permisosActuales.has(permiso) &amp;&amp; permisosFaltantes.add(permiso);
+});
+console.log([...permisosFaltantes]); <span class="o">// ["escribir", "borrar"]</span></pre>
+<p class="mut"><code>A &amp;&amp; B</code>: si A es false, B <b>no se ejecuta</b>. Es un if escondido. <code>A || B</code>: B solo si A es falsy.</p>
+</div>
+<div class="card">
+<h3>Convertir</h3>
+<pre>[...new Set([1, 1, 2])]       <span class="o">// [1, 2] quitar repetidos</span>
+Array.from(miSet)             <span class="o">// Set → array</span>
+[...miMap.keys()]             <span class="o">// claves</span>
+for (const [k, v] of miMap)   <span class="o">// recorrer Map</span></pre>
+<p class="mut">Buscar en un array recorre uno a uno; <code>Set.has</code> va directo. Por eso el Set es más rápido.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="truthy">
+<div class="in">
+<span class="ra">RA2 · Ej. 12</span>
+<h2>Truthy y falsy: solo hay 8 falsy</h2>
+<p class="mut">Amarillo = truthy. Gris = falsy. Borde rojo = trampa con <code>== false</code>.</p>
+<div class="tf" id="tf"></div>
+<p class="key"><code>==</code> convierte a número: <code>false</code>→0, <code>"0"</code>→0, <code>" "</code>→0, <code>[]</code>→""→0. <code>null</code> y <code>undefined</code> solo son <code>==</code> entre ellos. <code>typeof null</code> es <code>"object"</code>.</p>
+</div>
+</section>
+
+<section class="band alt" id="consola">
+<div class="in">
+<span class="ra">RA3 · Ej. 3, 11 y Import/Export</span>
+<h2>Métodos de consola y lo que muestran</h2>
+<div class="cons" id="cons"></div>
+</div>
+</section>
+
+<section class="band" id="modulos">
+<div class="in">
+<span class="ra">RA1 · Ej. 14</span>
+<h2>Módulos: export e import</h2>
+<div class="mods">
+<div class="card"><h3>utilidadesRed.js</h3>
+<pre><span class="k">export const</span> MAX_CONEXIONES = 10;
+<span class="k">export class</span> Servidor {
+  constructor(ip) { this.ip = ip; }
+}
+<span class="k">export default function</span> comprobarIp(ip) {
+  return `Comprobando ${ip}`;
+}</pre></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="card"><h3>principal.js</h3>
+<pre><span class="k">import</span> comprobarIp, {
+  MAX_CONEXIONES <span class="k">as</span> LIMITE_CONEXIONES,
+  Servidor
+} <span class="k">from</span> "./utilidadesRed.js";
+
+const s = new Servidor("192.168.1.10");
+console.log(comprobarIp(s.ip));</pre></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Reglas</h3>
+<p>El <b>default</b> va <b>fuera</b> de las llaves y le pones el nombre que quieras. Los <b>nombrados</b> van <b>dentro</b>, con su nombre exacto; <code>as</code> los renombra. Solo un default por archivo.</p></div>
+<div class="card"><h3>package.json</h3>
+<pre>{ "type": "module" }</pre>
+<p class="mut">Sin esa línea Node usa CommonJS: <code>require()</code> y <code>module.exports</code>. En el navegador: <code>&lt;script type="module"&gt;</code> y abrir con Live Server.</p></div>
+<div class="card"><h3>&lt;script&gt; en el HTML</h3>
+<table class="cmp">
+<tr><td><code>defer</code></td><td>descarga a la vez y ejecuta al acabar el HTML, en orden</td></tr>
+<tr><td><code>async</code></td><td>ejecuta en cuanto llega, sin orden</td></tr>
+<tr><td><code>type="module"</code></td><td>como defer + import/export</td></tr>
+</table></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="navegador">
+<div class="in">
+<span class="ra">RA1-RA3 · actividad del 10/12</span>
+<h2>Navegador: BOM, almacenamiento y RegExp</h2>
+<div class="grid">
+<div class="card"><h3>BOM: objetos del navegador</h3>
+<pre>navigator.userAgent   <span class="c">// navegador</span>
+navigator.language    <span class="c">// "es-ES"</span>
+window.location.href  <span class="c">// URL actual</span>
+window.screen.width   <span class="c">// ancho de pantalla</span></pre>
+<p class="mut">BOM = el navegador (window, navigator, location, screen, history). DOM = la página (document).</p></div>
+<div class="card"><h3>localStorage solo guarda texto</h3>
+<pre><span class="k">const</span> v = Number(localStorage.getItem("visitas") ?? 0) + 1;
+localStorage.setItem("visitas", String(v));
+localStorage.setItem("cfg", JSON.stringify(obj)); <span class="c">// objeto → texto</span>
+<span class="k">const</span> cfg = JSON.parse(localStorage.getItem("cfg")); <span class="c">// texto → objeto</span>
+sessionStorage.setItem("sesion", "ok");</pre>
+<table class="cmp">
+<tr><td>localStorage</td><td>sobrevive a cerrar el navegador</td></tr>
+<tr><td>sessionStorage</td><td>se borra al cerrar la pestaña</td></tr>
+<tr><td>cookie</td><td>viaja al servidor en cada petición</td></tr>
+</table></div>
+<div class="card"><h3>RegExp</h3>
+<pre>/^[A-Z]{3}-\d{4}-[A-Z]{2}$/.test("DAW-2026-JS") <span class="o">// true</span></pre>
+<table class="cmp">
+<tr><td><code>^ $</code></td><td>inicio y fin</td></tr>
+<tr><td><code>\d</code></td><td>un dígito</td></tr>
+<tr><td><code>[A-Z]</code></td><td><b>un</b> carácter del rango</td></tr>
+<tr><td><code>{4}</code></td><td>exactamente 4</td></tr>
+<tr><td><code>+ * ?</code></td><td>1 o más · 0 o más · opcional</td></tr>
+</table>
+<p class="mut">Fallo del starter: <code>[0000]</code> es un solo carácter "0". Lo correcto es <code>\d{4}</code>.</p>
+<pre>new Date().toISOString()                <span class="c">// fecha</span>
+Math.floor(Math.random() * 9000) + 1000 <span class="c">// 1000-9999</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="fallos">
+<div class="in">
+<span class="ra">Depuración · todos los RA</span>
+<h2>Fallos que te pueden poner para encontrar</h2>
+<div class="grid">
+<ul class="fix card">
+<li><span class="bad">✘</span> <code>if (x = 5)</code> <span class="ok">✔</span> <code>if (x === 5)</code></li>
+<li><span class="bad">✘</span> <code>const f = (a) => { a * 2 }</code> devuelve undefined <span class="ok">✔</span> <code>{ return a * 2 }</code></li>
+<li><span class="bad">✘</span> <code>() => { a: 1 }</code> <span class="ok">✔</span> <code>() => ({ a: 1 })</code></li>
+<li><span class="bad">✘</span> <code>i &lt;= arr.length</code> lee undefined <span class="ok">✔</span> <code>i &lt; arr.length</code></li>
+<li><span class="bad">✘</span> Reasignar una <code>const</code> → TypeError (su contenido sí cambia)</li>
+<li><span class="bad">✘</span> Variables sin <code>const</code>/<code>let</code> → en papel quita puntos</li>
+</ul>
+<ul class="fix card">
+<li><span class="bad">✘</span> <code>console.time("a")</code> + <code>timeEnd("b")</code> → no coinciden</li>
+<li><span class="bad">✘</span> <code>miSet.length</code> → undefined <span class="ok">✔</span> <code>size</code></li>
+<li><span class="bad">✘</span> <code>ejecutar(conectar(), 5)</code> <span class="ok">✔</span> <code>ejecutar(conectar, 5)</code></li>
+<li><span class="bad">✘</span> <code>"3" + 1</code> desde localStorage = "31" <span class="ok">✔</span> <code>Number(...)</code></li>
+<li><span class="bad">✘</span> <code>href="styles.css"</code> con archivo <code>style.css</code> → sin estilos, 404 en Network</li>
+<li><span class="bad">✘</span> <code>throw</code> dentro del while en vez de fuera → no reintenta</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="test">
+<div class="in">
+<h2>Test: ¿qué muestra la consola?</h2>
+<p class="mut">Todas comprobadas con Node. Responde en voz alta antes de abrir.</p>
+<div class="grid" id="quiz"></div>
+<footer style="margin-top:1.5em">Hecho a partir de tus papelitos (Ej. 3, 4, 5, 7, 9, 10, 11, 12, 14 y 15), las tareas del campus de DWEC y la actividad del 10/12. Soluciones completas en la carpeta <code>examen-14dic</code> del repo.</footer>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const tf=[["0","falsy",1],['"0"',"truthy",1],['""',"falsy",0],['" "',"truthy",1],["null","falsy",0],["undefined","falsy",0],["false","falsy",0],["NaN","falsy",0],["[]","truthy",1],["{}","truthy",0]];
+const notes={'0':'== false → true','"0"':'== false → true','""':'== false → true','" "':'== false → true','null':'== false → false','undefined':'== false → false','false':'=== false → true','NaN':'== false → false','[]':'== false → true','{}':'== false → false'};
+document.getElementById("tf").innerHTML=tf.map(([v,e,t])=>'<div class="'+(e==="truthy"?"tr":"fa")+(t&&e==="truthy"?" trap":"")+'"><code>'+esc(v)+'</code>'+e+'<br><small>'+esc(notes[v])+'</small></div>').join("");
+const cons=[["console.log(a, b)","Muestra valores separados por espacio","a b"],["console.warn(\"PIN no válido\")","Aviso amarillo","⚠ PIN no válido"],["console.error(\"x\")","Error rojo, no para el programa","✖ x"],["console.table(arrayDeObjetos)","Tabla con una fila por objeto","┌ (index) │ texto │ tipo ┐"],["console.assert(0 > 0, \"msg\")","Solo si la condición es false","Assertion failed: msg"],["console.count(\"busquedas\")","Cuenta cuántas veces se llama","busquedas: 1 · busquedas: 2"],["console.countReset(\"busquedas\")","Vuelve el contador a 0","(nada)"],["console.time(\"t\") … console.timeEnd(\"t\")","Mide el tiempo. Misma etiqueta","t: 0.105ms"],["console.group(\"G\") … console.groupEnd()","Sangra lo de dentro","G\n  dentro"],["console.trace(\"Rastro\")","Pila de llamadas","Trace: Rastro\n  at validarRango…"],["console.info(\"x\")","Como log, informativo","x"]];
+document.getElementById("cons").innerHTML=cons.map(([c,p,s])=>'<div><code>'+esc(c)+'</code><p>'+esc(p)+'</p><samp>'+esc(s).replace(/\n/g,"<br>")+'</samp></div>').join("");
+const q=[['"5" + 2','"52"'],['"5" - 2','3'],['"3" * "4"','12'],['typeof null','"object"'],['typeof []','"object"'],['[] == false','true'],['null == false','false'],['undefined == null','true'],['NaN === NaN','false'],['Boolean("0")','true'],['let c = 1; c++ + ++c','4'],['[1,2,3].slice(1)','[2, 3]'],['[10,1,2].sort()','[1, 10, 2] (ordena como texto)'],['0.1 + 0.2 === 0.3','false'],['const a = {x:1}; const b = a; b.x = 2; a.x','2 (misma referencia)'],['[...new Set([1,1,2])]','[1, 2]'],['parseInt("12px")','12'],['Number("12px")','NaN'],['[1,2,3].includes("2")','false'],['{...{a:1,b:2}, ...{b:3}}','{ a: 1, b: 3 }'],['"10" > "9"','false (compara texto)'],['10 > "9"','true'],['const f = () => { 5 }; f()','undefined'],['[1,2,3].map(x => x*2).filter(x => x > 2).join("-")','"4-6"'],['[..."hola"].reverse().join("")','"aloh"'],['typeof function(){}','"function"']];
+document.getElementById("quiz").innerHTML=q.map(([c,r])=>'<details><summary>'+esc(c)+'</summary><div><b>'+esc(r)+'</b></div></details>').join("");
+}
+</script>
+</body>
+</html>
