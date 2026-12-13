@@ -2,7 +2,7 @@
 
 Plan para estudiar **desde cero** las cuatro asignaturas que entran, a partir de lo que hay en el campus.
 
-> 🚨 **Examen de JavaScript y PHP del lunes 14/12 (por RA1-RA4):** plan exprés en [examen-14dic/PLAN.md](examen-14dic/PLAN.md), con los ejercicios de las fotos resueltos.
+> 🚨 **Lunes 14/12: PHP 9:00-10:00 (cuestionarios RA1-RA3) y JavaScript 11:30-13:30 (papel, RA1-RA4):** plan exprés en [examen-14dic/PLAN.md](examen-14dic/PLAN.md), con los ejercicios de las fotos resueltos.
 
 ## Web de estudio interactiva
 
