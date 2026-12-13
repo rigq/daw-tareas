@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-09T08:29:56.762Z",
+ "fecha": "2026-12-13T23:33:58.406Z",
  "cursos": [
   {
    "id": "768",
@@ -169,8 +169,11 @@
    "apertura": "2026-10-09T22:00:00.000Z",
    "cierre": "2026-10-20T21:59:00.000Z",
    "entrega": "Todavía no se han realizado envíos",
-   "calif": "Sin calificar",
-   "nota": null,
+   "calif": "Calificado",
+   "nota": {
+    "valor": 0,
+    "max": 10
+   },
    "enunciado": "Please read the attached document before submitting Task 1.\n\nImportante: Aseguraos de completar y confirmar la entrega de la tarea en Moodle. Comprobad que el trabajo aparece como enviado y no como borrador.\n\n- Task 1. Professional Profile (2).pdf\n10 de octubre de 2026, 11:22",
    "adjuntos": [
     {
@@ -342,8 +345,11 @@
    "apertura": "2026-11-14T23:00:00.000Z",
    "cierre": "2026-11-29T22:59:00.000Z",
    "entrega": "Enviado para calificar",
-   "calif": "Sin calificar",
-   "nota": null,
+   "calif": "Calificado",
+   "nota": {
+    "valor": 9.33,
+    "max": 10
+   },
    "enunciado": "Hello everyone,\n\nThis is your third compulsory assignment, and it must be submitted on time and in the required format. Please note that late submissions will not be accepted.\n\nTo complete this assignment, carefully read and follow the instructions provided in the document \"Unit 3. Passive Voice, Perfect Tenses and Modals – Task 3. Cover Letter – Instructions\".\n\nGood luck, and once again, please make sure you meet the submission deadline.\n\nBest regards,\n\n- Unit 3. Passive Voice, Perfect Tenses and Modals - Task 3. How to write an English cover letter - Instructions.pdf\n15 de noviembre de 2026, 15:49\n\n- Unit 3. Passive Voice, Perfect Tenses and Modals - Task 3. How to write an English cover letter - TEMPLATE.odt\n15 de noviembre de 2026, 15:49",
    "adjuntos": [
     {
@@ -365,8 +371,8 @@
    "nombre": "Unit 1, 2 and 3. Speaking presentation on writing tasks",
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-25T09:44:00.000Z",
-   "cierre": "2026-12-11T09:00:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "cierre": "2026-12-11T15:00:00.000Z",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "Aclaración: de manera intencionada, las instrucciones generales relativas a la organización y entrega de esta tarea se proporcionarán en español, mientras que las instrucciones específicas relacionadas con los contenidos y los requisitos de la exposición oral se presentarán en inglés.\n\n______________________________________________________________________________\n\nEstimados estudiantes:\n\nOs doy la bienvenida a la tarea de Speaking correspondiente a este trimestre.\n\nJunto con los compañeros con los que habéis trabajado en las tareas 2 y 3, o de manera individual si habéis realizado dichas tareas por vuestra cuenta, deberéis realizar una exposición oral en inglés en la que expliquéis en qué ha consistido vuestro proyecto.\n\nPresentation structure\n\nYour presentation must include the following sections:\n\n-\nCover Slide: group members' names, course, academic year and selected professional role.\n\n-\nJob Advertisement: selected job advertisement, job position, main duties and requirements, and reasons for choosing this particular job advertisement.\n\n-\nWorking Process: description and sequencing of the different stages of your project, organisation of tasks, difficulties encountered and how you overcame them.\n\n-\nCurriculum Vitae (CV): information you decided to include in your CV and why it is relevant to the selected job position.\n\n-\nCover Letter: arguments you decided to include in your cover letter and why you believe they could help you secure the position.\n\n-\nFinal Reflection: overall assessment of the project and what you have learned from it.\n\n-\nReferences: sources consulted during the project.\n\nOral presentation requirements\n\nDuring your presentation, you must:\n\n-\nDeliver a clear, coherent and well-structured professional presentation.\n\n-\nFollow the appropriate conventions of a formal presentation.\n\n-\nUse terminology specific to your professional field accurately and appropriately.\n\n-\nDescribe and sequence the stages of a work process related to your professional field.\n\n-\nExpress your ideas in your own words and avoid reading directly from your script or slides.\n\nAll group members must participate equally and demonstrate these skills individually.\n\nDuración y organización de la exposición oral\n\nLa duración de la presentación dependerá del número de integrantes del grupo, con el fin de garantizar una participación equilibrada y disponer de tiempo suficiente para evaluar la competencia oral individual de cada estudiante.\n\nEl alumnado deberá ajustar la preparación de su exposición a la siguiente distribución temporal:\n\nIntegrantes\n\nDuración de la exposición\n\nTiempo medio por alumno\n\n1\n\n5 minutos\n\n5 minutos\n\n2\n\n8 minutos\n\n4 minutos\n\n3\n\n11 minutos\n\n3 min y 40 s\n\n4\n\n14 minutos\n\n3 min y 30 s\n\n5\n\n17 minutos\n\n3 min y 24 s\n\nIndependientemente del número de integrantes, todas las presentaciones deberán abordar los apartados establecidos, adaptando el grado de desarrollo y síntesis de la información al tiempo disponible.\n\nTodos los miembros del grupo deberán intervenir oralmente de manera equilibrada.\n\nDurante vuestra exposición, deberéis organizar el discurso de manera clara, coherente y estructurada, respetar las convenciones propias de una presentación formal, utilizar adecuadamente la terminología específica de vuestro ámbito profesional y demostrar vuestra capacidad para describir y secuenciar oralmente un proceso de trabajo.\n\nCada integrante deberá demostrar individualmente estas capacidades, independientemente del apartado o apartados que tenga asignados durante la exposición.\n\nLa evaluación de la competencia oral tendrá carácter individual y atenderá a la calidad de la producción lingüística, no a la cantidad de información expuesta.\n\nUso de la inteligencia artificial\n\nEn esta tarea deberéis utilizar una herramienta de inteligencia artificial de vuestra elección como recurso de apoyo para organizar y revisar el guion (denominado en inglés “script”) de vuestra exposición. No obstante, deberéis revisar y adaptar el contenido generado, asegurándoos de que comprendéis toda la información y sois capaces de expresarla con vuestras propias palabras.\n\nEl uso de la inteligencia artificial en la elaboración del guion deberá declararse obligatoriamente. Para ello, deberéis incluir una breve declaración de uso en la que indiquéis:\n\n-\nNombre de la herramienta de inteligencia artificial utilizada.\n\n-\nFinalidad de su uso.\n\n-\nInstrucciones o prompts introducidos.\n\n-\nAl menos dos ejemplos concretos de modificaciones realizadas sobre el contenido generado por la IA, indicando la propuesta original, la modificación realizada y una breve justificación del cambio.\n\nDeberéis elaborar y utilizar una presentación como material de apoyo visual durante vuestra exposición. Sin embargo, ni la presentación ni el guion serán objeto de calificación independiente, ya que la evaluación se centrará en vuestra competencia oral en inglés.\n\nRecordad que se trata de una exposición oral, no de una actividad de lectura. Por tanto, deberéis evitar leer literalmente el guion durante vuestra intervención.\n\nEntrega de la tarea en el Aula Virtual\n\nLa entrega de esta tarea será individual, independientemente de que la exposición oral se realice de manera individual o grupal.\n\nCada estudiante deberá subir al Aula Virtual los siguientes archivos:\n\n-\nPresentación: material de apoyo visual utilizado durante la exposición oral. En el caso de las exposiciones grupales, todos los integrantes deberán subir la misma presentación.\n\n-\nDeclaración de uso de la inteligencia artificial: documento individual en el que se recojan los aspectos anteriormente indicados: nombre de la herramienta utilizada, finalidad de su uso, instrucciones o prompts introducidos y, al menos, dos ejemplos concretos de modificaciones realizadas sobre el contenido generado, acompañados de su correspondiente justificación.\n\nAunque hayáis trabajado en grupo, cada estudiante deberá elaborar su propia declaración de uso de la inteligencia artificial, reflejando su participación personal en el proceso de preparación y revisión del guion de la exposición.\n\nAsimismo, se recuerda que cada alumno obtendrá una nota individual en base a su desempeño oral en inglés.\n\nCuándo depositar la entrega en el Aula Virtual\n\nDeberéis depositar los archivos correspondientes a esta tarea en el Aula Virtual antes del inicio de la clase en la que tendrá lugar vuestra exposición oral.\n\nDe este modo, las presentaciones estarán disponibles con antelación, lo que permitirá agilizar el desarrollo de las exposiciones, evitar pérdidas de tiempo entre las intervenciones y garantizar el cumplimiento de los tiempos establecidos.",
@@ -799,6 +805,31 @@
    "error": false
   },
   {
+   "id": "71915",
+   "curso": "759",
+   "cursoNombre": "DAW - 0612. Desarrollo web en entorno cliente",
+   "mod": "assign",
+   "nombre": "Ejercicio Autónomo Completo HTML, CSS y JavaScript",
+   "seccion": "1ª Evaluación",
+   "apertura": "2026-12-09T23:00:00.000Z",
+   "cierre": "2026-12-10T13:15:00.000Z",
+   "entrega": "Todavía no se han realizado envíos",
+   "calif": "Sin calificar",
+   "nota": null,
+   "enunciado": "- Guia_Actividad_Guiada_Cliente_JS_BOM_Storage_2DAW.docx\n10 de diciembre de 2026, 00:13\n\n- starter.zip\n10 de diciembre de 2026, 00:13",
+   "adjuntos": [
+    {
+     "nombre": "Guia_Actividad_Guiada_Cliente_JS_BOM_Storage_2DAW.docx",
+     "url": "https://campus.digitechfp.com/pluginfile.php/80265/mod_assign/introattachment/0/Guia_Actividad_Guiada_Cliente_JS_BOM_Storage_2DAW.docx?forcedownload=1"
+    },
+    {
+     "nombre": "starter.zip",
+     "url": "https://campus.digitechfp.com/pluginfile.php/80265/mod_assign/introattachment/0/starter.zip?forcedownload=1"
+    }
+   ],
+   "error": false
+  },
+  {
    "id": "62107",
    "curso": "761",
    "cursoNombre": "DAW - 0613. Desarrollo web en entorno servidor",
@@ -807,7 +838,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-09-28T11:10:00.000Z",
    "cierre": "2026-09-28T20:00:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- Manual Visual Thinking (1).pdf\n28 de septiembre de 2026, 13:16",
@@ -907,7 +938,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-10-01T07:30:00.000Z",
    "cierre": "2026-10-05T12:00:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- Práctica Gestión de pedidos con Arrays.pdf\n1 de octubre de 2026, 10:24",
@@ -928,7 +959,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-10-05T07:30:00.000Z",
    "cierre": "2026-10-05T12:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- Práctica PHP $POST.pdf\n5 de octubre de 2026, 12:32",
@@ -949,7 +980,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-10-05T07:30:00.000Z",
    "cierre": "2026-10-06T12:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- Práctica Array $POST II.pdf\n5 de octubre de 2026, 13:49",
@@ -970,7 +1001,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-10-08T07:30:00.000Z",
    "cierre": "2026-10-13T12:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- Práctica PHP $POST IA.pdf\n8 de octubre de 2026, 09:48",
@@ -991,7 +1022,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-10-06T07:30:00.000Z",
    "cierre": "2026-10-08T12:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- figura1.jpg\n6 de octubre de 2026, 11:14\n\n- figura2.jpg\n6 de octubre de 2026, 11:14\n\n- figura3.jpg\n6 de octubre de 2026, 11:14\n\n- figura4.jpg\n6 de octubre de 2026, 11:14\n\n- figura5.jpg\n6 de octubre de 2026, 11:14",
@@ -1028,7 +1059,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-10-13T07:30:00.000Z",
    "cierre": "2026-10-15T12:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "PAUTAS REALIZACIÓN ACTIVIDAD GUIADA\n\n1.Diseñar el formulario, en un documento php.\n\n(formulario.php)\n\n-Asignar name a todos los controles de formulario, porque esa referencia será el nombre de la celda del array $_POST, y $_GET.\n\n-Agregamos el código if($_POST), y almacenamos los valores en variables.\n\n2.plantilla, diseñamos la estructura con capas div, como lo hacemos habitutalmente.\n\nDentro de la capa, utilizamos php para coger los datos de los arrays, $_GET.\n\nEJ.\n\n<div>\n\n<?php\n\n$imagen=$_GET['foto'];\n\necho(\"<img src='$imagen'\">);\n\n?>\n\n</div>\n\nComo $_GET, me permite pasar los datos a través de la url, tenemos que pasar los parámetros cuando pulsamos el botón.\n\n<a href=\"plantilla.php?file=<?=$nombrefoto?>&file2=<?=$texto1?>&file3=<?=$texto2?>&file4=<?=$texto3?>&file5=<?=$texto4?>?>\"><input type=\"BUTTON\" name=\"b1\" value=\"Ver plantilla\"></a>\n\n2.Configurar el código para conseguir subir una copia del archivo al servidor.\n\n-Utilizamos el $_FILES, para seleccionar el archivo y crear el archivo temporal.\n\n-Método copy, lanzamos la orden de que copie el archivo en el directorio especificado.\n\nif($_POST)\n\n{\n\n$temporal=$_FILES[\"foto\"][\"tmp_name\"];\n\n$archivo=$_FILES[\"foto\"][\"name\"];\n\n$copia=\"C:xampp/htdocs/img/\".$archivo;\n\ncopy ($temporal,$copia);\n\necho(\"El archivo se ha subido con éxito\");\n\necho(\"<br>\".$archivo);\n\n}\n\n- Práctica SFILES,include y required.pdf\n13 de octubre de 2026, 10:38",
@@ -1049,7 +1080,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-10-15T07:30:00.000Z",
    "cierre": "2026-10-19T12:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- Práctica II SFILES,include y required.pdf\n15 de octubre de 2026, 11:15",
@@ -1070,7 +1101,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-10-19T07:30:00.000Z",
    "cierre": "2026-10-19T12:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "El objetivo del ejercicio, es que cuando la cookie se ha creado, aparece directamente el email en la caja, cuando se recarga la página, ya que se lee la cookie y el valor especificado.",
@@ -1086,7 +1117,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-10-19T07:30:00.000Z",
    "cierre": "2026-10-20T12:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "Se debe crear la cookie al pulsar el botón, y cuando se recarga la página que contiene el formulario debe aparecer el valor de la cookie\n\n- Práctica wireframe aplicación con arrays del sistema.pdf\n19 de octubre de 2026, 13:13",
@@ -1107,7 +1138,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-10-19T07:30:00.000Z",
    "cierre": "2026-10-26T13:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "Se debe crear la cookie al pulsar el botón, y cuando se recarga la página que contiene el formulario debe aparecer el valor de la cookie. Para esta entrega, realizar los tres primeros archivos.\n\n- Práctica wireframe aplicación con arrays del sistema.pdf\n20 de octubre de 2026, 09:51",
@@ -1186,7 +1217,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-10-27T07:44:00.000Z",
    "cierre": "2026-10-27T10:15:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- Práctica Buscador php.pdf\n27 de octubre de 2026, 08:51",
@@ -1207,7 +1238,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-10-27T07:44:00.000Z",
    "cierre": "2026-10-29T10:15:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- Practica Buscador Select II.pdf\n27 de octubre de 2026, 10:48",
@@ -1228,7 +1259,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-03T08:20:00.000Z",
    "cierre": "2026-11-03T10:15:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- Práctica Insert.pdf\n3 de noviembre de 2026, 09:20",
@@ -1312,7 +1343,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-10T09:30:00.000Z",
    "cierre": "2026-11-12T10:15:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- Proyecto FORO.pdf\n10 de noviembre de 2026, 10:38",
@@ -1333,7 +1364,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-16T11:08:00.000Z",
    "cierre": "2026-11-17T13:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- Tarea Usuarios proyecto.pdf\n16 de noviembre de 2026, 12:42",
@@ -1354,7 +1385,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-19T09:08:00.000Z",
    "cierre": "2026-11-24T13:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- Proyecto Foro Fase IV.pdf\n19 de noviembre de 2026, 10:37",
@@ -1375,7 +1406,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-30T09:08:00.000Z",
    "cierre": "2026-12-09T10:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "- Proyecto Foro Fase V Diseño Perfil.pdf\n24 de noviembre de 2026, 10:08",
@@ -1465,7 +1496,7 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-30T23:00:00.000Z",
    "cierre": "2026-12-10T13:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
+   "entrega": "Enviado para calificar",
    "calif": "Sin calificar",
    "nota": null,
    "enunciado": "Siguiendo como modelo esta página maquétala, obteniendo exactamente el mismo resultado, una primera vez únicamente usando FlexBox y otra segunda vez usando Grid Layout.\n\nhttps://www.zara.com/es/es/woman-christmas-sweaters-l17201.html?v1=2825972\n\nRequisitos:\n\n- Usa únicamente FlexBox/Grid Layout (hasta 4 puntos).\n- Maqueta hasta la imagen número 10 (hasta 1 punto).\n- Usa únicamente medidas de valor relativo (hasta 2,5 puntos).\n- No olvides incluir los elementos propios del menú y el buscador (sin que los elementos se desplieguen) (hasta 2,5 puntos).\n\nPara superar el ejercicio se debe obtener un 5.\n\nEntregable:\n- Formato ZIP",
@@ -1504,6 +1535,22 @@
     "max": 10
    },
    "enunciado": "El 25 de septiembre de 2015 la Asamblea General de Naciones Unidas aprobó, por unanimidad, la Agenda 2030 para el Desarrollo Sostenible: un plan de acción en favor de las personas, el planeta, la prosperidad y la paz universal. Cuenta con 17 Objetivos de Desarrollo Sostenible (ODS) y 169 metas concretas a desarrollar con horizonte 2030.\n\nEscoge dos países, uno industrializado y otro en vías de desarrollo, y compara dos Objetivos de Desarrollo Sostenible en ellos. Será un estudio de mayor relevancia si has elegido una combinación de objetivos-países donde al menos uno de los indicadores refleja una mejor posición en el país en vías de desarrollo. Acompaña los indicadores escogidos con la información relacionada que puedas encontrar en la web.\n\nPara la realización del trabajo, utiliza el Informe sobre el Desarrollo Sostenible 2025 que encontrarás en el siguiente enlace:\n\nhttps://dashboards.sdgindex.org/\n\nId al apartado “Ver clasificaciones”. Aquí tenéis la información por países de todos sus ODS.\n\nPara la realización del trabajo, podéis hacer grupos de trabajo de dos alumnos máximo, o presentarlo de forma individual. En el caso de que lo hagáis en grupo, debe figurar en el documento que entregáis el nombre y apellidos de los componentes del grupo y en la entrega final deberán subir el trabajo a la plataforma todos los componentes del grupo.",
+   "adjuntos": [],
+   "error": false
+  },
+  {
+   "id": "71223",
+   "curso": "767",
+   "cursoNombre": "DAW - 1708. Sostenibilidad aplicada al sistema productivo",
+   "mod": "assign",
+   "nombre": "Actividad evaluable 3: Crónica desde un Ecosistema en Peligro",
+   "seccion": "1ª Evaluación",
+   "apertura": "2026-12-11T10:45:00.000Z",
+   "cierre": "2026-12-11T11:40:00.000Z",
+   "entrega": "Enviado para calificar",
+   "calif": "Sin calificar",
+   "nota": null,
+   "enunciado": "A realizar de forma individual o por parejas, deberéis escoger uno de los siguientes ecosistemas:\n\n* Bosque mediterráneo\n\n* Arrecife de coral\n\n* Humedal\n\n* Tundra\n\n* Pradera\n\n* Selva amazónica\n\n* Estuario / manglar\n\n* Campo agrícola intensivo\n\n* Río de montaña\n\n* Antártida\n\nUna vez elegido, debéis elaborar un documento que contemple lo siguiente:\n\n1. Identificación del ecosistema, características, ubicación.\n\n2. Causas humanas que le están afectando (contaminación, sobreexplotación, cambio climático, urbanización, etc.).\n\n3. Especies clave que lo poblan, como pensáis que pueden evolucionar su supervivencia.\n\n4. Consecuencias ecológicas que pueden ocurrir/están ocurriendo. ¿En cuánto tiempo pensáis que puede empeorar?¿Creéis que hay punto de no retorno?\n\n5. Sois unos dirigentes de los países donde existe una gran extensión de dicho ecosistema, ¿Qué soluciones realistas se os ocurren para solucionar el problema o mitigar los efectos?\n\nPodéis utilizar la IA para enriquecer el trabajo, pero si lo hacéis deberéis incluir un punto donde detalléis para que la habéis usado y que datos habéis incluido de sus respuestas.\n\nPara los que hayáis hecho la actividad por parejas, los dos componentes deberéis subir a la plataforma el trabajo final.",
    "adjuntos": [],
    "error": false
   },
@@ -1571,8 +1618,8 @@
    "entrega": "Todavía no se han realizado envíos",
    "calif": "Calificado",
    "nota": {
-    "valor": 0,
-    "max": 100
+    "valor": 8.05,
+    "max": 10
    },
    "enunciado": "- ÁLVARO QUERO SANDOVAL_444202_assignsubmission_file_quero.alvaro.p1.pdf\n1 de diciembre de 2026, 20:45\n\n- DIEGO RIOS ARROYO_444199_assignsubmission_file_rios.diego.p1.pdf\n1 de diciembre de 2026, 20:45\n\n- ELÍAS JOSÉ NIETO URIETA_444195_assignsubmission_file_Nieto.Elias.p1.docx.pdf\n1 de diciembre de 2026, 20:45\n\n- EMERSON GEOVANY RODRIGUEZ ESCOBAR_444204_assignsubmission_file_RODRIGUEZESCOBAR.EMERSONGEOVANY.P1.pdf\n1 de diciembre de 2026, 20:45\n\n- FABRIZIO ALEJANDRO RIGA ROSA_444207_assignsubmission_file_riga.fabrizio.p1.docx\n1 de diciembre de 2026, 20:45\n\n- HÉCTOR MORÁN GONZALÉZ_444196_assignsubmission_file_morangonzalez.hector.p1.docx\n1 de diciembre de 2026, 20:45\n\n- JEANKERLIS COROMOTO TOVAR ARCILA_444200_assignsubmission_file_Política de seguridad.pdf\n1 de diciembre de 2026, 20:45\n\n- JORGE DONATE DÍEZ_444205_assignsubmission_file_donate.jorge.p1.pdf\n1 de diciembre de 2026, 20:45\n\n- JOSEPH FRANCO VERA CABANA_444193_assignsubmission_file_vera.joseph.p1.docx\n1 de diciembre de 2026, 20:45\n\n- PAULA GONZÁLEZ MALDONADO_444194_assignsubmission_file_González.Paula.p1.pdf\n1 de diciembre de 2026, 20:45\n\n- PRACTICA 2 CS DAW 2026-2027.docx\n2 de diciembre de 2026, 09:53\n\n- ROBERTO BURGOS VIDAL_444201_assignsubmission_file_burgos.roberto.p1.docx\n1 de diciembre de 2026, 20:45\n\n- SANTIAGO REGUERO FERNANDEZ_444198_assignsubmission_file_reguero.santiago.p1.docx\n1 de diciembre de 2026, 20:45\n\n- SERGIO TARRAGA ACEVES_444206_assignsubmission_file_PRÁCTICA 1 CIBERSEGURIDAD.pdf\n1 de diciembre de 2026, 20:45\n\n- TATIANA GUSHCHINA GORBUNOVA_444197_assignsubmission_file_gushchina.tatiana.p1 (1).docx\n1 de diciembre de 2026, 20:45",
    "adjuntos": [
@@ -1739,9 +1786,12 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-18T11:40:00.000Z",
    "cierre": "2026-12-09T13:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
-   "calif": "Sin calificar",
-   "nota": null,
+   "entrega": "Enviado para calificar",
+   "calif": "Calificado",
+   "nota": {
+    "valor": 9,
+    "max": 10
+   },
    "enunciado": "Vamos a comenzar nuestro gran proyecto final de creación de empresa. Lo primero de todo, organizarnos, vamos a crear grupos de 2-3 personas, vais a hacer juntos la mayoría de las actividades hasta finales de febrero… Para que los grupos sean realmente potentes en cuanto a conocimiento, combinareis integrantes de las dos áreas de conocimiento en el aula DAW y Marketing. (proporción 2-1)\n\nUna vez creados los grupos, vamos a pensar en qué proyecto de empresa podríais hacer de forma conjunta en la Comunidad de Madrid. Para ello, rellenaréis de forma conjunta el archivo “FICHA DE ANÁLISIS DE UN SECTOR PRODUCTIVO”, como primer paso para vuestro proyecto.\n\nUna vez completada, todos los componentes del equipo subiréis el archivo resultante a la plataforma.\n\nNota: La elección del sector donde vayáis a situar vuestra futura empresa puede cambiar si desarrolláis una nueva idea que os resulte mas interesante, pero deberéis desarrollar un nuevo documento de análisis…\n\n- FICHA DE ANÁLISIS DE UN SECTOR PRODUCTIVO.docx\n17 de noviembre de 2026, 12:40",
    "adjuntos": [
     {
@@ -1760,14 +1810,38 @@
    "seccion": "1ª Evaluación",
    "apertura": "2026-11-25T10:45:00.000Z",
    "cierre": "2026-12-09T13:30:00.000Z",
-   "entrega": "Todavía no se han realizado envíos",
-   "calif": "Sin calificar",
-   "nota": null,
+   "entrega": "Enviado para calificar",
+   "calif": "Calificado",
+   "nota": {
+    "valor": 9,
+    "max": 10
+   },
    "enunciado": "Actividad grupal, con los grupos ya hechos para la actividad 1.\n\nContinuando con nuestro proyecto empresarial , vamos a completar el archivo anexo “Ficha de generación de ideas”, se trata de poner sobre el papel ideas emprendedoras concretas que nos lleven a la generación de una idea de negocio. Esta ficha debe estar alineada con la que habéis realizado de “Análisis de un sector productivo”. Si por cualquier motivo en el grupo habéis decidido cambiar la idea inicial, también deberéis rehacer esa primera ficha.\n\nComo en la actividad anterior, la ficha final que hagáis debéis de subirla a la plataforma cada componente del grupo que habéis formado.\n\n- Ficha de generación de ideas.docx\n24 de noviembre de 2026, 18:25",
    "adjuntos": [
     {
      "nombre": "Ficha de generación de ideas.docx",
      "url": "https://campus.digitechfp.com/pluginfile.php/78794/mod_assign/introattachment/0/Ficha%20de%20generaci%C3%B3n%20de%20ideas.docx?forcedownload=1"
+    }
+   ],
+   "error": false
+  },
+  {
+   "id": "67366",
+   "curso": "766",
+   "cursoNombre": "DAW/MKP - 1710. Itinerario para la empleabilidad II",
+   "mod": "assign",
+   "nombre": "ACTIVIDAD-3: Factura digital",
+   "seccion": "1ª Evaluación",
+   "apertura": "2026-12-09T11:40:00.000Z",
+   "cierre": "2026-12-09T13:30:00.000Z",
+   "entrega": "Enviado para calificar",
+   "calif": "Sin calificar",
+   "nota": null,
+   "enunciado": "Esta actividad debéis realizarla de forma individual.\n\nElabora dos facturas sobre tu proyecto grupal en clase, una sin retención profesional, y otra con retención profesional, utilizando el modelo de Excel que encontrarás anexo a la actividad. Una vez realizada cada factura, guárdala en Excel con nombre diferente cada una y sube finalmente los dos archivos al Campus.\n\nNo olvides añadir los datos necesarios para su correcta realización. Si además completas los datos adicionales, tendrás una mejor nota...\n\n- Archivo Excel Factura.xlsx\n2 de diciembre de 2026, 14:04",
+   "adjuntos": [
+    {
+     "nombre": "Archivo Excel Factura.xlsx",
+     "url": "https://campus.digitechfp.com/pluginfile.php/75702/mod_assign/introattachment/0/Archivo%20Excel%20Factura.xlsx?forcedownload=1"
     }
    ],
    "error": false
@@ -2143,6 +2217,14 @@
    "url": "https://campus.digitechfp.com/mod/resource/view.php?id=62093"
   },
   {
+   "id": "71872",
+   "curso": "760",
+   "cursoNombre": "DAW - Tutoría 2º",
+   "tipo": "resource",
+   "nombre": "DISTRIBUCIÓN EXÁMENES 1ª EVALUACIÓN",
+   "url": "https://campus.digitechfp.com/mod/resource/view.php?id=71872"
+  },
+  {
    "id": "63123",
    "curso": "801",
    "cursoNombre": "DAW/MKP - 1665. Digitalización Aplicada al Sistema Productivo",
@@ -2312,9 +2394,14 @@
   "70754": "0179-Ingles-Profesional/Tareas/2026-12-11 - Unit 1, 2 and 3. Speaking presentation on writing tasks.md",
   "70983": "0615-DIW-Diseno-Interfaces/Tareas/2026-12-01 - Práctica 04 - Diseño con FlexBox y Grid Layout.md",
   "71204": "0615-DIW-Diseno-Interfaces/Tareas/2026-12-10 - Práctica 05 - Maquetación con FlexBox y con Grid Layout.md",
+  "71223": "1708-Sostenibilidad/Tareas/2026-12-11 - Actividad evaluable 3 Crónica desde un Ecosistema en Peligro.md",
   "71249": "COM314-Ciberseguridad/Tareas/2026-12-04 - PRACTICA 2.md",
   "71588": "0612-DWEC-Entorno-Cliente/Tareas/2026-12-11 - Ejercicios de Import y Export 04122026.md",
   "71604": "0179-Ingles-Profesional/Tareas/sin-fecha - Unit 3. Passive Voice, Perfect Tenses and Modals - Reading exercise.md",
-  "71605": "0179-Ingles-Profesional/Tareas/sin-fecha - Unit 3. Passive Voice, Perfect Tenses and Modals - Reading exercise (71605).md"
+  "71605": "0179-Ingles-Profesional/Tareas/sin-fecha - Unit 3. Passive Voice, Perfect Tenses and Modals - Reading exercise (71605).md",
+  "71915": "0612-DWEC-Entorno-Cliente/Tareas/2026-12-10 - Ejercicio Autónomo Completo HTML, CSS y JavaScript.md",
+  "71977": "0613-DWES-Entorno-Servidor/Examenes/sin-fecha - Examen 1º Ev Desarrollo web en entorno servidor RA1.md",
+  "71978": "0613-DWES-Entorno-Servidor/Examenes/sin-fecha - Examen 1º Ev Desarrollo web en entorno servidor RA 2.md",
+  "71979": "0613-DWES-Entorno-Servidor/Examenes/sin-fecha - Examen 1º Ev Desarrollo web en entorno servidor RA 3.md"
  }
 }
