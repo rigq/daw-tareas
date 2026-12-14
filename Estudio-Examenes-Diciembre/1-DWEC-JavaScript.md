@@ -375,6 +375,10 @@ boton.addEventListener("click", () => {
 - Clase: `constructor`, `this`, `new`, `#privado`, `get/set`, `extends`, `super()` antes de `this`
 - `throw new Error("…")` → salta al `catch (e)` → `e.message`
 - DOM: `getElementById`, `.value` (string), `.innerHTML`, `addEventListener("click", …)`
+- Módulos ES (`.mjs`): `export const X` / `export function f` (nombradas, se importan **con llaves y el mismo nombre**: `import { f, X } from "./m.mjs"`) · `export default g` (una por archivo, se importa **sin llaves** y con el nombre que quieras: `import g from "./m.mjs"`) · todo junto: `import g, { f } from …` · `import * as m from …`
+- CommonJS (`.cjs`): `module.exports = Clase` → `const Clase = require("./x.cjs")` · varias: `module.exports = { a, b }` → `const { a } = require(…)`
+- `console.count("k")` → `k: 1`, `k: 2`… · `countReset("k")` vuelve a 0 · `console.trace()` muestra la pila de llamadas · `console.group()` / `groupEnd()` sangra · `console.time("t")` / `timeEnd("t")` → `t: 0.12ms` · `console.table(obj)` · `console.error` / `console.warn`
+- `a ?? b` → `b` solo si `a` es `null`/`undefined` (`0 ?? 5` → `0`, pero `0 || 5` → `5`) · `obj?.prop` → `undefined` en vez de error
 - En el práctico: **valida tipos con `typeof` primero**, respeta el orden de `if / else if`, y **copia los mensajes exactamente** como en el enunciado
 
 ---
