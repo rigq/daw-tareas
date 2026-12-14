@@ -23,7 +23,7 @@ Tu progreso se guarda en el navegador. El contenido de "Aprende", "Chuleta" y "E
 
 | Guía | Asignatura | Cómo crees que será el examen |
 |---|---|---|
-| [1-DWEC-JavaScript.md](1-DWEC-JavaScript.md) | Desarrollo web en entorno cliente | Test de "¿qué muestra la consola?" + ejercicios de código a bolígrafo |
+| [1-DWEC-JavaScript.md](1-DWEC-JavaScript.md) | Desarrollo web en entorno cliente | **Depuración de código** (encontrar y corregir errores) + ejercicios de código a bolígrafo |
 | [2-DIW-Diseno-Interfaces.md](2-DIW-Diseno-Interfaces.md) | Diseño de interfaces web | Teoría (diseño, color, tipografía) + te dan un boceto y escribes el HTML y el CSS (Flexbox y Grid) |
 | [3-Despliegue.md](3-Despliegue.md) | Despliegue de aplicaciones web | Preguntas cortas: arquitectura web, HTTP, puertos, Apache, XAMPP y Docker |
 | [4-Ciberseguridad.md](4-Ciberseguridad.md) | Ciberseguridad | Definiciones y ejemplos: pilares, activos, amenaza, riesgo, ataques, Unit42 (**ojo a la ortografía**) |
@@ -89,7 +89,7 @@ Unas **5 horas y media al día**, en bloques de 50 minutos. Las horas son orient
 |---|---|---|
 | 1 | Ciberseguridad | Aprende 6-9: tipos de ataque, contraseñas, ENS y Unit42. Laboratorio: clasificadores y cifras |
 | 2 | Ciberseguridad | Test completo + Ejercicios 13-18 + entrenador de tildes |
-| 3 | DWEC | **Simulacro**: test de 20 preguntas + ejercicio F en 50 minutos |
+| 3 | DWEC | **Simulacro**: depuración G-L sin mirar + ejercicio F, en 50 minutos |
 | 4 | Despliegue | Test completo y tarjetas |
 | 5 | DIW | Test completo y tarjetas |
 | 6 (30 min) | Repaso general | Las cuatro chuletas y "Repasa esto" |

@@ -8,6 +8,8 @@ Lo dado en clase (archivos `00-Inicio.js` a `16-objects.js`, `clases.js` y el pr
 
 1. Variables y tipos · 2. Operadores · 3. Strings · 4. Condicionales · 5. Bucles · 6. Arrays · 7. Set y Map · 8. Funciones · 9. Objetos · 10. Clases · 11. Excepciones y DOM
 
+> **Este examen: depuración de código + ejercicios en papel.** Te darán código con errores para encontrarlos, explicarlos y corregirlos, y ejercicios para escribir a bolígrafo. Practica con los ejercicios **G a L (depuración)** y **A a F (escribir código)**, y repasa el bloque "Depurar" de la chuleta.
+
 Los exámenes 1B y 1C fueron así, y el profesor ya pedía los ejercicios **en papel y a bolígrafo**:
 
 - **20 preguntas tipo test** de "¿qué muestra la consola?".
@@ -381,6 +383,31 @@ boton.addEventListener("click", () => {
 - `a ?? b` → `b` solo si `a` es `null`/`undefined` (`0 ?? 5` → `0`, pero `0 || 5` → `5`) · `obj?.prop` → `undefined` en vez de error
 - En el práctico: **valida tipos con `typeof` primero**, respeta el orden de `if / else if`, y **copia los mensajes exactamente** como en el enunciado
 
+**Depurar: qué error da y por qué**
+
+- `ReferenceError: x is not defined` → variable sin declarar, mal escrita (`tipo` ≠ `TIPO`) o usada **fuera de su bloque** (`let` dentro del `for`)
+- `ReferenceError: … before initialization` / `Must call super…` → usar `let`/`const` antes de declararla · `this` antes de `super()`
+- `TypeError: x is not a function` → método que no existe (`map.add`, `set.push`, `arr.size()`) o llamar a una clase sin `new`
+- `TypeError: Cannot read properties of null` → `getElementById` no encontró nada (`"#id"` con almohadilla, id mal escrito o script antes del HTML)
+- `TypeError: … which has only a getter` → asignar a una propiedad que solo tiene `get`
+- `SyntaxError` → llaves/paréntesis sin cerrar, `import { x }` de un `export default`, `const` sin valor
+
+**Errores que NO avisan (los más preguntados)**
+
+- `=` en un `if` (asigna, no compara) → usa `===`
+- `<=` con `length` en un `for` → lee una posición de más (`undefined` → `NaN`)
+- Acumulador declarado **dentro** del bucle → se reinicia en cada vuelta
+- Función sin `return` → devuelve `undefined`
+- `switch` sin `break` → se ejecutan los `case` siguientes · `switch` compara con `===` (`"3"` no entra en `case 3`)
+- `.value` + número → concatena (`"10" + 5` → `"105"`): usa `Number(...)`
+- `addEventListener("click", f())` → ejecuta `f` ya y pasa `undefined`: va **sin paréntesis**
+- `for...in` sobre un Map/Set → no recorre nada: usa `for...of`
+- `set.length` / `map["clave"]` → `undefined`: usa `size` y `get`
+- `throw "texto"` → `e.message` es `undefined`: usa `throw new Error("texto")`
+- `nombre = nombre` en el constructor → falta `this.`
+
+**Cómo contestar en papel**: numera cada error y escribe **línea · qué pasa · por qué · corrección**. Luego reescribe el código bien y di qué muestra la consola.
+
 ---
 
 ## Ejercicios en papel
@@ -526,6 +553,114 @@ Inspirado en la Expedición Científica: una tienda registra productos.
    - si todo va bien, cree el producto, lo meta en `inventario`, añada el código al Set y muestre `"Registrado X. Total: Y €"`;
    - si hay error, muestre `"Error: " + mensaje`.
 5. Función `informe()` que recorra el inventario con `forEach` y muestre la suma de todos los totales.
+
+### Depuración (encuentra, explica y corrige)
+
+En cada uno: numera los errores (línea, qué pasa y por qué), reescribe el código corregido y di qué muestra la consola.
+
+**G · Media de notas** (4 errores)
+
+```js
+function media(notas) {
+  for (let i = 0; i <= notas.length; i++) {
+    let suma = 0;
+    suma += notas[i];
+  }
+  suma / notas.length;
+}
+const m = media([6, 8, 10]);
+if (m = 8) console.log("Notable");
+```
+
+**H · Día de la semana** (3 errores; `entrada` viene de un `<input>`)
+
+```js
+let entrada = "3";
+switch (entrada) {
+  case 1: console.log("Lunes");
+  case 2: console.log("Martes");
+  case 3: console.log("Miércoles");
+  default: console.log("Día no válido");
+}
+const total = entrada + 2;
+console.log("Dentro de dos días: " + total);
+```
+
+**I · Clase con herencia** (6 errores; tiene que mostrar `Teclado: 40`)
+
+```js
+class Producto {
+  #precio;
+  constructor(nombre, precio) {
+    nombre = nombre;
+    this.precio = precio;
+  }
+  get precio() { return this.#precio; }
+  aplicarDescuento(pct) {
+    if (pct < 0 || pct > 100) throw "Descuento no válido";
+    this.#precio = this.#precio * pct / 100;
+  }
+}
+class Oferta extends Producto {
+  constructor(nombre, precio, fin) {
+    this.fin = fin;
+    super(nombre, precio);
+  }
+}
+const o = Oferta("Teclado", 50, "31/12");
+try {
+  o.aplicarDescuento(20);
+  console.log(o.nombre + ": " + o.precio);
+} catch (e) {
+  console.log(e.message);
+}
+```
+
+**J · Botón que suma** (3 errores; cada clic suma lo escrito al total)
+
+```html
+<input id="cantidad" type="number">
+<button id="btn">Sumar</button>
+<p id="resultado"></p>
+<script>
+  let total = 0;
+  const btn = document.getElementById("#btn");
+  btn.addEventListener("click", sumar());
+  function sumar() {
+    const cantidad = document.getElementById("cantidad").value;
+    total = total + cantidad;
+    document.getElementById("resultado").innerHTML = "Total: " + total;
+  }
+</script>
+```
+
+**K · Stock con Map y Set** (5 errores)
+
+```js
+const stock = new Map();
+stock.set("manzana", 5);
+stock.set("pera", 0);
+stock.add("kiwi", 3);
+const agotados = new Set();
+for (const [fruta, unidades] in stock) {
+  if (unidades = 0) agotados.add(fruta);
+}
+console.log("Agotados: " + agotados.length);
+console.log(stock["manzana"]);
+```
+
+**L · Módulos** (4 errores; `util.mjs` está bien)
+
+```js
+// util.mjs
+export default function iva(p) { return p * 1.21; }
+export const TIPO = 21;
+
+// main.mjs
+import { iva, TIPO } from "./util";
+const Rectangle = require("./rectangle.cjs");
+console.log(iva(100), tipo);
+```
 
 ---
 
@@ -757,6 +892,135 @@ registrar("ab1", 10, 3);   // Registrado AB1. Total: 30 €
 registrar("AB1", 5, 1);    // Error: El código ya existe
 registrar("cd2", -4, 1);   // Error: Precio no válido
 informe();                 // Valor total del inventario: 30 €
+```
+
+### G · Media de notas
+
+1. `i <= notas.length` lee `notas[3]`, que es `undefined` → `NaN`. Va `i < notas.length`.
+2. `let suma = 0` dentro del `for`: se reinicia en cada vuelta y **no existe fuera del bloque** → `ReferenceError: suma is not defined` (es lo primero que salta). Se declara antes del bucle.
+3. Falta `return`: la función devolvería `undefined`.
+4. `if (m = 8)` asigna 8 (truthy) y siempre entra. Va `===`.
+
+```js
+function media(notas) {
+  let suma = 0;
+  for (let i = 0; i < notas.length; i++) {
+    suma += notas[i];
+  }
+  return suma / notas.length;
+}
+const m = media([6, 8, 10]);
+if (m === 8) console.log("Notable");   // Notable
+```
+
+### H · Día de la semana
+
+1. `switch` compara con `===`: `"3"` (string) no es igual a `3` → solo sale `Día no válido`. Convierte: `switch (Number(entrada))`.
+2. Faltan los `break`: una vez dentro de `case 3` también ejecutaría el `default`.
+3. `entrada + 2` concatena → `"32"`. Va `Number(entrada) + 2`.
+
+```js
+let entrada = "3";
+const dia = Number(entrada);
+switch (dia) {
+  case 1: console.log("Lunes"); break;
+  case 2: console.log("Martes"); break;
+  case 3: console.log("Miércoles"); break;
+  default: console.log("Día no válido");
+}
+console.log("Dentro de dos días: " + (dia + 2));
+// Miércoles
+// Dentro de dos días: 5
+```
+
+### I · Clase con herencia
+
+1. `nombre = nombre` no guarda nada en el objeto → `this.nombre = nombre`.
+2. `this.precio = precio`: `precio` solo tiene `get` → `TypeError: Cannot set property precio … which has only a getter`. Va `this.#precio = precio`.
+3. `this.fin` antes de `super()` → `ReferenceError`. `super(...)` va primero.
+4. `Oferta(...)` sin `new` → `TypeError: Class constructor Oferta cannot be invoked without 'new'`.
+5. `throw "texto"` → `e.message` sería `undefined`. Va `throw new Error("Descuento no válido")`.
+6. `precio * pct / 100` deja el 20 % del precio (10). Un descuento del 20 % es `precio * (100 - pct) / 100`.
+
+```js
+class Producto {
+  #precio;
+  constructor(nombre, precio) {
+    this.nombre = nombre;
+    this.#precio = precio;
+  }
+  get precio() { return this.#precio; }
+  aplicarDescuento(pct) {
+    if (pct < 0 || pct > 100) throw new Error("Descuento no válido");
+    this.#precio = this.#precio * (100 - pct) / 100;
+  }
+}
+class Oferta extends Producto {
+  constructor(nombre, precio, fin) {
+    super(nombre, precio);
+    this.fin = fin;
+  }
+}
+const o = new Oferta("Teclado", 50, "31/12");
+try {
+  o.aplicarDescuento(20);
+  console.log(o.nombre + ": " + o.precio);   // Teclado: 40
+} catch (e) {
+  console.log(e.message);
+}
+```
+
+### J · Botón que suma
+
+1. `getElementById("#btn")` busca un id que se llama `#btn` → `null` → `TypeError: Cannot read properties of null (reading 'addEventListener')`. Va sin `#`.
+2. `sumar()` con paréntesis ejecuta la función al cargar y pasa `undefined` al evento. Va `sumar` sin paréntesis.
+3. `.value` es string: `0 + "10"` → `"010"`. Va `Number(...)`.
+
+```js
+let total = 0;
+const btn = document.getElementById("btn");
+btn.addEventListener("click", sumar);
+function sumar() {
+  const cantidad = Number(document.getElementById("cantidad").value);
+  total = total + cantidad;
+  document.getElementById("resultado").innerHTML = "Total: " + total;
+}
+// Escribes 10 y clic → Total: 10; otro clic → Total: 20
+```
+
+### K · Stock con Map y Set
+
+1. `stock.add` no existe en un Map → `TypeError: stock.add is not a function` (lo primero que salta). Va `stock.set`.
+2. `for...in` sobre un Map no recorre nada. Va `for...of`.
+3. `unidades = 0` asigna (falsy) y nunca entra. Va `===`.
+4. `agotados.length` es `undefined`. Va `agotados.size`.
+5. `stock["manzana"]` es `undefined`. Va `stock.get("manzana")`.
+
+```js
+const stock = new Map();
+stock.set("manzana", 5);
+stock.set("pera", 0);
+stock.set("kiwi", 3);
+const agotados = new Set();
+for (const [fruta, unidades] of stock) {
+  if (unidades === 0) agotados.add(fruta);
+}
+console.log("Agotados: " + agotados.size);   // Agotados: 1
+console.log(stock.get("manzana"));            // 5
+```
+
+### L · Módulos
+
+1. `iva` es `export default`: no va entre llaves → `SyntaxError: … does not provide an export named 'iva'`.
+2. En `.mjs` la ruta lleva la extensión: `"./util.mjs"` (sin ella, `Cannot find module`).
+3. `require` no existe en un `.mjs` → `ReferenceError: require is not defined in ES module scope`. O se usa `import`, o el archivo pasa a `.cjs`.
+4. `tipo` no existe (es `TIPO`) → `ReferenceError`.
+
+```js
+// main.mjs
+import iva, { TIPO } from "./util.mjs";
+import Rectangle from "./rectangle.cjs";   // un .mjs puede importar un .cjs (module.exports = default)
+console.log(iva(100), TIPO);               // 121 21
 ```
 
 ---
