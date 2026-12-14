@@ -383,6 +383,19 @@ boton.addEventListener("click", () => {
 - `a ?? b` → `b` solo si `a` es `null`/`undefined` (`0 ?? 5` → `0`, pero `0 || 5` → `5`) · `obj?.prop` → `undefined` en vez de error
 - En el práctico: **valida tipos con `typeof` primero**, respeta el orden de `if / else if`, y **copia los mensajes exactamente** como en el enunciado
 
+**Lo que más se repite en las hojas del profe**
+
+- Spread: `{ ...a, ...b }` (lo de la derecha gana) · objetos anidados: mezcla aparte `opciones: { ...a.opciones, ...b.opciones }` · copia **superficial**: lo anidado se comparte (`structuredClone` copia todo) · `[...set]` → array
+- Desestructurar con alias y anidado: `const { servidor, opciones: { tiempoEspera: limiteTiempo } } = obj`
+- Flecha que devuelve objeto: `() => ({ … })` · parámetro por defecto `(x = {})`
+- PROHIBIDO `if`: `cond && accion()` o `cond ? a : b`
+- Clases: `#privado`, `get x()` / `set x(v)` (se usan sin paréntesis: `obj.x = 5`) · `class MiError extends Error { constructor(m, c) { super(m); this.campo = c; } }`
+- `throw new TypeError(…)` · `catch (err)` + `err instanceof Tipo` · `finally` se ejecuta siempre · `Number.isInteger(x)`
+- `console.assert(cond, msg)` escribe solo si `cond` es false · `warn`, `table`, `group/groupEnd`, `time/timeEnd` (misma etiqueta), `count/countReset`
+- Arrays: `shift` (quita 1º), `push` (añade al final), `slice(0, 4)` (copia 0-3) · `for` clásico con `continue` / `break`
+- `===` entre objetos compara referencia: dos objetos distintos → `false`
+- ES Modules: `"type": "module"` en `package.json` · `import def, { a as b } from "./x.js"`
+
 **Depurar: qué error da y por qué**
 
 - `ReferenceError: x is not defined` → variable sin declarar, mal escrita (`tipo` ≠ `TIPO`) o usada **fuera de su bloque** (`let` dentro del `for`)
@@ -661,6 +674,37 @@ import { iva, TIPO } from "./util";
 const Rectangle = require("./rectangle.cjs");
 console.log(iva(100), tipo);
 ```
+
+### Ejercicios del profe (pueden caer iguales)
+
+Hojas que repartió el profesor antes del examen. Hazlos **a bolígrafo** y respeta lo **PROHIBIDO**.
+
+**M · Mezcla de configuración con objetos anidados** (Ej. 3, 2 puntos)
+`configBase = { servidor: "127.0.0.1", puerto: 3000, ssl: false, opciones: { tiempoEspera: 5000, reintentos: 2 } }`. Función flecha `combinarConfig = (configExtra = {}) => …` que mezcle con `...` **sin perder `reintentos: 2`** cuando solo se pase `{ opciones: { tiempoEspera: 0 } }`. Guarda `combinarConfig({ puerto: 8443, ssl: true, opciones: { tiempoEspera: 0 } })` en `configFinal`, desestructura `servidor`, `ssl` y `tiempoEspera` renombrada a `limiteTiempo`, y haz `console.assert(limiteTiempo > 0, "El tiempo límite debe ser mayor que 0")`.
+
+**N · Cola de tareas** (Ej. 4, 2 puntos)
+`let colaTareas = ["INICIO", "LIMPIEZA", "SINCRONIZAR", "PARADA_CRITICA", "INFORME", "VERIFICAR"]` y `let tareasEjecutadas = 0`. Quita el primero con `shift()`, añade `"ARCHIVAR"` con `push()` y guarda los 4 primeros en `loteActual` con `slice(0, 4)`. Recórrelo con un `for` clásico: `"LIMPIEZA"` → `continue`; `"PARADA_CRITICA"` → `console.warn("Proceso detenido por PARADA_CRITICA")` y `break`; cualquier otra → suma 1. Muestra `tareasEjecutadas`.
+
+**O · Clonación de ficha y fuga por referencia** (Ej. 5)
+`fichaOriginal = { nombre: "Lucía", curso: 1, direccion: { ciudad: "Madrid", cp: 28001 } }`. Clónala con `{ ...fichaOriginal }`, cambia en el clon `curso = 2` y `direccion.ciudad = "Sevilla"`. Imprime `fichaOriginal === clonDeFicha`, los dos `curso` y las dos `ciudad`, y explica en un comentario por qué la ciudad cambia en ambos.
+
+**P · Cuenta bancaria con PIN privado** (Ej. 7)
+Clase `CuentaBancaria` con `titular` público y `#pin` privado. `get pin()` devuelve `"**" + this.#pin.slice(-2)`. `set pin(nuevoPin)` solo cambia si es un string de exactamente 4 caracteres sin espacios; si no, `console.warn("PIN no válido")`. Crea `new CuentaBancaria("Alberto", "4829")`, prueba `"12 4"`, `"99"` y `"7351"` e imprime `miCuenta.pin` tras cada cambio.
+
+**Q · Errores personalizados al validar edad** (Ej. 9)
+Clase `EdadFueraDeRangoError` que herede de `Error`, con `constructor(mensaje, campo)` que llame a `super(mensaje)` y guarde `this.campo`. `validarEdad(edad)` lanza `TypeError("La edad debe ser un número entero")` si `!Number.isInteger(edad)` y `EdadFueraDeRangoError("La edad debe ser mayor que 0", "edad")` si `edad <= 0`. Prueba `-5`, `"veinte"` y `25` con `try / catch / finally`, distingue con `instanceof` (muestra `err.campo`) y que `finally` imprima siempre `"Comprobación terminada"`.
+
+**R · Tiempos y contadores en consola** (Ej. 11)
+`buscarEnArray(lista, elemento)` con un bucle `for` y `buscarEnSet(conjunto, elemento)` que devuelva `conjunto.has(elemento)`. `listaNombres = ["Ana", "Luis", "Marta", "Diego"]` y `conjuntoNombres = new Set(listaNombres)`. Agrupa con `console.group("ComparativaBusqueda")` / `groupEnd()`, mide cada función con `console.time` / `timeEnd`, cuenta con `console.count("busquedas")` y reinicia al final con `countReset`.
+
+**S · Tabla truthy / falsy** (Ej. 12, PROHIBIDO `if` y `switch`)
+`valoresPrueba = [0, "0", "", " ", null, undefined, false, [], {}]` y `tablaResultados = []`. Con `forEach`, añade por cada valor `{ texto: String(valor), tipo: typeof valor, evaluacion: valor ? "truthy" : "falsy", igualDebilFalse: valor == false, igualEstrictoFalse: valor === false }` y muestra `console.table(tablaResultados)`. Rellena la tabla a mano.
+
+**T · Organización con ES Modules** (Ej. 14)
+Indica la línea de `package.json` que permite `import`/`export`. `utilidadesRed.js` exporta nombrada `MAX_CONEXIONES = 10` y la clase `Servidor` (`constructor(ip)`), y por defecto `comprobarIp(ip)` que devuelve `` `Comprobando ${ip}` ``. `principal.js` importa `comprobarIp`, `MAX_CONEXIONES` renombrada como `LIMITE_CONEXIONES` y `Servidor`, crea un servidor y muestra el resultado.
+
+**U · Permisos pendientes sin `if`** (Ej. 15, PROHIBIDO `if`)
+`permisosActuales = new Set(["leer", "listar"])`, `permisosNecesarios = new Set(["leer", "escribir", "borrar", "listar"])` y `permisosFaltantes = new Set()`. Recorre los necesarios con `forEach` y añade los que falten **sin `if`** (pista: `!permisosActuales.has(permiso) && permisosFaltantes.add(permiso)`). Conviértelo en array con `[...permisosFaltantes]` e imprímelo.
 
 ---
 
@@ -1022,6 +1066,230 @@ import iva, { TIPO } from "./util.mjs";
 import Rectangle from "./rectangle.cjs";   // un .mjs puede importar un .cjs (module.exports = default)
 console.log(iva(100), TIPO);               // 121 21
 ```
+
+### M · Mezcla de configuración con objetos anidados
+
+```js
+const configBase = { servidor: "127.0.0.1", puerto: 3000, ssl: false, opciones: { tiempoEspera: 5000, reintentos: 2 } };
+
+const combinarConfig = (configExtra = {}) => ({
+  ...configBase,
+  ...configExtra,
+  // si no mezclas opciones aparte, configExtra.opciones machaca el objeto entero y se pierde reintentos
+  opciones: { ...configBase.opciones, ...configExtra.opciones },
+});
+
+const configFinal = combinarConfig({ puerto: 8443, ssl: true, opciones: { tiempoEspera: 0 } });
+const { servidor, ssl, opciones: { tiempoEspera: limiteTiempo } } = configFinal;
+console.log(servidor, ssl, limiteTiempo);   // 127.0.0.1 true 0
+console.assert(limiteTiempo > 0, "El tiempo límite debe ser mayor que 0");
+// Assertion failed: El tiempo límite debe ser mayor que 0   (assert solo escribe si la condición es false)
+```
+
+Claves: `({ … })` con paréntesis para devolver un objeto desde una flecha; lo que va **después** en el spread gana; `...undefined` no da error.
+
+### N · Cola de tareas
+
+```js
+let colaTareas = ["INICIO", "LIMPIEZA", "SINCRONIZAR", "PARADA_CRITICA", "INFORME", "VERIFICAR"];
+let tareasEjecutadas = 0;
+
+colaTareas.shift();                       // quita "INICIO"
+colaTareas.push("ARCHIVAR");
+const loteActual = colaTareas.slice(0, 4); // ["LIMPIEZA","SINCRONIZAR","PARADA_CRITICA","INFORME"]
+
+for (let i = 0; i < loteActual.length; i++) {
+  if (loteActual[i] === "LIMPIEZA") continue;
+  if (loteActual[i] === "PARADA_CRITICA") {
+    console.warn("Proceso detenido por PARADA_CRITICA");
+    break;
+  }
+  tareasEjecutadas++;
+}
+console.log("Tareas ejecutadas: " + tareasEjecutadas);   // 1 (solo SINCRONIZAR)
+```
+
+### O · Clonación de ficha y fuga por referencia
+
+```js
+const fichaOriginal = { nombre: "Lucía", curso: 1, direccion: { ciudad: "Madrid", cp: 28001 } };
+const clonDeFicha = { ...fichaOriginal };
+clonDeFicha.curso = 2;
+clonDeFicha.direccion.ciudad = "Sevilla";
+
+console.log(fichaOriginal === clonDeFicha);                                  // false
+console.log(fichaOriginal.curso, clonDeFicha.curso);                          // 1 2
+console.log(fichaOriginal.direccion.ciudad, clonDeFicha.direccion.ciudad);    // Sevilla Sevilla
+// === da false porque son dos objetos distintos en memoria (compara referencias, no contenido).
+// El spread hace una copia SUPERFICIAL: copia curso (primitivo) pero de direccion copia
+// la referencia, así que los dos apuntan al mismo objeto direccion.
+// Para copiarlo todo: structuredClone(fichaOriginal).
+```
+
+### P · Cuenta bancaria con PIN privado
+
+```js
+class CuentaBancaria {
+  #pin;
+  constructor(titular, pin) {
+    this.titular = titular;
+    this.#pin = pin;
+  }
+  get pin() {
+    return "**" + this.#pin.slice(-2);
+  }
+  set pin(nuevoPin) {
+    if (typeof nuevoPin === "string" && nuevoPin.length === 4 && !nuevoPin.includes(" ")) {
+      this.#pin = nuevoPin;
+    } else {
+      console.warn("PIN no válido");
+    }
+  }
+}
+const miCuenta = new CuentaBancaria("Alberto", "4829");
+miCuenta.pin = "12 4"; console.log(miCuenta.pin);   // PIN no válido · **29
+miCuenta.pin = "99";   console.log(miCuenta.pin);   // PIN no válido · **29
+miCuenta.pin = "7351"; console.log(miCuenta.pin);   // **51
+```
+
+`miCuenta.pin = …` llama al **set**; `miCuenta.pin` llama al **get** (sin paréntesis).
+
+### Q · Errores personalizados al validar edad
+
+```js
+class EdadFueraDeRangoError extends Error {
+  constructor(mensaje, campo) {
+    super(mensaje);                       // primero super, luego this
+    this.name = "EdadFueraDeRangoError";
+    this.campo = campo;
+  }
+}
+
+function validarEdad(edad) {
+  if (!Number.isInteger(edad)) throw new TypeError("La edad debe ser un número entero");
+  if (edad <= 0) throw new EdadFueraDeRangoError("La edad debe ser mayor que 0", "edad");
+  return edad;
+}
+
+for (const edad of [-5, "veinte", 25]) {
+  try {
+    console.log("Edad válida: " + validarEdad(edad));
+  } catch (err) {
+    if (err instanceof TypeError) {
+      console.log("TypeError: " + err.message);
+    } else if (err instanceof EdadFueraDeRangoError) {
+      console.log(err.message + " (campo: " + err.campo + ")");
+    }
+  } finally {
+    console.log("Comprobación terminada");
+  }
+}
+// La edad debe ser mayor que 0 (campo: edad) · Comprobación terminada
+// TypeError: La edad debe ser un número entero · Comprobación terminada
+// Edad válida: 25 · Comprobación terminada
+```
+
+### R · Tiempos y contadores en consola
+
+```js
+function buscarEnArray(lista, elemento) {
+  for (let i = 0; i < lista.length; i++) {
+    if (lista[i] === elemento) return true;
+  }
+  return false;
+}
+function buscarEnSet(conjunto, elemento) {
+  return conjunto.has(elemento);
+}
+
+const listaNombres = ["Ana", "Luis", "Marta", "Diego"];
+const conjuntoNombres = new Set(listaNombres);
+
+console.group("ComparativaBusqueda");
+console.time("array");
+console.log(buscarEnArray(listaNombres, "Diego"));   // true
+console.timeEnd("array");                            // array: 0.5ms (varía)
+console.count("busquedas");                          // busquedas: 1
+console.time("set");
+console.log(buscarEnSet(conjuntoNombres, "Diego"));  // true
+console.timeEnd("set");                              // set: 0.06ms (varía)
+console.count("busquedas");                          // busquedas: 2
+console.groupEnd();
+console.countReset("busquedas");
+```
+
+`time` y `timeEnd` llevan **la misma etiqueta**. El Set busca directo (`has`); el array recorre uno a uno.
+
+### S · Tabla truthy / falsy
+
+```js
+const valoresPrueba = [0, "0", "", " ", null, undefined, false, [], {}];
+const tablaResultados = [];
+valoresPrueba.forEach(valor => {
+  tablaResultados.push({
+    texto: String(valor),
+    tipo: typeof valor,
+    evaluacion: valor ? "truthy" : "falsy",
+    igualDebilFalse: valor == false,
+    igualEstrictoFalse: valor === false,
+  });
+});
+console.table(tablaResultados);
+```
+
+| valor | texto | tipo | evaluacion | `== false` | `=== false` |
+|---|---|---|---|---|---|
+| `0` | `"0"` | number | falsy | true | false |
+| `"0"` | `"0"` | string | **truthy** | **true** | false |
+| `""` | `""` | string | falsy | true | false |
+| `" "` | `" "` | string | **truthy** | **true** | false |
+| `null` | `"null"` | **object** | falsy | **false** | false |
+| `undefined` | `"undefined"` | undefined | falsy | **false** | false |
+| `false` | `"false"` | boolean | falsy | true | **true** |
+| `[]` | `""` | object | **truthy** | **true** | false |
+| `{}` | `"[object Object]"` | object | truthy | false | false |
+
+Trampas: `null` y `undefined` son falsy pero **no** son `== false`; `"0"`, `" "` y `[]` son truthy pero **sí** son `== false` (se convierten a 0).
+
+### T · Organización con ES Modules
+
+```js
+// package.json → la línea es:   "type": "module",
+
+// utilidadesRed.js
+export const MAX_CONEXIONES = 10;
+export class Servidor {
+  constructor(ip) {
+    this.ip = ip;
+  }
+}
+export default function comprobarIp(ip) {
+  return `Comprobando ${ip}`;
+}
+
+// principal.js
+import comprobarIp, { MAX_CONEXIONES as LIMITE_CONEXIONES, Servidor } from "./utilidadesRed.js";
+const servidor = new Servidor("192.168.1.10");
+console.log(comprobarIp(servidor.ip));          // Comprobando 192.168.1.10
+console.log("Límite: " + LIMITE_CONEXIONES);    // Límite: 10
+```
+
+El `default` va **primero y sin llaves**; las nombradas entre llaves; `as` renombra; la ruta lleva `./` y `.js`.
+
+### U · Permisos pendientes sin if
+
+```js
+const permisosActuales = new Set(["leer", "listar"]);
+const permisosNecesarios = new Set(["leer", "escribir", "borrar", "listar"]);
+const permisosFaltantes = new Set();
+
+permisosNecesarios.forEach(permiso => {
+  !permisosActuales.has(permiso) && permisosFaltantes.add(permiso);
+});
+console.log([...permisosFaltantes]);   // [ 'escribir', 'borrar' ]
+```
+
+`a && b` solo ejecuta `b` si `a` es truthy: es un `if` sin `if`. Alternativa: el ternario.
 
 ---
 
