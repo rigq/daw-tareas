@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inglés profesional visual</title>
+<meta name="claude:search" content="Esquema visual para estudiar el módulo de Inglés profesional de un ciclo de Desarrollo de Aplicaciones Web. Una línea del tiempo muestra dónde vive cada tiempo verbal, seguida de tarjetas de pistas, voz pasiva, cuantificadores, used to, modales y vocabulario IT. Termina con tarjetas de repaso para darles la vuelta. Es una chuleta, cheat sheet o ficha de estudio de gramática inglesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--soft:light-dark(#4a5459,#a9b6bd);
+--red:light-dark(#e3120b,#ff5d52);--slate:light-dark(#2e6f8e,#72b6d6);--panel:light-dark(#e3ecf0,#1a272e);
+--panel2:light-dark(#fbe3e1,#3a1c1b);--rule:light-dark(#c9d4d9,#2c3a42);--track:light-dark(#d6e1e6,#24333b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.5vw,52px)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 10px}
+em{font-style:normal;color:var(--red);font-weight:600}
+b{font-weight:700}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.lead{color:var(--soft);max-width:68ch;margin-bottom:22px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:4px 10px;margin-bottom:14px}
+header .wrap{display:grid;gap:8px}
+header p{color:var(--soft);max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:none}
+.scroll{overflow-x:auto}
+/* timeline */
+.tl{display:grid;gap:4px;margin-top:8px}
+.ax{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:14px;font-size:13px;font-weight:700;color:var(--soft)}
+.ax div:last-child{position:relative;height:20px}
+.ax span{position:absolute;transform:translateX(-50%)}
+.lane{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:14px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
+.lane .nm{font-weight:700;line-height:1.25}
+.lane .nm small{display:block;font-weight:500;color:var(--soft);font-size:13px}
+.trk{position:relative;height:56px;background:linear-gradient(var(--track),var(--track)) 0 36%/100% 2px no-repeat}
+.now{position:absolute;top:-6px;bottom:-6px;left:70%;width:2px;background:var(--red)}
+.dot{position:absolute;top:36%;width:14px;height:14px;border-radius:50%;background:var(--slate);transform:translate(-50%,-50%)}
+.dot.r{background:var(--red)}
+.bar{position:absolute;top:36%;height:12px;border-radius:6px;background:var(--slate);transform:translateY(-50%)}
+.bar.str{background:repeating-linear-gradient(90deg,var(--slate) 0 8px,transparent 8px 12px);height:14px}
+.arr::after{content:"";position:absolute;right:-8px;top:50%;transform:translateY(-50%);border:8px solid transparent;border-left-color:var(--slate);border-right:0}
+.clue{position:absolute;bottom:0;background:var(--bg);padding:0 4px;line-height:1.3;font-size:13px;font-weight:600;color:var(--red);white-space:nowrap;transform:translateX(-50%)}
+@media(max-width:640px){.lane,.ax{grid-template-columns:minmax(0,1fr)}.ax div:first-child{display:none}.lane{gap:4px}}
+/* chips & cards */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.alt .card{border-color:transparent}
+.card.hot{background:var(--panel2);border-color:transparent}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:700;line-height:1.15;margin-bottom:6px}
+.ex{color:var(--soft);font-size:15px;margin:6px 0 0}
+.ex i{color:var(--ink);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--panel);border-radius:999px;padding:4px 11px;font-size:14px;font-weight:500}
+.alt .chip{background:var(--bg)}
+.chip.r{background:var(--red);color:#fff}
+.chip.s{background:var(--slate);color:#fff}
+.clues{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.cl{border-radius:12px;padding:14px;background:var(--bg)}
+.cl .w{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:700;line-height:1.15}
+.cl .t{font-weight:600;color:var(--red);margin-top:4px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:clamp(16px,2.2vw,20px);margin:6px 0 16px}
+.formula span{padding:10px 14px;border-radius:10px;background:var(--panel)}
+.formula span.r{background:var(--red);color:#fff}
+.formula span.s{background:var(--slate);color:#fff}
+.formula span.o{background:transparent;border:2px dashed var(--rule)}
+.formula i{font-style:normal;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--soft)}
+td .be{color:var(--red);font-weight:700}
+.q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:14px;overflow:hidden;border:1px solid var(--rule)}
+.q>div{padding:12px 14px;border-bottom:1px solid var(--rule)}
+.q>div:nth-child(odd){border-right:1px solid var(--rule)}
+.q .h{background:var(--slate);color:#fff;font-weight:700}
+.q .w{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:20px}
+.q small{display:block;color:var(--soft);font-size:13px}
+.ww{display:grid;gap:6px;margin-top:10px}
+.ww .r1{position:relative;height:30px;border-radius:8px;background:var(--panel)}
+.ww .lng{position:absolute;inset:6px 30% 6px 4%;background:var(--slate);border-radius:6px;color:#fff;font-size:13px;font-weight:600;padding-left:8px;display:flex;align-items:center}
+.ww .sh{position:absolute;left:55%;top:2px;bottom:2px;width:10px;background:var(--red);border-radius:4px}
+.ww .shl{position:absolute;left:calc(55% + 16px);top:5px;font-size:13px;font-weight:700;color:var(--red)}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));counter-reset:s}
+.step{background:var(--bg);border-radius:12px;padding:14px;position:relative}
+.step b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px;margin-bottom:4px}
+.step span{font-size:14px;color:var(--soft)}
+/* flashcards */
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+.score{font-weight:700}
+.fc{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.f{border-radius:14px;padding:16px;background:var(--bg);border:2px solid var(--rule);display:flex;flex-direction:column;gap:10px;min-height:170px}
+.f.ok{border-color:var(--slate)}
+.f .qq{font-weight:600}
+.f .aa{display:none;font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:700;color:var(--red)}
+.f.open .aa{display:block}
+.f .row{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.f button{min-height:40px;padding:6px 12px;font-size:14px}
+footer{color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <span class="tab">0179 · Inglés profesional</span>
+  <h1>Cada tiempo verbal tiene su sitio en la línea del tiempo</h1>
+  <p>Todo el material de la 1ª evaluación en una sola hoja: el repaso inicial, las Units 1, 2 y 3 y las tareas. Aprende primero la línea del tiempo, después las pistas, y al final ponte a prueba con las tarjetas.</p>
+ </div>
+</header>
+
+<nav aria-label="Secciones"><div class="scroll">
+ <a href="#tiempos">Línea del tiempo</a><a href="#pistas">Pistas</a><a href="#unit1">Unit 1</a><a href="#unit2">Unit 2</a><a href="#unit3">Unit 3 · Pasiva</a><a href="#perfect">Perfect y modales</a><a href="#repaso">Pronombres</a><a href="#vocab">Vocabulario</a><a href="#tareas">Tareas</a><a href="#test">Ponte a prueba</a>
+</div></nav>
+
+<section class="band" id="tiempos">
+ <div class="wrap">
+  <h2>La línea del tiempo</h2>
+  <p class="lead">La raya roja es <b>ahora</b>. Los puntos son acciones terminadas, las barras son acciones en curso y las flechas vienen del pasado y llegan hasta ahora. Debajo de cada línea, en rojo, está su palabra pista.</p>
+  <div class="tl" id="tl"></div>
+ </div>
+</section>
+
+<section class="band alt" id="pistas">
+ <div class="wrap">
+  <h2>Ves la pista y ya sabes el tiempo</h2>
+  <p class="lead">Es lo que más puntos da en el examen. Fíjate en la palabra y elige el tiempo sin pensarlo.</p>
+  <div class="clues" id="clues"></div>
+ </div>
+</section>
+
+<section class="band" id="unit1">
+ <div class="wrap">
+  <span class="tab">Unit 1 · Present Tenses</span>
+  <h2>El Simple es siempre; el Continuous, ahora</h2>
+  <div class="g2" style="margin-top:16px">
+   <div class="card">
+    <div class="big">Present Simple</div>
+    <p>Rutinas, verdades, estados, horarios, instrucciones y titulares.</p>
+    <p class="ex"><i>The technician <b>checks</b> the servers every morning.</i></p>
+    <div class="chips"><span class="chip">every day</span><span class="chip">usually</span><span class="chip">always</span><span class="chip">often</span></div>
+   </div>
+   <div class="card">
+    <div class="big">Present Continuous · am/is/are + -ing</div>
+    <p>Lo que pasa ahora, algo temporal o un plan ya organizado.</p>
+    <p class="ex"><i>He <b>is repairing</b> a PC right now.</i> · Queja: <i>My PC <b>is always crashing</b>!</i></p>
+    <div class="chips"><span class="chip">now</span><span class="chip">at the moment</span><span class="chip">this week</span><span class="chip">currently</span></div>
+   </div>
+   <div class="card hot">
+    <div class="big">Los verbos de estado no llevan -ing</div>
+    <div class="chips"><span class="chip">know</span><span class="chip">believe</span><span class="chip">need</span><span class="chip">want</span><span class="chip">like</span><span class="chip">own</span><span class="chip">seem</span><span class="chip">prefer</span></div>
+    <p class="ex">Los que cambian de sentido: <i>I <b>have</b> a laptop</i> (posesión) frente a <i>We <b>are having</b> problems</i> (acción), e <i>I <b>think</b> so</i> (opinión) frente a <i>I'm <b>thinking</b> about it</i> (proceso).</p>
+   </div>
+   <div class="card">
+    <div class="big">Cuantificadores</div>
+    <div class="q">
+     <div class="h">Contables</div><div class="h">Incontables</div>
+     <div><span class="w">many</span><small>en preguntas y negativas</small></div><div><span class="w">much</span><small>en preguntas y negativas</small></div>
+     <div><span class="w">a few</span><small>algunos</small></div><div><span class="w">a little</span><small>un poco</small></div>
+     <div><span class="w">few</span><small>casi ninguno</small></div><div><span class="w">little</span><small>casi nada</small></div>
+    </div>
+    <p class="ex" style="margin-top:10px"><b>Para los dos</b>: <i>a lot of / lots of</i> (en afirmativas) · <i>some</i> (en afirmativas y ofrecimientos) · <i>any</i> (en preguntas y negativas).</p>
+    <p class="ex"><b>Siempre incontables</b>, sin plural:</p>
+    <div class="chips"><span class="chip r">software</span><span class="chip r">hardware</span><span class="chip r">information</span><span class="chip r">equipment</span><span class="chip r">knowledge</span><span class="chip r">experience</span><span class="chip r">advice</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="unit2">
+ <div class="wrap">
+  <span class="tab">Unit 2 · Past Tenses</span>
+  <h2>En el pasado, <i>when</i> golpea y <i>while</i> dura</h2>
+  <div class="g2" style="margin-top:16px">
+   <div class="card">
+    <div class="big">Past Simple frente a Past Continuous</div>
+    <div class="ww">
+     <div class="r1"><div class="lng">while I was fixing it…</div><div class="sh"></div><div class="shl">…when the boss called</div></div>
+    </div>
+    <p class="ex" style="margin-top:12px">La barra larga es el <b>Past Continuous</b> (<i>was/were + -ing</i>). El golpe corto es el <b>Past Simple</b>.</p>
+    <p class="ex"><b>La coma</b> solo se pone cuando la frase <b>empieza</b> por <i>When/While</i>.</p>
+    <p class="ex"><b>Negativa</b>: <i>didn't + infinitivo</i> (nunca <i>didn't worked</i>). Con <i>was/were</i> no se usa <i>did</i>.</p>
+   </div>
+   <div class="card hot">
+    <div class="big">Present Perfect o Past Simple</div>
+    <p>Si dice <b>cuándo</b>, va en Past Simple. Si es hasta ahora o no se dice cuándo, va en Present Perfect.</p>
+    <p class="ex"><i>I developed three websites <b>last year</b>.</i></p>
+    <p class="ex"><i>I <b>have developed</b> three websites.</i></p>
+    <div class="chips"><span class="chip s">yesterday · ago · in 2020 → Past</span><span class="chip r">since · for · just · yet · ever → Perfect</span></div>
+    <p class="ex"><b>for</b> + un periodo (<i>for 3 years</i>) · <b>since</b> + un punto de inicio (<i>since 2022</i>)</p>
+   </div>
+  </div>
+  <h3 style="margin-top:26px">Los tres <i>used to</i></h3>
+  <div class="grid">
+   <div class="card"><div class="big">used to + infinitivo</div><p><em>"solía"</em>: algo que ya no pasa</p><p class="ex"><i>I <b>used to work</b> nights.</i> · <i>didn't <b>use</b> to</i></p></div>
+   <div class="card"><div class="big">be used to + -ing</div><p><em>"estar acostumbrado"</em>: ya lo es</p><p class="ex"><i>She <b>is used to working</b> with big databases.</i></p></div>
+   <div class="card"><div class="big">get used to + -ing</div><p><em>"acostumbrarse"</em>: está en proceso</p><p class="ex"><i>I'm <b>getting used to using</b> Linux.</i></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="unit3">
+ <div class="wrap">
+  <span class="tab">Unit 3 · Passive Voice</span>
+  <h2>La pasiva: el objeto pasa delante y <i>be</i> se queda con el tiempo</h2>
+  <div class="formula" aria-label="Fórmula de la pasiva"><span>objeto → sujeto</span><i>+</i><span class="r">be en el tiempo del verbo</span><i>+</i><span class="s">participio</span><i>+</i><span class="o">(by + agente)</span></div>
+  <p class="ex" style="margin-bottom:18px"><i>The IT team <b>updates</b> the software.</i> → <i>The software <b>is updated</b> (by the IT team).</i></p>
+  <div class="g2">
+   <div class="card">
+    <h3>El tiempo lo marca solo <i>be</i></h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Tiempo</th><th>Pasiva de <i>configure</i></th><th>Pista</th></tr></thead><tbody id="pas"></tbody></table></div>
+   </div>
+   <div style="display:grid;gap:14px">
+    <div class="card hot">
+     <h3>Verbos con dos objetos</h3>
+     <p class="ex"><i>The manager sent the employee an email.</i></p>
+     <p class="ex">① <i>The employee <b>was sent</b> an email.</i> Si el sujeto es la persona, no lleva preposición.</p>
+     <p class="ex">② <i>An email <b>was sent to</b> the employee.</i> Si el sujeto es la cosa, lleva <i>to</i> o <i>for</i>.</p>
+     <div class="chips"><span class="chip s">TO: give · send · show · offer · tell · teach · lend · sell · promise</span><span class="chip r">FOR: buy · make · cook · get</span></div>
+    </div>
+    <div class="card">
+     <h3>La pasiva para decir lo que se cree</h3>
+     <p class="ex">Impersonal: <i><b>It is believed that</b> the system is secure.</i></p>
+     <p class="ex">Personal: <i>The system <b>is believed to be</b> secure.</i></p>
+     <p class="ex">Con otros infinitivos: <i>to work</i> · <i>to be working</i> · <i>to have worked</i></p>
+    </div>
+    <div class="card">
+     <h3>Cuándo se usa la pasiva</h3>
+     <div class="chips"><span class="chip">el agente es desconocido u obvio</span><span class="chip">textos técnicos</span><span class="chip">escritura formal (sin <i>people</i>/<i>they</i>)</span><span class="chip">un sujeto muy largo</span><span class="chip">para cambiar el foco</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="perfect">
+ <div class="wrap">
+  <span class="tab">Unit 3 · Perfect Tenses y modales</span>
+  <h2>El Simple da el resultado y el Continuous, cuánto tiempo</h2>
+  <div class="grid" style="margin-top:16px" id="perf"></div>
+  <h3 style="margin-top:28px">Modales: siempre + infinitivo sin <i>to</i></h3>
+  <p class="ex" style="margin-bottom:12px">El campus no tiene teoría de modales, solo ejercicios. Esto es lo básico que se trabaja en ellos.</p>
+  <div class="grid" id="mod"></div>
+ </div>
+</section>
+
+<section class="band" id="repaso">
+ <div class="wrap">
+  <span class="tab">Repaso inicial</span>
+  <h2>Pronombres: el posesivo nunca lleva un sustantivo detrás</h2>
+  <p class="lead"><i>This is <b>her</b> laptop</i> (es un adjetivo y va delante del sustantivo) · <i>These are <b>theirs</b></i> (es un pronombre y va solo) · <i>The computer restarted <b>itself</b></i> (reflexivo).</p>
+  <div class="scroll card"><table class="stack"><thead><tr><th>Sujeto</th><th>Objeto</th><th>Adj. posesivo</th><th>Pron. posesivo</th><th>Reflexivo</th></tr></thead><tbody id="pro"></tbody></table></div>
+  <p class="ex" style="margin-top:12px"><b>To be</b>: <i>am/is/are → was/were → will be</i> · <b>Have got</b>: <i>have/has got</i>; en pasado se usa <i>had</i> (<i>Did you have…?</i>) · En las respuestas cortas no se contrae: <i>Yes, I <b>have</b>.</i></p>
+ </div>
+</section>
+
+<section class="band alt" id="vocab">
+ <div class="wrap">
+  <span class="tab">Vocabulario</span>
+  <h2>Las palabras que más salen</h2>
+  <div class="grid" style="margin-top:16px" id="voc"></div>
+ </div>
+</section>
+
+<section class="band" id="tareas">
+ <div class="wrap">
+  <span class="tab">Writing y speaking</span>
+  <h2>Las tareas forman una cadena: perfil, CV, cover letter y presentación</h2>
+  <div class="steps alt" style="margin-top:16px;padding:12px;border-radius:16px" id="tar"></div>
+ </div>
+</section>
+
+<section class="band alt" id="test">
+ <div class="wrap">
+  <h2>Ponte a prueba</h2>
+  <p class="lead">Lee la pregunta, contesta de cabeza y dale a <b>Ver respuesta</b>. Marca las que ya sabes y repite hasta tenerlas todas.</p>
+  <div class="fbar">
+   <button class="pri" id="shuf" type="button">Mezclar</button>
+   <button id="hide" type="button">Ocultar respuestas</button>
+   <button id="reset" type="button">Borrar las marcadas</button>
+   <span class="score" id="score"></span>
+  </div>
+  <div class="fc" id="fc"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Hecho a partir de los apuntes y tareas del campus de 0179 Inglés profesional, curso 2026/2027.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+const lanes=[
+ {n:'Present Simple',f:'work / works',m:[['d',8],['d',22],['d',36],['d',50],['d',64],['d',78],['d',92]],c:['every day',50]},
+ {n:'Present Continuous',f:'am/is/are + -ing',m:[['b',62,78]],c:['now',70]},
+ {n:'Past Simple',f:'worked · didn\'t work',m:[['d',38]],c:['yesterday · ago',38]},
+ {n:'Past Continuous',f:'was/were + -ing',m:[['b',18,50],['r',36]],c:['while … when',34]},
+ {n:'Present Perfect',f:'have/has + participio',m:[['a',22,70]],c:['since · for · just · yet',46]},
+ {n:'Present Perfect Continuous',f:'have/has been + -ing',m:[['s',22,70]],c:['for three hours (y sigue)',46]},
+ {n:'Past Perfect',f:'had + participio',m:[['d',14],['r',42]],c:['before · by the time',28]},
+ {n:'Past Perfect Continuous',f:'had been + -ing',m:[['s',8,42],['r',42]],c:['had been … when',25]}
+];
+const mk=x=>x[0]==='d'?`<span class="dot" style="left:${x[1]}%"></span>`:
+ x[0]==='r'?`<span class="dot r" style="left:${x[1]}%"></span>`:
+ `<span class="bar ${x[0]==='s'?'str':''} ${x[0]==='a'||x[0]==='s'?'arr':''}" style="left:${x[1]}%;width:${x[2]-x[1]}%"></span>`;
+$('tl').innerHTML=`<div class="ax"><div></div><div><span style="left:10%">pasado</span><span style="left:70%;color:var(--red)">ahora</span><span style="left:93%">futuro</span></div></div>`+
+ lanes.map(l=>`<div class="lane"><div class="nm">${l.n}<small>${l.f}</small></div><div class="trk"><span class="now"></span>${l.m.map(mk).join('')}<span class="clue" style="left:${l.c[1]}%">${l.c[0]}</span></div></div>`).join('');
+
+const clues=[['every day · usually','Present Simple'],['now · at the moment','Present Continuous'],['yesterday · ago · last year','Past Simple'],['while · at 9 p.m. yesterday','Past Continuous'],['since · for · just · yet · ever','Present Perfect'],['for 3 hours (y sigue)','Present Perfect Continuous'],['by the time · before + pasado','Past Perfect'],['had been … when · because','Past Perfect Continuous'],['used to','Hábito pasado que ya no ocurre'],['as we speak (pasiva)','is/are being + participio']];
+$('clues').innerHTML=clues.map(c=>`<div class="cl"><div class="w">${c[0]}</div><div class="t">→ ${c[1]}</div></div>`).join('');
+
+const pas=[['Present Simple','<span class="be">is/are</span> configured','every afternoon'],['Present Continuous','<span class="be">is/are being</span> configured','as we speak'],['Past Simple','<span class="be">was/were</span> configured','yesterday at 9'],['Past Continuous','<span class="be">was/were being</span> configured','at 8:30 yesterday'],['Present Perfect','<span class="be">has/have been</span> configured','since · yet'],['Past Perfect','<span class="be">had been</span> configured','before it went live'],['Future','<span class="be">will be</span> configured','next week'],['Modales','<span class="be">can/must/should be</span> configured','—']];
+$('pas').innerHTML=pas.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const perf=[
+ ['Present Perfect Simple','have/has + participio','El resultado: ya está hecho, o es una experiencia','The team <b>has deployed</b> the patch, so customers can pay now.'],
+ ['Present Perfect Continuous','have/has been + -ing','La duración hasta ahora: sigue pasando','They <b>have been working</b> on it for three hours.'],
+ ['Past Perfect Simple','had + participio','Algo pasó antes que otra cosa en el pasado','By the time the complaints arrived, the system <b>had processed</b> hundreds of payments.'],
+ ['Past Perfect Continuous','had been + -ing','La duración antes de algo pasado, o la causa','They were exhausted because they <b>had been testing</b> for six hours.']];
+$('perf').innerHTML=perf.map(p=>`<div class="card"><div class="big">${p[0]}</div><div class="chips" style="margin:0 0 8px"><span class="chip r">${p[1]}</span></div><p>${p[2]}</p><p class="ex"><i>${p[3]}</i></p></div>`).join('');
+
+const mod=[['can / could','capacidad, permiso o posibilidad','Can I restart the server?'],['must / have to','obligación (<i>must</i>: una norma; <i>have to</i>: algo externo)','You <b>must</b> change your password.'],['mustn\'t ≠ don\'t have to','prohibido ≠ no hace falta','You <b>mustn\'t</b> share it. · You <b>don\'t have to</b> come.'],['should','consejo','You <b>should</b> back up your files.'],['might / may / could','posibilidad','The computer <b>might</b> be infected.']];
+$('mod').innerHTML=mod.map(m=>`<div class="card"><div class="big">${m[0]}</div><p>${m[1]}</p><p class="ex"><i>${m[2]}</i></p></div>`).join('');
+
+const pro=[['I','me','my','mine','myself'],['you','you','your','yours','yourself'],['he','him','his','his','himself'],['she','her','her','hers','herself'],['it','it','its','—','itself'],['we','us','our','ours','ourselves'],['they','them','their','theirs','themselves']];
+$('pro').innerHTML=pro.map(r=>`<tr>${r.map((c,i)=>`<td>${i===3?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join('');
+
+const voc=[
+ ['Profesiones IT',['front-end developer','back-end developer','full-stack developer','web designer','QA tester','SEO specialist']],
+ ['Verbos del oficio',['develop','design','configure','test','maintain','manage','monitor','solve']],
+ ['Hardware y red',['power button','socket','cable','fan','loose connection','no signal message','plug in / unplug','headset (con micro)']],
+ ['Software e incidencias',['log in / log off','upload','attach','troubleshoot','debugging','corrupt files','back up','reinstall','deploy']],
+ ['Hard skills',['database management','API integration','version control','responsive design','web security']],
+ ['Soft skills y cualidades',['teamwork','problem-solving','time management','organised','proactive','detail-oriented','fast learner','team player']],
+ ['Palabras del CV',['work placement (prácticas)','entry-level','duties','remote · hybrid · on site','fluent','Higher VET programme']]];
+$('voc').innerHTML=voc.map(v=>`<div class="card"><h3>${v[0]}</h3><div class="chips">${v[1].map(w=>`<span class="chip">${w}</span>`).join('')}</div></div>`).join('');
+
+const tar=[['Professional Profile','Tu nombre y puesto, y un párrafo de 5 líneas: skills, cualidades, objetivos y al menos 1 certificación. Versiones en inglés y español, en PDF.'],['CV (en grupo)','1-2 páginas, en orden cronológico inverso, con viñetas que empiecen por verbos en pasado (developed, configured). Sin edad, dirección ni estado civil.'],['Cover letter','Registro formal: saludo, por qué te interesa el puesto, qué aportas y despedida. Usa el Present Perfect (I have developed…) y la pasiva.'],['Speaking','Portada → oferta → proceso → CV → cover letter → reflexión → referencias. Unos 4 minutos por persona y sin leer. Incluye la declaración de uso de IA con 2 cambios hechos.']];
+$('tar').innerHTML=tar.map(t=>`<div class="step"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+
+const cards=[
+ ['Elige: "I ___ (work) here since 2022."','have worked (Present Perfect: since)'],
+ ['Elige: "I ___ (finish) it two days ago."','finished (Past Simple: ago)'],
+ ['"I was reading ___ my boss called." ¿When o while?','when (introduce la acción corta)'],
+ ['Corrige: "She didn\'t completed the task."','She didn\'t complete the task.'],
+ ['"Solía trabajar de noche."','I used to work at night.'],
+ ['"Me estoy acostumbrando a usar Linux."','I\'m getting used to using Linux.'],
+ ['Much o many: "How ___ information do you need?"','much (information es incontable)'],
+ ['¿Qué diferencia hay entre few y a few?','a few = algunos (positivo) · few = casi ninguno (negativo)'],
+ ['Pasa a pasiva: "The admin was checking the backups."','The backups were being checked by the admin.'],
+ ['Pasiva: "The missing orders ___ (not recover) yet."','haven\'t been recovered (yet → Present Perfect)'],
+ ['"They sent the director a report." Pasiva empezando por la cosa','A report was sent to the director.'],
+ ['¿To o for con buy?','for: A laptop was bought for her.'],
+ ['"People believe that the system is secure." Pasiva personal','The system is believed to be secure.'],
+ ['"They were tired because they ___ (test) for 6 hours."','had been testing (Past Perfect Continuous)'],
+ ['"By the time we arrived, the meeting ___ (start)."','had started (Past Perfect)'],
+ ['mustn\'t frente a don\'t have to','mustn\'t = prohibido · don\'t have to = no hace falta'],
+ ['Corrige: "You must to change it."','You must change it. (un modal va sin to)'],
+ ['¿Se puede decir "I am knowing the answer"?','No: know es un verbo de estado → I know the answer.'],
+ ['¿Qué tres cosas NO se ponen en un CV?','La fecha de nacimiento, la dirección y el estado civil'],
+ ['Adjetivo o pronombre: "These headphones are ___ (they)."','theirs (pronombre posesivo, sin sustantivo detrás)']];
+let order=cards.map((_,i)=>i),known=new Set();
+try{known=new Set(JSON.parse(localStorage.getItem('ing-known')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ing-known',JSON.stringify([...known]))}catch(e){}};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const draw=()=>{
+ $('fc').innerHTML=order.map(i=>`<div class="f${known.has(i)?' ok':''}" data-i="${i}"><div class="qq">${esc(cards[i][0])}</div><div class="aa">${esc(cards[i][1])}</div><div class="row"><button type="button" data-a="show">Ver respuesta</button><button type="button" data-a="know">${known.has(i)?'Sabida ✓':'La sé'}</button></div></div>`).join('');
+ $('score').textContent=`${known.size} de ${cards.length} sabidas`;
+};
+$('fc').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const f=b.closest('.f'),i=+f.dataset.i;
+ if(b.dataset.a==='show'){f.classList.toggle('open');b.textContent=f.classList.contains('open')?'Ocultar':'Ver respuesta'}
+ else{known.has(i)?known.delete(i):known.add(i);save();f.classList.toggle('ok',known.has(i));b.textContent=known.has(i)?'Sabida ✓':'La sé';$('score').textContent=`${known.size} de ${cards.length} sabidas`}
+});
+$('shuf').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}draw()});
+$('hide').addEventListener('click',draw);
+$('reset').addEventListener('click',()=>{known.clear();save();draw()});
+draw();
+}
+</script>
+</body>
+</html>
